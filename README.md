@@ -91,6 +91,7 @@ awk-11-number-condition        compare a field with a number
 awk-12-string-equals           match a field exactly
 awk-13-field-pattern           match a pattern in one field
 awk-14-and-or                  combine conditions
+awk-15-skip-header             skip the header line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
