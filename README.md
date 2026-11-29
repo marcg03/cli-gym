@@ -25,6 +25,13 @@ dns-broken               medium  dig resolves a name, ping does not
 borked-nginx             medium  nginx won't serve: config test, error log, unit limits
 ```
 
+Drills teach one technique each and build on each other, like flash cards. Do them
+in order:
+
+```
+shell-01-save-output         save a command's output to a file
+```
+
 You are logged in as root in `/root`, and the task is shown on login:
 
 ```
