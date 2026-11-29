@@ -102,6 +102,7 @@ awk-22-printf                  format the output
 awk-23-length                  use the length of a line
 awk-24-toupper                 change the case of a field
 awk-25-gsub                    replace text inside awk
+head-01-first-lines            keep the first lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
