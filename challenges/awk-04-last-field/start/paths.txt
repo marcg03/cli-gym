@@ -1,0 +1,4 @@
+saved to /tmp/a.txt
+report written to /home/ana/report.pdf
+ok /var/log/app.log
+copied the old backup to /mnt/backup/old.tar
