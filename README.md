@@ -100,6 +100,7 @@ awk-20-count-by-key            count lines per value
 awk-21-sum-by-key              add up per value
 awk-22-printf                  format the output
 awk-23-length                  use the length of a line
+awk-24-toupper                 change the case of a field
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
