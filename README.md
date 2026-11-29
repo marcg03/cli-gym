@@ -145,6 +145,7 @@ find-12-exec                   run a command on each file
 find-13-printf                 print your own format
 xargs-01-arguments             turn lines into arguments
 xargs-02-n                     pass a few arguments at a time
+xargs-03-replace               put each line inside a command
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
