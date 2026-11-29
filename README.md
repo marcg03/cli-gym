@@ -162,6 +162,7 @@ pipe-02-errors-too             pipe the errors too
 pipe-03-tee                    save and pass on at the same time
 pipe-04-tee-append             append from a pipe
 pipe-05-process-substitution   use a command's output as a file
+expand-01-variable             store a value in a variable
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
