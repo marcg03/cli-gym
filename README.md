@@ -36,28 +36,28 @@ Drills teach one technique each and build on each other, like flash cards. Do th
 in order:
 
 ```
-shell-01-save-output         save a command's output to a file
-grep-01-search               find lines that contain a word
-grep-02-ignore-case          match regardless of case
-grep-03-invert               keep the lines that don't match
-grep-04-count                count matching lines
-grep-05-line-numbers         show where the matches are
-grep-06-whole-word           match whole words only
-grep-07-line-start           match at the start of a line
-grep-08-line-end             match at the end of a line
-grep-09-empty-lines          remove empty lines
-grep-10-character-class      match any one of several characters
-grep-11-only-matching        print only the part that matches
-grep-12-extended-plus        one or more: extended patterns
-grep-13-alternation          match one pattern or another
-grep-14-fixed-strings        search for text that looks like a pattern
-grep-15-several-files        search several files at once
-grep-16-no-filename          hide the file names
-grep-17-recursive            search a whole folder tree
-grep-18-list-files           list which files match
-grep-19-include              search only some kinds of files
-grep-20-after-context        show the lines after a match
-grep-21-context              show the lines around a match
+shell-01-save-output           save a command's output to a file
+grep-01-search                 find lines that contain a word
+grep-02-ignore-case            match regardless of case
+grep-03-invert                 keep the lines that don't match
+grep-04-count                  count matching lines
+grep-05-line-numbers           show where the matches are
+grep-06-whole-word             match whole words only
+grep-07-line-start             match at the start of a line
+grep-08-line-end               match at the end of a line
+grep-09-empty-lines            remove empty lines
+grep-10-character-class        match any one of several characters
+grep-11-only-matching          print only the part that matches
+grep-12-extended-plus          one or more: extended patterns
+grep-13-alternation            match one pattern or another
+grep-14-fixed-strings          search for text that looks like a pattern
+grep-15-several-files          search several files at once
+grep-16-no-filename            hide the file names
+grep-17-recursive              search a whole folder tree
+grep-18-list-files             list which files match
+grep-19-include                search only some kinds of files
+grep-20-after-context          show the lines after a match
+grep-21-context                show the lines around a match
 sed-01-substitute              replace text in every line
 sed-02-global                  replace every match, not just the first
 sed-03-delimiter               replace paths: use another delimiter
@@ -76,6 +76,7 @@ sed-15-append                  add a line after another
 sed-16-change                  replace whole lines
 sed-17-several-commands        run several commands at once
 sed-18-in-place                edit the file itself
+sed-19-backup                  edit in place and keep a backup
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
