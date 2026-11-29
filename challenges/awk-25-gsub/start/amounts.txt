@@ -1,0 +1,4 @@
+rent 1,200
+food 450
+travel 2,375
+books 80
