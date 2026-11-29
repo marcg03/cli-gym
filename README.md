@@ -37,6 +37,7 @@ grep-04-count                count matching lines
 grep-05-line-numbers         show where the matches are
 grep-06-whole-word           match whole words only
 grep-07-line-start           match at the start of a line
+grep-08-line-end             match at the end of a line
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:
