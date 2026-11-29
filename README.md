@@ -1,13 +1,20 @@
 # cli-gym
 
-A LeetCode for the Linux command line. Each challenge is a small NixOS microVM with
-something to fix or find. You solve it inside the VM with ordinary tools, and
-`gym check` tells you whether you got it.
+A LeetCode for the Linux command line. Each challenge is a small world with
+something to fix or find. You solve it with ordinary tools, and `gym check` tells
+you whether you got it.
+
+Challenges about files (the drills, sed-fix-config) run in a bubblewrap sandbox
+that starts instantly. Challenges about a running system (services, disks, DNS)
+boot a small NixOS microVM.
 
 ## Requirements
 
 - Linux with Nix and flakes enabled.
-- KVM (`ls -l /dev/kvm`). Without it the VM runs emulated and is very slow.
+- For the sandbox: unprivileged user namespaces, which NixOS allows by default.
+  This should print `0`:
+  `nix shell nixpkgs#bubblewrap -c bwrap --unshare-user --uid 0 --ro-bind / / id -u`
+- For the VM: KVM (`ls -l /dev/kvm`). Without it the VM runs emulated and is very slow.
 
 ## Play
 
@@ -53,16 +60,18 @@ grep-20-after-context        show the lines after a match
 grep-21-context              show the lines around a match
 ```
 
-You are logged in as root in `/root`, and the task is shown on login:
+Either way you are root in `/root`, and the task is shown when you arrive:
 
 ```
 gym task     # show the task again
 gym check    # run the challenge's check
 gym answer   # flip the card: the explained solution
-poweroff     # leave
+exit         # leave the sandbox (poweroff in the VM)
 ```
 
-Every boot starts from a fresh copy of the challenge, so you can always try again.
+Every start is a fresh copy of the challenge, so you can always try again.
+
+`nix run .#<id>-vm` plays any challenge in the VM, the drills too.
 
 ## Add a challenge
 
@@ -99,6 +108,10 @@ challenges/<id>/
 challenges about a running system: a service to debug, a full disk, a broken mount.
 See `challenges/deleted-file-disk-full/machine.nix` for an example.
 
+The runner follows from that: a challenge with a `machine` boots the microVM, one
+without runs in the sandbox. The sandbox has the same base tools as the VM, no
+network, and nothing of your computer but a read-only `/nix/store`.
+
 ### The check
 
 `gym check` runs `check` as root in `/root`, with `$CHALLENGE` set to the challenge
@@ -131,9 +144,10 @@ things to remember.
 
 ### Test it
 
-`nix flake check` boots every challenge in the NixOS test driver and asserts that the
-check fails on the untouched challenge and passes after `solution.sh`. To test one
-challenge:
+`nix flake check` asserts, for every challenge, that the check fails on the untouched
+challenge and passes after `solution.sh`. Sandbox challenges are tested in a plain
+build step that takes seconds; VM challenges boot in the NixOS test driver. To test
+one challenge:
 
 ```sh
 nix build .#checks.x86_64-linux.<id> -L
@@ -144,8 +158,10 @@ Then play it once with `nix run .#<id>`.
 ## Layout
 
 ```
-flake.nix          outputs: packages.<id> (the VM), checks.<id> (the self-test)
-lib/default.nix    challenge loader, guest NixOS config, microVM, self-test
-lib/gym.sh         the in-VM gym command
+flake.nix          outputs: packages.<id> (sandbox or VM), packages.<id>-vm, checks.<id>
+lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
+lib/sandbox.nix    the bubblewrap sandbox
+lib/gym.sh         the gym command
+lib/drill-check.sh the check shared by the drills
 challenges/<id>/   one folder per challenge
 ```
