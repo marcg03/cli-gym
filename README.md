@@ -31,6 +31,7 @@ in order:
 ```
 shell-01-save-output         save a command's output to a file
 grep-01-search               find lines that contain a word
+grep-02-ignore-case          match regardless of case
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:
