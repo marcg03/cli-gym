@@ -112,6 +112,7 @@ wc-03-just-the-number          get only the number
 cut-01-characters              cut out characters
 cut-02-field                   cut out a field
 cut-03-several-fields          cut out several fields
+cut-04-field-range             cut from a field to the end
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
