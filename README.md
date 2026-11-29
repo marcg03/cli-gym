@@ -111,6 +111,7 @@ wc-02-words                    count words
 wc-03-just-the-number          get only the number
 cut-01-characters              cut out characters
 cut-02-field                   cut out a field
+cut-03-several-fields          cut out several fields
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
