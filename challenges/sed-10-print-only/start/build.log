@@ -1,0 +1,6 @@
+compiling main.c
+WARN unused variable x
+compiling util.c
+linking
+WARN deprecated flag -O1
+done
