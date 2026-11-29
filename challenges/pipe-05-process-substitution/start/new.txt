@@ -1,0 +1,4 @@
+cron
+postgres
+nginx
+sshd
