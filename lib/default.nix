@@ -1,9 +1,14 @@
-# Loads every challenges/<id>/ folder and builds, for each one, the playable
-# microVM (vms) and the NixOS self-test (tests). See README.md for the challenge format.
+# Loads every challenges/<id>/ folder and builds, for each one, the playable runner
+# (players), the microVM (vms) and the self-test (tests). See README.md for the
+# challenge format.
 { lib, pkgs, nixpkgs, microvm, challengeDir }:
 let
   ids = lib.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir challengeDir));
   load = id: import (challengeDir + "/${id}");
+
+  # A challenge with a machine needs a real system, so it runs in the microVM.
+  # One with only files and start runs in the instant sandbox.
+  needsVm = id: (load id) ? machine;
 
   # Tools you would find on a typical server, so a missing command is never the puzzle.
   baseTools = with pkgs; [
@@ -79,7 +84,32 @@ let
       }).config.microvm.declaredRunner;
     in runner // { meta = (runner.meta or { }) // { mainProgram = "microvm-run"; }; };
 
-  # `nix flake check`: the check fails on the untouched challenge and passes after the solution.
+  # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
+  sandbox = id: import ./sandbox.nix {
+    inherit pkgs id;
+    tools = baseTools ++ [ (gym id "exit to leave") ];
+    setup = copyStart "/root" (load id);
+  };
+
+  # `nix flake check` for a sandbox challenge: the same assertions as the VM
+  # self-test, as a plain build step that takes seconds.
+  quickTest = id:
+    let c = load id;
+    in pkgs.runCommand "test-${id}" { nativeBuildInputs = baseTools; } ''
+      cp ${c.check} check
+      chmod +x check
+      patchShebangs check
+      export CHALLENGE=${challengeDir + "/${id}"}
+      ${copyStart "root" c}
+      cd root
+      if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
+      bash ${c.solution}
+      ../check
+      touch $out
+    '';
+
+  # `nix flake check` for a VM challenge: the check fails on the untouched challenge
+  # and passes after the solution.
   test = id: pkgs.testers.runNixOSTest {
     name = id;
     nodes.machine.imports = [ (guest id) ];
@@ -92,7 +122,8 @@ let
   };
 in
 {
+  players = lib.genAttrs ids (id: if needsVm id then vm id else sandbox id);
   vms = lib.genAttrs ids vm;
-  tests = lib.genAttrs ids test;
+  tests = lib.genAttrs ids (id: if needsVm id then test id else quickTest id);
   shell = pkgs.mkShell { packages = [ pkgs.bashInteractive ]; };
 }
