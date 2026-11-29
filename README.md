@@ -140,6 +140,7 @@ find-07-empty                  find empty files
 find-08-not                    find what doesn't match
 find-09-or                     find one name or another
 find-10-path                   find by a folder in the path
+find-11-delete                 delete what you find
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
