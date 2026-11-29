@@ -166,6 +166,7 @@ expand-01-variable             store a value in a variable
 expand-02-braces               mark where a variable name ends
 expand-03-default              fall back to a default value
 expand-04-command-substitution use a command's output in a line
+expand-05-arithmetic           do arithmetic in the shell
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
