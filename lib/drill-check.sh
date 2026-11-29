@@ -10,17 +10,26 @@ trap 'rm -rf "$work"' EXIT
 cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
 (cd "$work" && bash "$CHALLENGE/solution.sh") || { echo "the reference solution failed"; exit 2; }
 
+# Print the first line where the expected file $1 and the player's file $2 differ.
+first_difference() {
+  awk -v got="$2" '
+    { n = NR; if ((getline g < got) <= 0) g = "(the file ends here)"
+      if ($0 != g) { e = $0; found = 1; exit } }
+    END { if (!found) { n++; e = "(the file ends here)"; if ((getline g < got) <= 0) exit }
+          printf "  line %d\n  expected: %s\n  got:      %s\n", n, e, g }' "$1"
+}
 status=0
 while IFS= read -r f; do
   if [ ! -f "$f" ]; then
-    echo "failed: $f does not exist yet"
-    status=1
-  elif [ -e "$CHALLENGE/unordered" ] && cmp -s <(sort "$work/$f") <(sort "$f"); then
-    :
+    echo "failed: $f does not exist yet"; status=1
+  elif [ -e "$CHALLENGE/unordered" ]; then
+    if ! cmp -s <(sort "$work/$f") <(sort "$f"); then
+      echo "failed: $f is not right yet (any line order is fine; compared sorted)"
+      first_difference <(sort "$work/$f") <(sort "$f"); status=1
+    fi
   elif ! cmp -s "$work/$f" "$f"; then
     echo "failed: $f is not right yet"
-    diff "$work/$f" "$f" | grep '^[<>]' | head -n 12 | sed 's/^</  expected:/; s/^>/  got:     /'
-    status=1
+    first_difference "$work/$f" "$f"; status=1
   fi
 done < <(cd "$work" && find . -type f -printf '%P\n' | sort)
 while IFS= read -r f; do
