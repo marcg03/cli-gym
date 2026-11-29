@@ -1,0 +1,4 @@
+body colour: white
+link colour: blue
+font: serif
+border colour: grey
