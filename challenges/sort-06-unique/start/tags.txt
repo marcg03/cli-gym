@@ -1,0 +1,8 @@
+linux
+bash
+nix
+bash
+linux
+awk
+nix
+bash
