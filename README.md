@@ -136,6 +136,7 @@ find-03-type                   find only folders
 find-04-iname                  find a name in any case
 find-05-maxdepth               stay near the top
 find-06-size                   find big files
+find-07-empty                  find empty files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
