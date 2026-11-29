@@ -1,0 +1,4 @@
+We run Linux on all servers.
+linux laptops: 12
+LINUX training next week, then a Linux exam.
+Windows desktops: 3

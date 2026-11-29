@@ -64,6 +64,7 @@ sed-03-delimiter               replace paths: use another delimiter
 sed-04-ampersand               reuse the match in the replacement
 sed-05-capture-groups          swap parts of a line
 sed-06-nth-match               replace only the nth match
+sed-07-ignore-case             replace regardless of case
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
