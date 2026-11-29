@@ -117,6 +117,7 @@ tr-01-translate                change characters into others
 tr-02-delete                   delete characters
 tr-03-squeeze                  squeeze repeated characters
 tr-04-one-word-per-line        put each word on its own line
+sort-01-alphabetical           sort lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
