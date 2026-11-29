@@ -39,6 +39,7 @@ grep-06-whole-word           match whole words only
 grep-07-line-start           match at the start of a line
 grep-08-line-end             match at the end of a line
 grep-09-empty-lines          remove empty lines
+grep-10-character-class      match any one of several characters
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:
