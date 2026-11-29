@@ -1,0 +1,7 @@
+/home
+/shop
+/home
+/cart
+/shop
+/home
+/about
