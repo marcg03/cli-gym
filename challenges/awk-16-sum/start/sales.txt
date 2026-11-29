@@ -1,0 +1,5 @@
+mon 120
+tue 80
+wed 150
+thu 95
+fri 211
