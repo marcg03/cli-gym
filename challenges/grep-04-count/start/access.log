@@ -1,0 +1,8 @@
+GET /index.html 200
+POST /login 302
+GET /style.css 200
+GET /logo.png 304
+PUT /api/user 204
+GET /about.html 200
+DELETE /api/user 204
+GET /favicon.ico 404
