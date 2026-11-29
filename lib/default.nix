@@ -25,15 +25,16 @@ let
     cp -r --no-preserve=mode ${c.start}/. ${dest}/
   '';
 
-  # The `gym` command for challenge id. leave says how to get out.
-  gym = id: leave:
+  # The `gym` command for challenge id. leave says how to get out, restart is the
+  # runner's script that starts the challenge over.
+  gym = id: leave: restart:
     let c = load id;
     in pkgs.writeShellApplication {
       name = "gym";
       runtimeInputs = [ pkgs.coreutils ];
       checkPhase = "";  # skip shellcheck: the variables above are filled in by Nix
       text = ''
-        TITLE=${lib.escapeShellArg c.title} LEAVE=${lib.escapeShellArg leave}
+        TITLE=${lib.escapeShellArg c.title} LEAVE=${lib.escapeShellArg leave} RESTART=${restart}
         TASK=${c.task} ANSWER=${c.answer} CHECK=${c.check} CHALLENGE=${challengeDir + "/${id}"}
       '' + builtins.readFile ./gym.sh;
     };
@@ -51,7 +52,7 @@ let
       services.getty.autologinUser = "root";
       programs.bash.loginShellInit = "cd /root; gym task";
 
-      environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave") ];
+      environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave" vmRestart) ];
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
@@ -62,7 +63,17 @@ let
       };
     };
 
-  # `nix run .#<id>`: boots the challenge in a qemu microVM on your terminal.
+  # gym restart in the VM: quit qemu with exit code 3 through its isa-debug-exit
+  # device (writing 1 to port 0xf4), and the launcher below boots a fresh VM.
+  # / is a tmpfs, so there is nothing to save first.
+  vmRestart = pkgs.writeShellScript "gym-restart" ''
+    printf '\001' | ${pkgs.coreutils}/bin/dd of=/dev/port bs=1 seek=244 count=1 status=none
+    echo "could not restart the VM: poweroff, then run the challenge again"
+    exit 1
+  '';
+
+  # `nix run .#<id>`: boots the challenge in a qemu microVM on your terminal, and
+  # boots it again, fresh, after gym restart.
   vm = id:
     let
       runner = (nixpkgs.lib.nixosSystem {
@@ -78,16 +89,35 @@ let
               interfaces = [ ];
               socket = null;
               shares = [{ proto = "9p"; tag = "ro-store"; source = "/nix/store"; mountPoint = "/nix/.ro-store"; }];
+              qemu.extraArgs = lib.optionals pkgs.stdenv.hostPlatform.isx86
+                [ "-device" "isa-debug-exit,iobase=0xf4,iosize=0x04" ];
             };
           }
         ];
       }).config.microvm.declaredRunner;
-    in runner // { meta = (runner.meta or { }) // { mainProgram = "microvm-run"; }; };
+    in pkgs.writeShellApplication {
+      name = id;
+      text = ''
+        while :; do
+          rc=0
+          ${runner}/bin/microvm-run || rc=$?
+          [ "$rc" = 3 ] || exit "$rc"
+          echo "Starting the challenge over."
+        done
+      '';
+    };
+
+  # gym restart in the sandbox: leave the shell with a note, and sandbox.nix
+  # empties /root and /tmp, copies the starting files again and opens a new shell.
+  sandboxRestart = pkgs.writeShellScript "gym-restart" ''
+    touch /tmp/.gym-restart
+    kill -USR1 "$GYM_SHELL"
+  '';
 
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id;
-    tools = baseTools ++ [ (gym id "exit to leave") ];
+    tools = baseTools ++ [ (gym id "exit to leave" sandboxRestart) ];
     setup = copyStart "/root" (load id);
   };
 

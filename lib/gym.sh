@@ -1,11 +1,12 @@
-# The `gym` command. lib/default.nix prepends TITLE, LEAVE, TASK, ANSWER, CHECK and CHALLENGE.
+# The `gym` command. lib/default.nix prepends TITLE, LEAVE, TASK, ANSWER, CHECK,
+# CHALLENGE and RESTART (the runner's script that starts the challenge over).
 case "${1:-task}" in
   task)
     echo "$TITLE"
     echo
     cat "$TASK"
     echo
-    echo "Commands: gym task | gym check | gym answer | $LEAVE"
+    echo "Commands: gym task | gym check | gym answer | gym restart | $LEAVE"
     ;;
   check)
     # The check prints its own feedback; the runner only adds the verdict.
@@ -23,5 +24,12 @@ case "${1:-task}" in
     echo
     cat "$ANSWER"
     ;;
-  *) echo "usage: gym [task|check|answer]" >&2; exit 2 ;;
+  restart)
+    if [ "${2:-}" != -y ]; then
+      read -rp "Start the challenge over? Everything you changed is lost. [y/N] " yn
+      [[ $yn == [yY]* ]] || exit 0
+    fi
+    exec "$RESTART"
+    ;;
+  *) echo "usage: gym [task|check|answer|restart]" >&2; exit 2 ;;
 esac
