@@ -108,6 +108,7 @@ tail-01-last-lines             keep the last lines
 tail-02-from-line              start from a given line
 wc-01-lines                    count lines
 wc-02-words                    count words
+wc-03-just-the-number          get only the number
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
