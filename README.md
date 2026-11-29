@@ -114,6 +114,7 @@ cut-02-field                   cut out a field
 cut-03-several-fields          cut out several fields
 cut-04-field-range             cut from a field to the end
 tr-01-translate                change characters into others
+tr-02-delete                   delete characters
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
