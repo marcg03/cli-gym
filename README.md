@@ -86,6 +86,7 @@ awk-06-separator               split on another character
 awk-07-separator-pattern       split on more than one character
 awk-08-output-separator        choose what goes between output fields
 awk-09-pattern                 select lines with a pattern
+awk-10-pattern-action          act only on matching lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
