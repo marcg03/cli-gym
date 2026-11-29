@@ -121,6 +121,7 @@ sort-01-alphabetical           sort lines
 sort-02-reverse                sort backwards
 sort-03-numeric                sort numbers by value
 sort-04-by-field               sort by one column
+sort-05-separator              sort a CSV by a column
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
