@@ -129,6 +129,7 @@ uniq-01-collapse               collapse repeated lines
 uniq-02-count                  count repeated lines
 uniq-03-only-repeated          keep only the repeated lines
 uniq-04-only-unique            keep only the lines that appear once
+uniq-05-sort-first             sort first, with a pipe
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
