@@ -1,0 +1,8 @@
+Hi team,
+the release is ready.
+Thanks!
+BEGIN SIGNATURE
+Ana Silva
+Release manager
+END SIGNATURE
+PS: cake in the kitchen

@@ -69,6 +69,7 @@ sed-08-delete-lines            delete matching lines
 sed-09-line-number             delete a line by its number
 sed-10-print-only              print only some lines
 sed-11-line-range              print a range of lines
+sed-12-pattern-range           print the lines between two patterns
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
