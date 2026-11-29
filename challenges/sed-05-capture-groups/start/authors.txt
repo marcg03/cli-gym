@@ -1,0 +1,4 @@
+Lovelace, Ada
+Turing, Alan
+Hopper, Grace
+Ritchie, Dennis
