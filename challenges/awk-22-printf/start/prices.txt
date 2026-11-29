@@ -1,0 +1,4 @@
+tea 3.5
+coffee 2
+croissant 1.25
+cake 4.1
