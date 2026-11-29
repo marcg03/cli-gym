@@ -127,6 +127,7 @@ sort-07-human-sizes            sort sizes like 2K and 1G
 sort-08-ignore-case            sort ignoring case
 uniq-01-collapse               collapse repeated lines
 uniq-02-count                  count repeated lines
+uniq-03-only-repeated          keep only the repeated lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
