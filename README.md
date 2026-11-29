@@ -179,6 +179,7 @@ expand-14-length               get the length of a value
 quote-01-single                keep text exactly as typed
 quote-02-double                keep spaces in a line
 quote-03-escape                escape one character
+quote-04-filename-spaces       use a file name with spaces
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
