@@ -147,6 +147,7 @@ xargs-01-arguments             turn lines into arguments
 xargs-02-n                     pass a few arguments at a time
 xargs-03-replace               put each line inside a command
 xargs-04-from-find             act on what find finds
+xargs-05-null                  handle names with spaces
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
