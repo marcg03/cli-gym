@@ -1,0 +1,4 @@
+cat.jpg
+notes.txt
+logo.png
+run.sh

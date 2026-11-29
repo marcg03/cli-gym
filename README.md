@@ -192,6 +192,7 @@ flow-08-for-files              repeat for each file
 flow-09-for-counter            count with a loop
 flow-10-while-read             read a file line by line
 flow-11-read-fields            read fields into variables
+flow-12-case                   choose by pattern
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
