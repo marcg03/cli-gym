@@ -181,6 +181,7 @@ quote-02-double                keep spaces in a line
 quote-03-escape                escape one character
 quote-04-filename-spaces       use a file name with spaces
 quote-05-quote-variables       quote your variables
+flow-01-and                    run a command only if the first worked
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
