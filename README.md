@@ -62,11 +62,12 @@ challenges/<id>/
   check = ./check.sh;
   solution = ./solution.sh;
   files = [ ./app.conf ];         # optional: copied into /root at boot
+  start = ./start;                # optional: a folder copied into /root at boot
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
 }
 ```
 
-`files` suits challenges about editing files. `machine` is a NixOS module and suits
+`files` and `start` suit challenges about editing files. `machine` is a NixOS module and suits
 challenges about a running system: a service to debug, a full disk, a broken mount.
 See `challenges/deleted-file-disk-full/machine.nix` for an example.
 
@@ -87,6 +88,12 @@ failed: existing comments should stay as they are
 
 FAIL (check exited 1)
 ```
+
+Drills, which ask for an exact output, can share `lib/drill-check.sh` as their check
+(`check = ../../lib/drill-check.sh;`). It runs `solution.sh` on a fresh copy of
+`start/` and compares every file there with the player's file of the same name in
+`/root`. If the drill folder has a file named `unordered`, lines are compared in any
+order.
 
 ### The answer
 

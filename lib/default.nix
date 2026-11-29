@@ -41,7 +41,10 @@ let
         # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
         script = "mkdir -p /root\n" + lib.concatMapStrings (f: ''
           cp --no-preserve=mode ${f} /root/${baseNameOf f}
-        '') (c.files or [ ]);
+        '') (c.files or [ ])
+        + lib.optionalString (c ? start) ''
+          cp -r --no-preserve=mode ${c.start}/. /root/
+        '';
       };
     };
 
