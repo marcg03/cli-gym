@@ -1,0 +1,6 @@
+bolts 120
+nuts
+washers 75
+screws: out of stock
+hinges x4
+nails (ask Sam)
