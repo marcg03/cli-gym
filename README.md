@@ -82,6 +82,7 @@ awk-02-any-field               print any field
 awk-03-several-fields          print several fields, in any order
 awk-04-last-field              print the last field
 awk-05-field-count             count the fields on each line
+awk-06-separator               split on another character
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
