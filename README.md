@@ -205,6 +205,7 @@ env-04-type                    find out what a command is
 job-01-background              run a command in the background
 job-02-suspend                 pause the command in front
 job-03-bg                      resume a paused job in the background
+job-04-fg                      bring a job back to the front
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
