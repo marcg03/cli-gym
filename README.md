@@ -94,6 +94,7 @@ awk-14-and-or                  combine conditions
 awk-15-skip-header             skip the header line
 awk-16-sum                     add up a column
 awk-17-average                 average a column
+awk-18-begin                   print something before the first line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
