@@ -206,8 +206,8 @@ FAIL (check exited 1)
 Drills, which ask for an exact output, can share `lib/drill-check.sh` as their check
 (`check = ../../lib/drill-check.sh;`). It runs `solution.sh` on a fresh copy of
 `start/` and compares every file there with the player's file of the same name in
-`/root`. If the drill folder has a file named `unordered`, lines are compared in any
-order.
+`/root`. A file of `start/` that the solution deletes must be gone too. If the drill
+folder has a file named `unordered`, lines are compared in any order.
 
 ### The answer
 
