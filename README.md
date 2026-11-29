@@ -132,6 +132,7 @@ uniq-04-only-unique            keep only the lines that appear once
 uniq-05-sort-first             sort first, with a pipe
 find-01-everything             list everything in a tree
 find-02-by-name                find files by name
+find-03-type                   find only folders
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
