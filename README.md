@@ -142,6 +142,7 @@ find-09-or                     find one name or another
 find-10-path                   find by a folder in the path
 find-11-delete                 delete what you find
 find-12-exec                   run a command on each file
+find-13-printf                 print your own format
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
