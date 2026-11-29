@@ -30,6 +30,7 @@ in order:
 
 ```
 shell-01-save-output         save a command's output to a file
+grep-01-search               find lines that contain a word
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:
