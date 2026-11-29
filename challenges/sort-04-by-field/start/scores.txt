@@ -1,0 +1,5 @@
+ana 72
+ben 9
+cara 100
+dan 58
+eva 81
