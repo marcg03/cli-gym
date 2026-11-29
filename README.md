@@ -168,6 +168,7 @@ expand-03-default              fall back to a default value
 expand-04-command-substitution use a command's output in a line
 expand-05-arithmetic           do arithmetic in the shell
 expand-06-brace-list           make several names at once
+expand-07-brace-range          make a numbered sequence
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
