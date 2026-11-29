@@ -72,6 +72,7 @@ sed-11-line-range              print a range of lines
 sed-12-pattern-range           print the lines between two patterns
 sed-13-address-and-substitute  replace only on some lines
 sed-14-insert                  insert a line before another
+sed-15-append                  add a line after another
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
