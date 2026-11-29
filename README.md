@@ -96,6 +96,7 @@ awk-16-sum                     add up a column
 awk-17-average                 average a column
 awk-18-begin                   print something before the first line
 awk-19-maximum                 find the largest value
+awk-20-count-by-key            count lines per value
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
