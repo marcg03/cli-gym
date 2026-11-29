@@ -1,0 +1,4 @@
+TODO fix login
+write tests TODO
+deploy on Friday
+TODO: update docs, TODO: tell Sam
