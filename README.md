@@ -74,6 +74,7 @@ sed-13-address-and-substitute  replace only on some lines
 sed-14-insert                  insert a line before another
 sed-15-append                  add a line after another
 sed-16-change                  replace whole lines
+sed-17-several-commands        run several commands at once
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
