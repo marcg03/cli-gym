@@ -124,6 +124,7 @@ sort-04-by-field               sort by one column
 sort-05-separator              sort a CSV by a column
 sort-06-unique                 sort and drop duplicates
 sort-07-human-sizes            sort sizes like 2K and 1G
+sort-08-ignore-case            sort ignoring case
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
