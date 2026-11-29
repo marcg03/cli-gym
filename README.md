@@ -50,6 +50,7 @@ grep-17-recursive            search a whole folder tree
 grep-18-list-files           list which files match
 grep-19-include              search only some kinds of files
 grep-20-after-context        show the lines after a match
+grep-21-context              show the lines around a match
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:

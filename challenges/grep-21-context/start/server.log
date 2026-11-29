@@ -1,0 +1,12 @@
+10:00:01 start
+10:00:02 load config
+10:00:03 ERROR config missing key 'port'
+10:00:03 using default port 80
+10:00:04 listening
+10:05:00 request /
+10:05:01 request /about
+10:09:12 ERROR disk full
+10:09:12 retrying in 5s
+10:09:17 write failed
+10:10:00 request /
+10:11:00 shutdown
