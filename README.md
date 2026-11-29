@@ -41,6 +41,7 @@ grep-08-line-end             match at the end of a line
 grep-09-empty-lines          remove empty lines
 grep-10-character-class      match any one of several characters
 grep-11-only-matching        print only the part that matches
+grep-12-extended-plus        one or more: extended patterns
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:

@@ -1,0 +1,5 @@
+tea 3
+coffee 12
+cake 7 or 9 with cream
+catering 1250
+water free
