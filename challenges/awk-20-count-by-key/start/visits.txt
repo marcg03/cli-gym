@@ -1,0 +1,6 @@
+ana /home
+ben /shop
+ana /shop
+cara /home
+ana /cart
+ben /home
