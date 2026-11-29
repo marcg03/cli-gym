@@ -208,6 +208,7 @@ job-03-bg                      resume a paused job in the background
 job-04-fg                      bring a job back to the front
 job-05-kill-job                end a job by its number
 job-06-kill-pid                end a process by its PID
+job-07-pkill                   end processes by name
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
