@@ -89,6 +89,7 @@ awk-09-pattern                 select lines with a pattern
 awk-10-pattern-action          act only on matching lines
 awk-11-number-condition        compare a field with a number
 awk-12-string-equals           match a field exactly
+awk-13-field-pattern           match a pattern in one field
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
