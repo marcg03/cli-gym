@@ -60,6 +60,7 @@ grep-20-after-context        show the lines after a match
 grep-21-context              show the lines around a match
 sed-01-substitute              replace text in every line
 sed-02-global                  replace every match, not just the first
+sed-03-delimiter               replace paths: use another delimiter
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:

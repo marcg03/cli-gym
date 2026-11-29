@@ -1,0 +1,4 @@
+PATH=/usr/local/bin:/usr/bin
+exec /usr/local/bin/backup --daily
+log to /var/log/backup.log
+copy /usr/local/bin/tool /usr/local/bin/tool.old
