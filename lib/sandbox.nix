@@ -2,8 +2,9 @@
 # looks like the VM (root in /root, the same tools, the gym command) but starts
 # instantly. Only /nix/store is shared with your computer, read-only. /root and
 # /tmp are empty tmpfs, there is no network, and everything is gone on exit.
-{ pkgs, id, tools, setup }:
+{ pkgs, id, tools, setup, historyNow }:
 let
+  inherit (pkgs) lib;
   env = pkgs.buildEnv {
     name = "gym-${id}-tools";
     paths = tools ++ [ pkgs.bashInteractive pkgs.ncurses ];
@@ -14,6 +15,7 @@ let
     echo 'root:x:0:0:root:/root:${pkgs.bashInteractive}/bin/bash' > $out/passwd
     echo 'root:x:0:' > $out/group
     echo 'PS1="root@gym:\w# "; export GYM_SHELL=$$; trap "exit 0" USR1' > $out/bashrc
+    echo ${lib.escapeShellArg historyNow} >> $out/bashrc
   '';
 
   # Runs the challenge, and runs it again from scratch after gym restart.

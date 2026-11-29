@@ -13,7 +13,7 @@ let
   # Tools you would find on a typical server, so a missing command is never the puzzle.
   baseTools = with pkgs; [
     coreutils gnused gnugrep gawk findutils diffutils less vim nano
-    lsof psmisc file tree
+    lsof psmisc procps file tree
   ];
 
   # Shell commands that copy a challenge's starting files into the folder dest.
@@ -24,6 +24,10 @@ let
   + lib.optionalString (c ? start) ''
     cp -r --no-preserve=mode ${c.start}/. ${dest}/
   '';
+
+  # Bash writes history only on exit. This saves each command to ~/.bash_history as
+  # soon as it runs, so the job control and history drills can check what you typed.
+  historyNow = ''PROMPT_COMMAND="history -a''${PROMPT_COMMAND:+; $PROMPT_COMMAND}"'';
 
   # The `gym` command for challenge id. leave says how to get out, restart is the
   # runner's script that starts the challenge over.
@@ -51,6 +55,8 @@ let
 
       services.getty.autologinUser = "root";
       programs.bash.loginShellInit = "cd /root; gym task";
+      # Save each command to ~/.bash_history right away, so checks can see it.
+      programs.bash.interactiveShellInit = historyNow;
 
       environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave" vmRestart) ];
 
@@ -116,7 +122,7 @@ let
 
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
-    inherit pkgs id;
+    inherit pkgs id historyNow;
     tools = baseTools ++ [ (gym id "exit to leave" sandboxRestart) ];
     setup = copyStart "/root" (load id);
   };
