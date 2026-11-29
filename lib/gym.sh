@@ -1,11 +1,11 @@
-# The in-VM `gym` command. lib/default.nix prepends TITLE, TASK, ANSWER, CHECK and CHALLENGE.
+# The `gym` command. lib/default.nix prepends TITLE, LEAVE, TASK, ANSWER, CHECK and CHALLENGE.
 case "${1:-task}" in
   task)
     echo "$TITLE"
     echo
     cat "$TASK"
     echo
-    echo "Commands: gym task | gym check | gym answer | poweroff to leave"
+    echo "Commands: gym task | gym check | gym answer | $LEAVE"
     ;;
   check)
     # The check prints its own feedback; the runner only adds the verdict.
