@@ -1,0 +1,6 @@
+ana sales 3200 Lisbon
+ben support 2100 Oslo
+cara sales 4100 Quito
+dan admin 2800 Lisbon
+eva support 2600 Oslo
+fin sales 3900 Lima
