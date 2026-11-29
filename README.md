@@ -175,6 +175,7 @@ expand-10-glob-class           match a set of characters
 expand-11-strip-suffix         cut the end off a value
 expand-12-strip-prefix         cut the start off a value
 expand-13-replace              replace text in a value
+expand-14-length               get the length of a value
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
