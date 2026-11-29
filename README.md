@@ -47,6 +47,7 @@ grep-14-fixed-strings        search for text that looks like a pattern
 grep-15-several-files        search several files at once
 grep-16-no-filename          hide the file names
 grep-17-recursive            search a whole folder tree
+grep-18-list-files           list which files match
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:
