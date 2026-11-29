@@ -84,6 +84,7 @@ awk-04-last-field              print the last field
 awk-05-field-count             count the fields on each line
 awk-06-separator               split on another character
 awk-07-separator-pattern       split on more than one character
+awk-08-output-separator        choose what goes between output fields
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
