@@ -1,0 +1,4 @@
+ana,Lisbon,32
+ben;Oslo;41
+cara,Quito,28
+dan;Lima;35
