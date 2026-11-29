@@ -184,6 +184,7 @@ quote-05-quote-variables       quote your variables
 flow-01-and                    run a command only if the first worked
 flow-02-or                     run a command only if the first failed
 flow-03-exit-status            read the exit status
+flow-04-if-file                test whether a file exists
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
