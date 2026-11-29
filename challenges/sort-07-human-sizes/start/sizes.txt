@@ -1,0 +1,5 @@
+1.2M	docs
+900K	src
+3.4G	videos
+15M	photos
+4.0K	notes
