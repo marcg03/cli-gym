@@ -213,6 +213,7 @@ hist-01-repeat-last            repeat the last command
 hist-02-last-argument          reuse the last argument
 hist-03-search                 search your history
 hist-04-by-number              rerun a command by its number
+rl-01-tab                      let the shell finish names
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
