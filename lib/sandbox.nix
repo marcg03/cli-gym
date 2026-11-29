@@ -13,14 +13,24 @@ let
     mkdir $out
     echo 'root:x:0:0:root:/root:${pkgs.bashInteractive}/bin/bash' > $out/passwd
     echo 'root:x:0:' > $out/group
-    echo 'PS1="root@gym:\w# "' > $out/bashrc
+    echo 'PS1="root@gym:\w# "; export GYM_SHELL=$$; trap "exit 0" USR1' > $out/bashrc
   '';
 
+  # Runs the challenge, and runs it again from scratch after gym restart.
   start = pkgs.writeShellScript "gym-${id}-start" ''
-    ${setup}
-    cd /root
-    gym task
-    exec bash --rcfile /etc/bashrc -i
+    while :; do
+      cd /
+      find /root /tmp -mindepth 1 -delete
+      ${setup}
+      cd /root
+      gym task
+      bash --rcfile /etc/bashrc -i
+      rc=$?
+      [ -e /tmp/.gym-restart ] || exit "$rc"
+      echo
+      echo "Starting the challenge over."
+      echo
+    done
   '';
 in
 pkgs.writeShellApplication {

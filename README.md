@@ -110,6 +110,7 @@ Either way you are root in `/root`, and the task is shown when you arrive:
 gym task     # show the task again
 gym check    # run the challenge's check
 gym answer   # flip the card: the explained solution
+gym restart  # start over from a fresh copy, in a new shell (the VM reboots)
 exit         # leave the sandbox (poweroff in the VM)
 ```
 
