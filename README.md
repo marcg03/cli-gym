@@ -79,6 +79,7 @@ sed-18-in-place                edit the file itself
 sed-19-backup                  edit in place and keep a backup
 awk-01-first-field             print the first field
 awk-02-any-field               print any field
+awk-03-several-fields          print several fields, in any order
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
