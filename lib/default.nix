@@ -5,6 +5,34 @@ let
   ids = lib.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir challengeDir));
   load = id: import (challengeDir + "/${id}");
 
+  # Tools you would find on a typical server, so a missing command is never the puzzle.
+  baseTools = with pkgs; [
+    coreutils gnused gnugrep gawk findutils diffutils less vim nano
+    lsof psmisc file tree
+  ];
+
+  # Shell commands that copy a challenge's starting files into the folder dest.
+  # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
+  copyStart = dest: c: "mkdir -p ${dest}\n" + lib.concatMapStrings (f: ''
+    cp --no-preserve=mode ${f} ${dest}/${baseNameOf f}
+  '') (c.files or [ ])
+  + lib.optionalString (c ? start) ''
+    cp -r --no-preserve=mode ${c.start}/. ${dest}/
+  '';
+
+  # The `gym` command for challenge id. leave says how to get out.
+  gym = id: leave:
+    let c = load id;
+    in pkgs.writeShellApplication {
+      name = "gym";
+      runtimeInputs = [ pkgs.coreutils ];
+      checkPhase = "";  # skip shellcheck: the variables above are filled in by Nix
+      text = ''
+        TITLE=${lib.escapeShellArg c.title} LEAVE=${lib.escapeShellArg leave}
+        TASK=${c.task} ANSWER=${c.answer} CHECK=${c.check} CHALLENGE=${challengeDir + "/${id}"}
+      '' + builtins.readFile ./gym.sh;
+    };
+
   # NixOS config shared by the playable microVM and the self-test VM.
   guest = id:
     let c = load id;
@@ -18,33 +46,14 @@ let
       services.getty.autologinUser = "root";
       programs.bash.loginShellInit = "cd /root; gym task";
 
-      environment.systemPackages = with pkgs; [
-        (writeShellApplication {
-          name = "gym";
-          runtimeInputs = [ coreutils ];
-          checkPhase = "";  # skip shellcheck: the variables above are filled in by Nix
-          text = ''
-            TITLE=${lib.escapeShellArg c.title}
-            TASK=${c.task} ANSWER=${c.answer} CHECK=${c.check} CHALLENGE=${challengeDir + "/${id}"}
-          '' + builtins.readFile ./gym.sh;
-        })
-        # Tools you would find on a typical server, so a missing command is never the puzzle.
-        coreutils gnused gnugrep gawk findutils diffutils less vim nano
-        lsof psmisc file tree
-      ];
+      environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave") ];
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
         wantedBy = [ "multi-user.target" ];
         before = [ "getty.target" ];
         serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
-        # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
-        script = "mkdir -p /root\n" + lib.concatMapStrings (f: ''
-          cp --no-preserve=mode ${f} /root/${baseNameOf f}
-        '') (c.files or [ ])
-        + lib.optionalString (c ? start) ''
-          cp -r --no-preserve=mode ${c.start}/. /root/
-        '';
+        script = copyStart "/root" c;
       };
     };
 
