@@ -119,6 +119,7 @@ tr-03-squeeze                  squeeze repeated characters
 tr-04-one-word-per-line        put each word on its own line
 sort-01-alphabetical           sort lines
 sort-02-reverse                sort backwards
+sort-03-numeric                sort numbers by value
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
