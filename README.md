@@ -77,6 +77,7 @@ sed-16-change                  replace whole lines
 sed-17-several-commands        run several commands at once
 sed-18-in-place                edit the file itself
 sed-19-backup                  edit in place and keep a backup
+awk-01-first-field             print the first field
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
