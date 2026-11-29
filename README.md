@@ -58,6 +58,7 @@ grep-18-list-files           list which files match
 grep-19-include              search only some kinds of files
 grep-20-after-context        show the lines after a match
 grep-21-context              show the lines around a match
+sed-01-substitute              replace text in every line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
