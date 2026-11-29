@@ -158,6 +158,7 @@ redirect-07-group              redirect several commands at once
 redirect-08-heredoc            write lines straight from the shell
 redirect-09-herestring         feed a string as input
 pipe-01-chain                  pipe one command into another
+pipe-02-errors-too             pipe the errors too
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
