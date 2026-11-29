@@ -1,6 +1,6 @@
 # Plan: an instant runner for file-only challenges
 
-Status: plan only, nothing built yet.
+Status: built on claude/project-thread-qkwx8s (2026-11-29).
 
 ## The problem
 
