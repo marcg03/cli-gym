@@ -134,6 +134,7 @@ find-01-everything             list everything in a tree
 find-02-by-name                find files by name
 find-03-type                   find only folders
 find-04-iname                  find a name in any case
+find-05-maxdepth               stay near the top
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
