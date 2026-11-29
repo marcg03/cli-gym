@@ -1,0 +1,7 @@
+1 Arrival
+2 The village
+3 Market day
+4 The storm
+5 Repairs
+6 A letter
+7 Departure
