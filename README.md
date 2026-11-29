@@ -104,6 +104,7 @@ awk-24-toupper                 change the case of a field
 awk-25-gsub                    replace text inside awk
 head-01-first-lines            keep the first lines
 head-02-all-but-last           drop the last lines
+tail-01-last-lines             keep the last lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
