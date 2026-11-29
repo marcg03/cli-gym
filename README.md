@@ -33,6 +33,7 @@ shell-01-save-output         save a command's output to a file
 grep-01-search               find lines that contain a word
 grep-02-ignore-case          match regardless of case
 grep-03-invert               keep the lines that don't match
+grep-04-count                count matching lines
 ```
 
 You are logged in as root in `/root`, and the task is shown on login:
