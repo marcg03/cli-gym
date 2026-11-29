@@ -155,6 +155,7 @@ redirect-04-discard            throw the errors away
 redirect-05-both               save output and errors together
 redirect-06-both-short         save both with the short form
 redirect-07-group              redirect several commands at once
+redirect-08-heredoc            write lines straight from the shell
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
