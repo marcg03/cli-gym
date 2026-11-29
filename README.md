@@ -62,6 +62,7 @@ sed-01-substitute              replace text in every line
 sed-02-global                  replace every match, not just the first
 sed-03-delimiter               replace paths: use another delimiter
 sed-04-ampersand               reuse the match in the replacement
+sed-05-capture-groups          swap parts of a line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
