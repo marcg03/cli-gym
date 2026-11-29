@@ -68,6 +68,7 @@ sed-07-ignore-case             replace regardless of case
 sed-08-delete-lines            delete matching lines
 sed-09-line-number             delete a line by its number
 sed-10-print-only              print only some lines
+sed-11-line-range              print a range of lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
