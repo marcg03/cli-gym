@@ -99,6 +99,7 @@ awk-19-maximum                 find the largest value
 awk-20-count-by-key            count lines per value
 awk-21-sum-by-key              add up per value
 awk-22-printf                  format the output
+awk-23-length                  use the length of a line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
