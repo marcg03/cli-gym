@@ -850,6 +850,7 @@ bash-23-nullglob               handle a glob that matches nothing
 bash-24-globstar               match files at any depth with a glob
 bash-25-extglob                delete all files but some
 bash-26-last-line              read a last line without a newline
+bash-27-pipe-subshell          keep a variable set inside a loop
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
