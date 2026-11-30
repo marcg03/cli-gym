@@ -809,6 +809,7 @@ perf-03-repeat                 measure run-to-run variation
 gcc-13-static-lib              build and use a static library
 gcc-14-shared-lib              build and use a shared library
 gcc-15-rpath                   make a program find its library
+gcc-16-link-order              fix a link that misses a symbol
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
