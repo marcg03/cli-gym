@@ -515,6 +515,7 @@ git-76-ignore-revs-file        always skip formatting commits in blame
 git-77-notes                   attach a note to a commit
 git-78-bundle                  pack a repository into one file
 git-79-format-patch            turn commits into patch files
+git-80-am                      apply emailed patches as commits
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
