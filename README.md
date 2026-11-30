@@ -399,6 +399,7 @@ git-11-log-author              filter commits by author
 git-12-log-grep                search commit messages
 git-13-log-file                list the commits that touched a file
 git-14-log-pickaxe             find when a line appeared
+git-15-range                   list commits on one branch only
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
