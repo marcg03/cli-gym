@@ -392,6 +392,7 @@ git-04-add-all                 stage everything, deletions too
 git-05-commit                  commit with a message
 git-06-diff                    see unstaged changes
 git-07-diff-staged             see staged changes
+git-08-log-oneline             list commits briefly
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
