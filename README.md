@@ -341,6 +341,17 @@ oom-01-victim                  find what the OOM killer killed
 oom-02-limit                   fix a service killed for memory
 oops-01-trace                  read a kernel call trace
 hang-01-unkillable             unblock a process stuck on a disk
+cg-01-which                    find a process's cgroup
+cg-02-memory-max               read a cgroup limit
+cg-03-cpu-quota                limit a service's CPU
+cg-04-run-limited              run a command with a memory limit
+cg-05-slow-service             find why a service is slow
+ns-01-unshare                  run a program in its own network
+ns-02-lsns                     list namespaces
+ns-03-nsenter                  look inside a namespace
+cap-01-getcap                  read a file's capabilities
+cap-02-setcap                  give a program a capability
+cap-03-port-denied             let a service bind a low port
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
