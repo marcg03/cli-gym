@@ -307,6 +307,7 @@ cat-02-show-all                show invisible characters
 tac-01-reverse                 print a file backwards
 stat-01-format                 print chosen file details
 file-01-type                   find out what a file is
+du-01-summary                  measure a folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
