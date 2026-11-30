@@ -286,12 +286,20 @@ diff-04-patch                  apply a patch
 Graphics drills (prototype) render headless on the CPU: Xvfb as the screen and
 Mesa's llvmpipe for OpenGL, so no GPU or display is needed. `render ./main` or
 `render shader.frag` shows the window in the terminal, and the check compares it
-with the reference picture, with a small tolerance.
+with the reference picture, with a small tolerance. A shader that uses `time` is
+compared at each moment listed in the drill's `times` file.
 
 ```
 raylib-01-rectangle            draw a rectangle
+raylib-02-circle               draw a circle
+raylib-03-color                use your own color
+raylib-04-texture              draw a picture
 glsl-01-solid-color            paint one color
 glsl-02-gradient               fade across the window
+glsl-03-circle                 draw a circle
+glsl-04-time                   animate with time
+glsl-05-vec4                   fix a vector size
+glsl-06-mix                    blend two colors
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:

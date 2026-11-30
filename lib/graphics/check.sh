@@ -18,24 +18,32 @@ if [ -e "$CHALLENGE/start/Makefile" ]; then
 else
   target=shader.frag
 fi
-render -q "$work/ref/$target" "$work/expected.png" || { echo "the reference solution does not render"; exit 2; }
-if ! render -q "./$target" "$work/got.png"; then echo "failed: $target did not render"; exit 1; fi
+# Shaders that use `time` are compared at each time listed in the drill's file
+# named times, so an answer can't be a single frozen picture.
+times=$(cat "$CHALLENGE/times" 2>/dev/null || echo 1)
+for t in $times; do
+  export RENDER_TIME=$t
+  render -q "$work/ref/$target" "$work/expected.png" || { echo "the reference solution does not render"; exit 2; }
+  if ! render -q "./$target" "$work/got.png"; then echo "failed: $target did not render"; exit 1; fi
 
-size=$(magick identify -format '%wx%h' "$work/expected.png")
-got_size=$(magick identify -format '%wx%h' "$work/got.png")
-if [ "$size" = "$got_size" ]; then
-  # Count the pixels where a color channel is off by more than 5%.
-  diff=$(magick "$work/expected.png" "$work/got.png" -compose difference -composite \
-         -separate -evaluate-sequence max -threshold 5% -format '%[fx:round(mean*w*h)]' info:)
-  total=$(( ${size%x*} * ${size#*x} ))
-  # Up to 0.5% of the pixels may differ: edges can be drawn slightly differently.
-  [ "$diff" -le $(( total / 200 )) ] && { echo "right"; exit 0; }
-  echo "failed: $diff of $total pixels differ"
-else
-  echo "failed: the window is $got_size, expected $size"
-fi
-echo "expected:"
-chafa --size=40x20 "$work/expected.png"
-echo "got:"
-chafa --size=40x20 "$work/got.png"
-exit 1
+  size=$(magick identify -format '%wx%h' "$work/expected.png")
+  got_size=$(magick identify -format '%wx%h' "$work/got.png")
+  if [ "$size" = "$got_size" ]; then
+    # Count the pixels where a color channel is off by more than 5%.
+    diff=$(magick "$work/expected.png" "$work/got.png" -compose difference -composite \
+           -separate -evaluate-sequence max -threshold 5% -format '%[fx:round(mean*w*h)]' info:)
+    total=$(( ${size%x*} * ${size#*x} ))
+    # Up to 0.5% of the pixels may differ: edges can be drawn slightly differently.
+    [ "$diff" -le $(( total / 200 )) ] && continue
+    echo "failed: $diff of $total pixels differ"
+  else
+    echo "failed: the window is $got_size, expected $size"
+  fi
+  [ "$times" = 1 ] || echo "(at time = $t)"
+  echo "expected:"
+  chafa --size=40x20 "$work/expected.png"
+  echo "got:"
+  chafa --size=40x20 "$work/got.png"
+  exit 1
+done
+echo "right"

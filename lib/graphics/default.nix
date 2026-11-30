@@ -20,7 +20,7 @@ let
 
   render = pkgs.writeShellApplication {
     name = "render";
-    runtimeInputs = with pkgs; [ coreutils xorg-server xwininfo imagemagick chafa glslang shaderView ];
+    runtimeInputs = with pkgs; [ coreutils gnugrep gawk diffutils xorg-server xwininfo imagemagick chafa glslang shaderView ];
     checkPhase = "";
     runtimeEnv = {
       # Software OpenGL: Mesa's llvmpipe, for Xvfb and for the program.
