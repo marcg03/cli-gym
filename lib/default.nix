@@ -16,6 +16,9 @@ let
     lsof psmisc procps file tree gnutar gzip gnupatch zsh
   ];
 
+  # A challenge's own tools on top of the base ones: `tools = pkgs: [ ... ];`.
+  tools = id: baseTools ++ ((load id).tools or (_: [ ])) pkgs;
+
   # Shell commands that copy a challenge's starting files into the folder dest.
   # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
   copyStart = dest: c: "mkdir -p ${dest}\n" + lib.concatMapStrings (f: ''
@@ -58,7 +61,7 @@ let
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
 
-      environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave" vmRestart) ];
+      environment.systemPackages = tools id ++ [ (gym id "poweroff to leave" vmRestart) ];
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
@@ -123,7 +126,7 @@ let
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
-    tools = baseTools ++ [ (gym id "exit to leave" sandboxRestart) ];
+    tools = tools id ++ [ (gym id "exit to leave" sandboxRestart) ];
     setup = copyStart "/root" (load id);
   };
 
@@ -131,7 +134,7 @@ let
   # self-test, as a plain build step that takes seconds.
   quickTest = id:
     let c = load id;
-    in pkgs.runCommand "test-${id}" { nativeBuildInputs = baseTools; } ''
+    in pkgs.runCommand "test-${id}" { nativeBuildInputs = tools id; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check

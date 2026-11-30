@@ -283,6 +283,17 @@ diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
 ```
 
+Graphics drills (prototype) render headless on the CPU: Xvfb as the screen and
+Mesa's llvmpipe for OpenGL, so no GPU or display is needed. `render ./main` or
+`render shader.frag` shows the window in the terminal, and the check compares it
+with the reference picture, with a small tolerance.
+
+```
+raylib-01-rectangle            draw a rectangle
+glsl-01-solid-color            paint one color
+glsl-02-gradient               fade across the window
+```
+
 Either way you are root in `/root`, and the task is shown when you arrive:
 
 ```
@@ -325,6 +336,7 @@ challenges/<id>/
   files = [ ./app.conf ];         # optional: copied into /root at boot
   start = ./start;                # optional: a folder copied into /root at boot
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
+  tools = pkgs: [ pkgs.jq ];      # optional: extra tools, in the sandbox and the VM
 }
 ```
 
@@ -387,5 +399,6 @@ lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
+lib/graphics/      headless rendering tools and the check for the graphics drills
 challenges/<id>/   one folder per challenge
 ```
