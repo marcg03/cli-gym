@@ -337,6 +337,7 @@ ls-02-by-size                  sort by size
 ls-03-reverse                  reverse the order
 ls-04-recursive                list a whole tree
 ls-05-directory                list a folder, not its contents
+ls-06-classify                 mark folders and links
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
