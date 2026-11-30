@@ -1,0 +1,6 @@
+[
+  {"name": "lamp", "price": 45},
+  {"name": "desk", "price": 120},
+  {"name": "chair", "price": 80},
+  {"name": "pen", "price": 3}
+]
