@@ -400,6 +400,7 @@ git-12-log-grep                search commit messages
 git-13-log-file                list the commits that touched a file
 git-14-log-pickaxe             find when a line appeared
 git-15-range                   list commits on one branch only
+git-16-show-old-file           read a file from an earlier commit
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
