@@ -794,6 +794,7 @@ gdb-05-condition               stop only when a condition holds
 gdb-06-watch                   find what changes a variable
 gdb-07-finish                  get a function's return value
 gdb-08-examine                 read a string from memory
+gdb-09-array                   print a heap array
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
