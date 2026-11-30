@@ -270,6 +270,7 @@ svc-03-journal                 read a service's log
 svc-04-failed                  list failed services
 svc-05-unit-setting            read a setting of a service
 tar-01-create                  pack a folder into an archive
+tar-02-list                    list what's in an archive
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
