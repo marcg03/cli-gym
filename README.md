@@ -718,6 +718,7 @@ ps-02-pkill-exact              kill processes by exact name
 ps-03-columns                  choose ps columns
 ps-04-sort-mem                 find the process using the most memory
 ps-05-parent                   find a process's parent
+ps-06-zombie                   find who leaves a zombie
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
