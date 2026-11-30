@@ -267,6 +267,7 @@ proc-05-port                   find what listens on a port
 svc-01-start                   start a service
 svc-02-restart                 make a service read its new config
 svc-03-journal                 read a service's log
+svc-04-failed                  list failed services
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
