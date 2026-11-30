@@ -217,6 +217,7 @@ rl-01-tab                      let the shell finish names
 rl-02-line-start               fix the start of a command
 bash-01-local                  keep a variable inside a function
 bash-02-return-status          return success or failure
+bash-03-function-output        get a value out of a function
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
