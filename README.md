@@ -336,6 +336,7 @@ sys-02-cpus                    count the CPUs
 sys-03-memory                  see free memory
 svc-06-stop                    stop a service
 svc-07-is-active               ask whether services run
+svc-08-is-enabled              ask whether services start at boot
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
