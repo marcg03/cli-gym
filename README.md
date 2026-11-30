@@ -653,6 +653,7 @@ jq-18-exit-status              use jq's answer in a shell test
 yq-01-read                     read a value from YAML
 yq-02-to-json                  convert YAML to JSON
 yq-03-in-place                 edit a YAML file in place
+yq-04-documents                pick one document from many
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
