@@ -37,5 +37,9 @@ while IFS= read -r f; do
     echo "failed: $f should be gone"; status=1
   fi
 done < <([ -d "$CHALLENGE/start" ] && cd "$CHALLENGE/start" && find . -type f -printf '%P\n' | sort)
+# Files you made that the answer doesn't, such as a stray > inside [ ], are worth a look.
+while IFS= read -r f; do
+  [ -e "$work/$f" ] || echo "note: you also made $f, which the answer doesn't"
+done < <(find . -type f ! -path '*/.*' -printf '%P\n' | sort)
 [ "$status" = 0 ] && echo "right"
 exit "$status"
