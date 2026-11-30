@@ -602,6 +602,7 @@ nixlang-17-map-attrs           transform each value of a set
 nixlang-18-list-to-attrs       build a set from a list
 nixlang-19-set-pattern         take named arguments with defaults
 nixlang-20-ellipsis            accept extra arguments
+nixlang-21-with-scope          know which name wins
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
