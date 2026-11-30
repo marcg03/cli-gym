@@ -636,6 +636,7 @@ jq-01-field                    read a nested field
 jq-02-raw                      print strings without quotes
 jq-03-iterate                  take each element of an array
 jq-04-select                   keep elements that match
+jq-05-map                      build a new array
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
