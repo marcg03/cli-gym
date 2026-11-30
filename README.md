@@ -608,6 +608,7 @@ nixlang-23-try-eval            catch an evaluation error
 nixlang-24-json                read JSON
 nixlang-25-string-functions    split and join strings
 nixlang-26-filter-attrs        keep only some attributes
+rg-01-search                   search a tree
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
