@@ -888,6 +888,7 @@ jq-29-all                      test every element of an array
 jq-30-walk                     change values at every depth
 rg-13-fixed                    search for a literal string
 rg-14-replace                  print a captured group
+rg-15-count-matches            count matches, not lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
