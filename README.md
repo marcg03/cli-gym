@@ -828,6 +828,7 @@ objcopy-01-split-debug         ship a binary without its debug info
 ld-01-preload                  override a library function
 objdump-04-function            disassemble one function
 ssh-14-remote-command          run a command on a server
+ssh-15-local-forward           reach a server-only port through a tunnel
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
