@@ -438,6 +438,7 @@ git-50-clone                   copy a repository
 git-51-remote-add              connect a remote
 git-52-push-upstream           push a new branch
 git-53-fetch                   see what's new on the server
+git-54-pull-rebase             pull without a merge commit
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
