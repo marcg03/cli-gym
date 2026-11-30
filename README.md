@@ -300,6 +300,17 @@ swap-02-resume                 set the hibernation resume device
 swap-03-resume-offset          find a swap file's resume offset
 imp-01-binds                   list what is bind-mounted
 imp-02-not-persisted           keep a folder across wiped boots
+raid-01-mirror                 make a RAID 1 mirror
+raid-02-failed                 find the failed disk of an array
+raid-03-replace                replace a failed RAID disk
+dm-01-table                    read a device-mapper table
+dm-02-linear                   map part of a disk with device-mapper
+dm-03-io-error                 fix a device that returns I/O errors
+blk-01-scheduler               change a disk's I/O scheduler
+blk-02-read-only               make a disk read-only
+blk-03-stats                   read a disk's I/O counters
+blk-04-busy                    unmount a busy filesystem
+blk-05-wipefs                  erase filesystem signatures
 mod-01-parameter               set a module parameter
 mod-02-load                    load a module
 mod-03-unload                  unload a module
