@@ -292,6 +292,7 @@ journal-08-field               filter by a journal field
 journal-09-since               show a time window
 journal-10-follow              follow a log live
 journal-11-disk-usage          see how big the journal is
+journal-12-vacuum              shrink the journal
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
