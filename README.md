@@ -535,6 +535,7 @@ git-96-cat-file                read a raw commit object
 git-97-hash-object             compute a file's object hash
 git-98-ls-tree                 list a commit's files with their hashes
 git-99-update-ref              move a branch with plumbing
+git-100-merge-base             find where two branches split
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
