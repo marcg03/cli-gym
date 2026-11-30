@@ -504,6 +504,7 @@ git-65-squash                  squash commits into one
 git-66-reword                  fix an older commit message
 git-67-drop                    remove a commit from the middle
 git-68-fixup-autosquash        fold a fix into an older commit
+git-69-rebase-onto             move a branch to another base
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
