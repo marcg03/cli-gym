@@ -431,6 +431,7 @@ git-43-ignore                  ignore a kind of file
 git-44-check-ignore            find why a file is ignored
 git-45-rm-cached               stop tracking a file but keep it
 git-46-ls-files                list the tracked files
+git-47-tag                     tag a release
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
