@@ -8,7 +8,7 @@
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 [ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
-(cd "$work" && bash "$CHALLENGE/solution.sh") || { echo "the reference solution failed"; exit 2; }
+(cd "$work" && bash "$CHALLENGE/solution.sh" 2>/dev/null) || { echo "the reference solution failed"; exit 2; }
 
 # Print the first line where the expected file $1 and the player's file $2 differ.
 first_difference() {
