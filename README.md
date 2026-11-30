@@ -414,6 +414,7 @@ git-26-reset-hard              drop the last commits entirely
 git-27-revert                  undo a pushed commit safely
 git-28-restore-old             bring back an older version of a file
 git-29-reflog                  recover a lost commit
+git-30-clean                   delete untracked files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
