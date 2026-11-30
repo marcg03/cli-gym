@@ -531,6 +531,7 @@ git-92-delete-remote-branch    delete a branch on the server
 git-93-fetch-refspec           fetch a branch into a local branch
 git-94-gc                      pack loose objects
 git-95-fsck-lost               find a dropped stash
+git-96-cat-file                read a raw commit object
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
