@@ -1,0 +1,1 @@
+chmod g+s team
