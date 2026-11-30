@@ -8,5 +8,9 @@ typed() { grep -qxE " *$1 *" .bash_history 2>/dev/null; }
 fail() { echo "failed: $1"; exit 1; }
 
 typed 'cat notes.txt' || fail "run cat notes.txt first"
-cmp -s notes.txt out.txt || fail "out.txt should hold what cat notes.txt prints"
+if ! cmp -s notes.txt out.txt; then
+  echo "failed: out.txt should hold exactly what cat notes.txt prints. It holds:"
+  head -n 5 out.txt 2>/dev/null | sed 's/^/  /'
+  exit 1
+fi
 echo right
