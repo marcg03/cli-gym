@@ -459,6 +459,7 @@ make-05-jobs                   build in parallel
 make-06-always                 rebuild everything
 make-07-write-rule             write a rule
 make-08-phony                  fix a target that never runs
+make-09-pattern-rule           build any object file with one rule
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
