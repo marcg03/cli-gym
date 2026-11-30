@@ -662,6 +662,7 @@ sqlite-05-import               load a CSV file into a table
 sqlite-06-query-plan           see whether a query uses an index
 py-01-one-liner                run Python from the command line
 py-02-json-tool                pretty-print JSON with Python
+py-03-venv                     create a virtual environment
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
