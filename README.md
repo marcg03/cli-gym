@@ -875,6 +875,7 @@ find-22-size-round             find files under a size
 find-23-or-exec                combine OR with an action
 find-24-mindepth               list a folder's direct entries
 jq-19-argjson                  pass a number into jq
+jq-20-test                     filter with a regex
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
