@@ -523,6 +523,7 @@ git-84-pre-commit-hook         block a commit with a hook
 git-85-commit-msg-hook         require a ticket in every message
 git-86-hooks-path              use the team's shared hooks
 git-87-eol                     force line endings for some files
+git-88-binary-attr             treat a file type as binary
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
