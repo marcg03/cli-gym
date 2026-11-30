@@ -313,6 +313,7 @@ df-01-human                    see free disk space
 df-02-type                     find a filesystem's type
 date-01-format                 print the date your way
 date-02-relative               work out a date from today
+date-03-from-epoch             turn a timestamp into a date
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
