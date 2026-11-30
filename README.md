@@ -739,6 +739,7 @@ ssh-02-fingerprint             show a key's fingerprint
 ssh-03-pubkey                  rebuild a lost public key
 ssh-04-passphrase              change a key's passphrase
 ssh-05-known-hosts             forget a changed host key
+ssh-06-first-match             find which config value wins
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
