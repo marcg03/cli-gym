@@ -299,6 +299,7 @@ touch-01-date                  set a file's time
 truncate-01-empty              empty a file without deleting it
 ln-01-symlink                  make a symbolic link
 ln-02-hard                     make a hard link
+ln-03-readlink                 read where a link points
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
