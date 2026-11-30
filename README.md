@@ -765,6 +765,7 @@ openssl-02-genkey              generate a private key
 openssl-03-self-signed         make a self-signed certificate
 openssl-04-expiry              read when a certificate expires
 openssl-05-san                 read a certificate's names
+openssl-06-verify              find the certificate a CA signed
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
