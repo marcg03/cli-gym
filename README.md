@@ -817,6 +817,7 @@ make-13-one-shell              fix a recipe that loses its cd
 make-14-dollar                 use a shell variable in a recipe
 make-15-order-only             stop a folder from forcing rebuilds
 readelf-05-runpath             read where a program looks for libraries
+readelf-06-build-id            read a binary's build ID
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
