@@ -464,6 +464,7 @@ make-10-keep-going             keep building after a failure
 gdb-01-backtrace               find where a program crashes
 gdb-02-break-print             stop at a function and print a value
 gdb-03-args                    debug a program that takes arguments
+strace-01-trace-open           see which files a program opens
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
