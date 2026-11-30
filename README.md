@@ -418,6 +418,7 @@ git-30-clean                   delete untracked files
 git-31-branch-create           create a branch and switch to it
 git-32-branch-list             list the branches
 git-33-branch-merged           list branches already merged
+git-34-branch-delete           delete a merged branch
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
