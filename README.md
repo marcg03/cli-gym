@@ -518,6 +518,7 @@ git-79-format-patch            turn commits into patch files
 git-80-am                      apply emailed patches as commits
 git-81-apply                   apply a diff without committing
 git-82-filter-branch           remove a file from all history
+git-83-replace-graft           cut old history off
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
