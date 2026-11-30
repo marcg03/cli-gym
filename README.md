@@ -420,6 +420,7 @@ git-32-branch-list             list the branches
 git-33-branch-merged           list branches already merged
 git-34-branch-delete           delete a merged branch
 git-35-merge                   merge a branch
+git-36-merge-no-ff             always make a merge commit
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
