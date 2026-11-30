@@ -777,6 +777,7 @@ flock-01-nonblock              skip a job that is already running
 parallel-01-basic              run a command on many files at once
 parallel-02-keep-order         keep output in input order
 parallel-03-replace            build names from each argument
+parallel-04-combine            run every combination
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
