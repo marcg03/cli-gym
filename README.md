@@ -772,6 +772,7 @@ openssl-09-csr                 create a signing request
 openssl-10-der                 convert a certificate to DER
 gpg-01-genkey                  create a GPG key
 gpg-02-symmetric               encrypt a file with a passphrase
+gpg-03-decrypt                 decrypt a file
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
