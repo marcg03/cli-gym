@@ -729,6 +729,7 @@ findmnt-02-target              find which mount holds a path
 findmnt-03-options             check whether a mount is read-only
 vmstat-01-sample               watch memory and CPU over time
 top-01-batch                   take a snapshot with top
+dmesg-01-level                 show only kernel warnings and errors
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
