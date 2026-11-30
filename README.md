@@ -428,6 +428,8 @@ challenges/<id>/
   solution = ./solution.sh;
   files = [ ./app.conf ];         # optional: copied into /root at boot
   start = ./start;                # optional: a folder copied into /root at boot
+  init = ./init.sh;               # optional: run in /root after the copy, e.g. to build a git repo
+  tools = p: [ p.git ];           # optional: tools added to the base ones
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
 }
 ```
@@ -461,7 +463,8 @@ FAIL (check exited 1)
 Drills, which ask for an exact output, can share `lib/drill-check.sh` as their check
 (`check = ../../lib/drill-check.sh;`). It runs `solution.sh` on a fresh copy of
 `start/` and compares every file there with the player's file of the same name in
-`/root`. A file of `start/` that the solution deletes must be gone too. If the drill
+`/root`. A file of `start/` that the solution deletes must be gone too. Files inside
+`.git` folders are not compared. If the drill
 folder has a file named `unordered`, lines are compared in any order.
 
 ### The answer

@@ -16,13 +16,20 @@ let
     lsof psmisc procps file tree gnutar gzip gnupatch zsh
   ];
 
-  # Shell commands that copy a challenge's starting files into the folder dest.
+  # The tools a challenge adds to the base ones, such as git: tools = p: [ p.git ];
+  tools = c: baseTools ++ (c.tools or (_: [ ])) pkgs;
+
+  # Shell commands that copy a challenge's starting files into the folder dest, then
+  # run its init script there (to build what start can't hold, such as a git repo).
   # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
   copyStart = dest: c: "mkdir -p ${dest}\n" + lib.concatMapStrings (f: ''
     cp --no-preserve=mode ${f} ${dest}/${baseNameOf f}
   '') (c.files or [ ])
   + lib.optionalString (c ? start) ''
     cp -r --no-preserve=mode ${c.start}/. ${dest}/
+  ''
+  + lib.optionalString (c ? init) ''
+    (cd ${dest} && HOME=${dest} bash ${c.init})
   '';
 
   # Bash writes history only on exit. This saves each command to ~/.bash_history as
@@ -58,13 +65,14 @@ let
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
 
-      environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave" vmRestart) ];
+      environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ];
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
         wantedBy = [ "multi-user.target" ];
         before = [ "getty.target" ];
         serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
+        path = tools c;
         script = copyStart "/root" c;
       };
     };
@@ -123,7 +131,7 @@ let
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
-    tools = baseTools ++ [ (gym id "exit to leave" sandboxRestart) ];
+    tools = tools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
     setup = copyStart "/root" (load id);
   };
 
@@ -131,13 +139,14 @@ let
   # self-test, as a plain build step that takes seconds.
   quickTest = id:
     let c = load id;
-    in pkgs.runCommand "test-${id}" { nativeBuildInputs = baseTools; } ''
+    in pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check
       export CHALLENGE=${challengeDir + "/${id}"}
       ${copyStart "root" c}
       cd root
+      export HOME=$PWD
       if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
       bash ${c.solution}
       ../check
