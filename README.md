@@ -352,6 +352,18 @@ ns-03-nsenter                  look inside a namespace
 cap-01-getcap                  read a file's capabilities
 cap-02-setcap                  give a program a capability
 cap-03-port-denied             let a service bind a low port
+net-01-addr                    give an interface an address
+net-02-route                   add a route
+net-03-veth                    connect a namespace with a veth pair
+net-04-bridge                  make a bridge
+net-05-listening               find what port a service listens on
+net-06-unreachable             fix an unreachable network
+nft-01-chain                   create an nftables chain
+nft-02-drop-port               drop traffic to a port
+nft-03-set                     block addresses with a set
+nft-04-masquerade              masquerade outgoing traffic
+nft-05-blocked-port            find a firewall rule that blocks a port
+nft-06-conntrack               read the connection tracking limit
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
