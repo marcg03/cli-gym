@@ -221,6 +221,7 @@ bash-03-function-output        get a value out of a function
 bash-04-array-index            pick an element of an array
 bash-05-array-loop             loop over an array
 bash-06-array-length           count the elements of an array
+bash-07-array-append           add elements to an array
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
