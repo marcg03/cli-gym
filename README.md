@@ -333,6 +333,7 @@ unit-06-oneshot                run a one-time job as a service
 unit-07-after                  start one service after another
 unit-08-verify                 check a unit file for mistakes
 ls-01-hidden                   list hidden files too
+ls-02-by-size                  sort by size
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
