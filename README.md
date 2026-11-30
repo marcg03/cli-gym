@@ -863,6 +863,7 @@ bash-36-xtrace                 find the line where a script fails
 bash-37-shellcheck             lint a script
 bash-38-read-array             split a line into an array
 bash-39-printf-q               quote a string for reuse in a command
+find-14-mtime                  find files older than some days
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
