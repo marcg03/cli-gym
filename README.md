@@ -772,6 +772,7 @@ openssl-09-csr                 create a signing request
 openssl-10-der                 convert a certificate to DER
 timeout-01-status              stop a command that hangs
 timeout-02-kill                stop a command that ignores TERM
+flock-01-nonblock              skip a job that is already running
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
