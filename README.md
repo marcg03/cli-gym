@@ -188,6 +188,7 @@ flow-04-if-file                test whether a file exists
 flow-05-test-numbers           compare two numbers
 flow-06-if-command             branch on any command
 flow-07-for-list               repeat for each word
+flow-08-for-files              repeat for each file
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
