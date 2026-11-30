@@ -696,6 +696,7 @@ direnv-02-export               set a variable for one folder
 direnv-03-path-add             put a project's scripts on PATH
 direnv-04-dotenv               load a .env file
 py-01-one-liner                run Python from the command line
+py-02-json-tool                pretty-print JSON with Python
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
