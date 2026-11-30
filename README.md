@@ -408,6 +408,7 @@ git-20-rev-parse               get a commit's full hash
 git-21-shortlog                count commits per author
 git-22-restore                 throw away changes to a file
 git-23-unstage                 unstage a file
+git-24-amend                   fix the last commit message
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
