@@ -1,0 +1,3 @@
+_ZN4shop5Order5totalEv
+_ZN4shop4Cart3addEPKci
+_ZNK4shop4Cart4sizeEv
