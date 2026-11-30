@@ -338,6 +338,7 @@ ls-03-reverse                  reverse the order
 ls-04-recursive                list a whole tree
 ls-05-directory                list a folder, not its contents
 ls-06-classify                 mark folders and links
+cp-01-recursive                copy a folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
