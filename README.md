@@ -776,6 +776,7 @@ gpg-03-decrypt                 decrypt a file
 gpg-04-import                  import someone's public key
 gpg-05-verify                  find the file with a good signature
 gpg-06-sign                    sign a file
+gpg-07-encrypt-to              encrypt a file for someone
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
