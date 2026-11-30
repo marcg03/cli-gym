@@ -840,6 +840,7 @@ ssh-23-rsync-port              sync over ssh on another port
 tmux-08-start-dir              start a session in a folder
 tmux-09-pipe-pane              log a pane's output to a file
 tmux-10-wait-for               wait for a command in another session
+tmux-11-layout                 tile a window's panes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
