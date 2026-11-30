@@ -810,6 +810,7 @@ gcc-13-static-lib              build and use a static library
 gcc-14-shared-lib              build and use a shared library
 gcc-15-rpath                   make a program find its library
 gcc-16-link-order              fix a link that misses a symbol
+gcc-17-predefined              list the compiler's built-in macros
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
