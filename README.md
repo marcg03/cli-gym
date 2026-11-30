@@ -670,6 +670,7 @@ py-07-unittest                 run the tests
 py-08-profile                  find where a program spends its time
 py-09-main-guard               stop a module from running on import
 py-10-counter                  count the most common items
+py-11-csv                      read CSV with quoted commas
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
