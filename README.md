@@ -499,6 +499,7 @@ git-60-partial-clone           clone history without file contents
 git-61-sparse-checkout         check out only one folder
 git-62-submodule-add           add another repository as a submodule
 git-63-submodule-update        fill in empty submodules
+git-64-subtree                 copy another repository into a folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
