@@ -280,6 +280,7 @@ gzip-02-read                   search a compressed file
 diff-01-lines                  compare two files
 diff-02-unified                compare in unified format
 diff-03-folders                compare two folders
+diff-04-patch                  apply a patch
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
