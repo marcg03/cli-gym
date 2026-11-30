@@ -219,6 +219,7 @@ bash-01-local                  keep a variable inside a function
 bash-02-return-status          return success or failure
 bash-03-function-output        get a value out of a function
 bash-04-array-index            pick an element of an array
+bash-05-array-loop             loop over an array
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
