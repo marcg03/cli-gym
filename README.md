@@ -427,6 +427,7 @@ git-39-cherry-pick             copy one commit to this branch
 git-40-stash                   put changes aside
 git-41-stash-untracked         put aside new files too
 git-42-stash-pop               bring changes back
+git-43-ignore                  ignore a kind of file
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
