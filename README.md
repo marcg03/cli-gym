@@ -344,6 +344,7 @@ cp-03-no-clobber               copy without overwriting
 mv-01-into-folder              move files into a folder
 mv-02-no-clobber               move without overwriting
 rm-01-recursive                delete a folder
+rm-02-dash-name                delete a file whose name starts with a dash
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
