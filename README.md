@@ -231,6 +231,7 @@ bash-13-regex                  match a pattern and pull out parts
 bash-14-printf                 format numbers with printf
 bash-15-source                 load variables from a file
 bash-16-subshell               change folder only for a moment
+bash-17-pipefail               notice a failure inside a pipe
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
