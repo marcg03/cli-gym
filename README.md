@@ -849,6 +849,7 @@ bash-22-case                   change a variable's case
 bash-23-nullglob               handle a glob that matches nothing
 bash-24-globstar               match files at any depth with a glob
 bash-25-extglob                delete all files but some
+bash-26-last-line              read a last line without a newline
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
