@@ -799,6 +799,7 @@ gdb-10-core                    read a core dump
 gdb-11-attach                  change a running program's variable
 gdb-12-dprintf                 log every call without stopping
 gdb-13-sizeof                  check a struct's real layout
+strace-04-attach               trace a running process
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
