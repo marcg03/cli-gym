@@ -1,0 +1,19 @@
+{
+  title = "Make a unit enableable";
+  difficulty = "easy";
+  task = ./task.md;
+  answer = ./README.md;
+  check = ./check.sh;
+  solution = ./solution.sh;
+  machine = import ../../lib/systemd-drill.nix {
+    units = { pkgs, script }: {
+      "backup.service" = ''
+        [Unit]
+        Description=drill service
+
+        [Service]
+        ExecStart=${script "backup" "while :; do sleep 1; done"}
+      '';
+    };
+  };
+}
