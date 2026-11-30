@@ -386,6 +386,7 @@ sd-06-timedatectl              set the time zone
 sd-07-localectl                read the system locale
 sd-08-loginctl                 list login sessions
 git-01-init                    start a repository
+git-02-status-short            see what changed, briefly
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
