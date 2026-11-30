@@ -396,6 +396,17 @@ mem-04-hugepages               reserve huge pages
 vfs-01-inotifywait             catch a file that only exists briefly
 uring-01-denied                fix a program denied io_uring
 kvm-01-module                  find the KVM module a CPU needs
+dbus-01-property               read a D-Bus property
+dbus-02-call                   call a D-Bus method
+polkit-01-pkaction             read a polkit action
+polkit-02-rule                 allow an action with a polkit rule
+pam-01-stack                   read a PAM stack
+pam-02-expired                 fix a user who can't log in
+nss-01-getent                  look up a user through NSS
+nss-02-hosts                   fix a name that ignores /etc/hosts
+logind-01-linger               keep a user's services after logout
+sudo-01-rule                   allow one command with sudo
+sudo-02-parse-error            fix a broken sudoers file
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
