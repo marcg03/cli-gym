@@ -749,6 +749,7 @@ ssh-12-read-cert               read a certificate
 ssh-13-restrict-key            restrict an authorized key
 rsync-01-trailing-slash        copy a folder's contents
 rsync-02-delete                mirror a folder
+rsync-03-exclude               leave files out of a copy
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
