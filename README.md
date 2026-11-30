@@ -283,6 +283,23 @@ diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
 lvm-01-volume                  make a logical volume
 luks-01-open                   encrypt a disk
+part-01-gpt                    partition a disk
+part-02-esp                    make an EFI system partition
+fs-01-mkfs                     make a filesystem
+fs-02-mount                    mount a filesystem
+fs-03-fstab                    mount a filesystem at boot
+fs-04-wrong-disk               fix a mount that shows the wrong disk
+lvm-02-extend                  grow a logical volume and its filesystem
+lvm-03-stripe                  stripe a logical volume
+lvm-04-df-too-small            fix a filesystem smaller than its volume
+luks-02-add-key                add a passphrase to LUKS
+luks-03-cipher                 read a LUKS header
+luks-04-discards               open LUKS with TRIM
+swap-01-on                     add swap
+swap-02-resume                 set the hibernation resume device
+swap-03-resume-offset          find a swap file's resume offset
+imp-01-binds                   list what is bind-mounted
+imp-02-not-persisted           keep a folder across wiped boots
 mod-01-parameter               set a module parameter
 mod-02-load                    load a module
 mod-03-unload                  unload a module
