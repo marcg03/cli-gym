@@ -449,6 +449,7 @@ gcc-07-warnings                turn on warnings
 gcc-08-debug-info              build with debug info
 gcc-09-optimize                build an optimized program
 gcc-10-preprocess              see what the preprocessor makes
+gcc-11-assembly                see the assembly
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
