@@ -346,6 +346,7 @@ mv-02-no-clobber               move without overwriting
 rm-01-recursive                delete a folder
 rm-02-dash-name                delete a file whose name starts with a dash
 mkdir-01-parents               create nested folders
+touch-01-date                  set a file's time
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
