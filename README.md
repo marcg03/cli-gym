@@ -318,6 +318,7 @@ svc-19-drop-in                 change a unit without editing it
 svc-20-reload                  reload a service without restarting it
 svc-21-default-target          find the boot target
 svc-22-dependencies            list what a unit pulls in
+svc-23-kill-signal             send a signal to a service
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
