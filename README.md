@@ -241,6 +241,7 @@ zsh-02-no-word-splitting       use a variable without quotes
 zsh-03-recursive-glob          match files at any depth
 zsh-04-glob-qualifier          match only folders
 zsh-05-sort-qualifier          find the biggest file
+zsh-06-no-match                allow a glob to match nothing
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
