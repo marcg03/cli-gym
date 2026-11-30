@@ -332,6 +332,7 @@ unit-05-user                   run a service as another user
 unit-06-oneshot                run a one-time job as a service
 unit-07-after                  start one service after another
 unit-08-verify                 check a unit file for mistakes
+ls-01-hidden                   list hidden files too
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
