@@ -733,6 +733,7 @@ dmesg-01-level                 show only kernel warnings and errors
 dmesg-02-oom                   spot a killed process in the kernel log
 sysctl-02-write                change a kernel setting now
 free-01-total                  read total memory
+lsblk-01-disks                 list block devices
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
