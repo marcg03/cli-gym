@@ -881,6 +881,7 @@ jq-22-recursive                find a key at any depth
 jq-23-inputs                   sum over a stream of JSON lines
 jq-24-sort-keys                sort by several keys
 jq-25-try                      keep going past bad values
+jq-26-env                      read an environment variable in jq
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
