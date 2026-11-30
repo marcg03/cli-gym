@@ -366,6 +366,7 @@ timer-02-calendar              read a calendar expression
 timer-03-write                 schedule a job with a timer
 timer-04-run-now               run a timer's job now
 journal-01-messages-only       show only the messages
+journal-02-last-lines          show the last lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
