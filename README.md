@@ -216,6 +216,7 @@ hist-04-by-number              rerun a command by its number
 rl-01-tab                      let the shell finish names
 rl-02-line-start               fix the start of a command
 bash-01-local                  keep a variable inside a function
+bash-02-return-status          return success or failure
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
