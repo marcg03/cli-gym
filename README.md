@@ -830,6 +830,7 @@ objdump-04-function            disassemble one function
 ssh-14-remote-command          run a command on a server
 ssh-15-local-forward           reach a server-only port through a tunnel
 ssh-16-remote-forward          expose a local port on a server
+ssh-17-socks                   browse through a server with a SOCKS proxy
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
