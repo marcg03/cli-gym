@@ -796,6 +796,7 @@ gdb-07-finish                  get a function's return value
 gdb-08-examine                 read a string from memory
 gdb-09-array                   print a heap array
 gdb-10-core                    read a core dump
+gdb-11-attach                  change a running program's variable
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
