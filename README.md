@@ -491,6 +491,7 @@ od-01-chars                    show characters and escapes
 asm-01-assemble-link           assemble and link by hand
 asm-02-syscall                 change a system call
 git-55-worktree-add            work on two branches at once
+git-56-worktree-remove         remove a worktree
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
