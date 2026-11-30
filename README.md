@@ -612,6 +612,7 @@ rg-01-search                   search a tree
 rg-02-everything               search hidden and ignored files too
 rg-03-smart-case               ignore case only when the pattern is lowercase
 rg-04-files-with-matches       list only the files that match
+rg-05-type                     search only one language
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
