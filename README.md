@@ -435,6 +435,7 @@ git-47-tag                     tag a release
 git-48-alias                   make a git shortcut
 git-49-bisect                  find the commit that broke a test
 git-50-clone                   copy a repository
+git-51-remote-add              connect a remote
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
