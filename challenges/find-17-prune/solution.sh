@@ -1,0 +1,1 @@
+find . -name node_modules -prune -o -name '*.js' -print > out.txt
