@@ -232,6 +232,7 @@ bash-14-printf                 format numbers with printf
 bash-15-source                 load variables from a file
 bash-16-subshell               change folder only for a moment
 bash-17-pipefail               notice a failure inside a pipe
+bash-18-set-e                  stop a script at the first error
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
