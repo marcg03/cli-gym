@@ -699,6 +699,7 @@ py-01-one-liner                run Python from the command line
 py-02-json-tool                pretty-print JSON with Python
 py-03-venv                     create a virtual environment
 py-04-syntax-check             check a file's syntax without running it
+py-05-pythonpath               import a module from another folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
