@@ -824,6 +824,7 @@ nm-03-dynamic                  list what a shared library exports
 cxxfilt-01-demangle            read C++ symbol names
 addr2line-01-line              turn an address into a source line
 size-01-sections               read a program's section sizes
+objcopy-01-split-debug         ship a binary without its debug info
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
