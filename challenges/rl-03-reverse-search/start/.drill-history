@@ -1,0 +1,12 @@
+ls -l
+cp notes.txt notes.bak
+date
+wc -l notes.txt
+echo hello
+ls
+pwd
+cat notes.txt
+date +%F
+head -1 notes.txt
+whoami
+ls -a

@@ -289,8 +289,15 @@ counts the keys. A prototype for now:
 
 ```
 vim-01-change-inside           change the text inside quotes
+vim-02-count                   repeat with a count
+vim-03-substitute              substitute in every line
+nvim-01-comment                comment out a line
 helix-01-select-matches        change every match at once
+helix-02-select-lines          select whole lines
+yazi-01-copy                   copy a file into a folder
 lazygit-01-commit-one          commit one file
+lazygit-02-discard             discard a file's changes
+rl-03-reverse-search           search the history
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:

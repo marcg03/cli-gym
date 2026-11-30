@@ -1,0 +1,5 @@
+http://api.example.com
+http://cdn.example.com
+http://auth.example.com
+http://docs.example.com
+http://status.example.com

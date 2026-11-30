@@ -1,0 +1,5 @@
+DEBUG start
+DEBUG config loaded
+DEBUG cache warm
+server listening on 8080
+ready
