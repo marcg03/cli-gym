@@ -248,6 +248,7 @@ zsh-09-zmv                     rename many files at once
 perm-01-add-execute            let the owner run a file
 perm-02-remove                 hide a file from everyone else
 perm-03-octal                  set permissions with a number
+perm-04-recursive              change a whole folder tree
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
