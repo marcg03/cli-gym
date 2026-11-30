@@ -258,6 +258,7 @@ user-03-useradd                create a user
 user-04-add-to-group           add a user to a group
 user-05-chown                  change a file's owner and group
 user-06-chown-recursive        give a folder tree to a user
+user-07-run-as                 run a command as another user
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
