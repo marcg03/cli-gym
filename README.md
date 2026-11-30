@@ -194,6 +194,7 @@ flow-10-while-read             read a file line by line
 flow-11-read-fields            read fields into variables
 flow-12-case                   choose by pattern
 flow-13-function               name a piece of code
+flow-14-all-arguments          loop over all arguments
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
