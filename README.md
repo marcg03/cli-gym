@@ -507,6 +507,7 @@ git-68-fixup-autosquash        fold a fix into an older commit
 git-69-rebase-onto             move a branch to another base
 git-70-range-diff              compare two versions of a branch
 git-71-log-line                follow the history of a function
+git-72-log-follow              follow a file through a rename
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
