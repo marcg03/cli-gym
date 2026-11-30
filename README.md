@@ -730,6 +730,7 @@ findmnt-03-options             check whether a mount is read-only
 vmstat-01-sample               watch memory and CPU over time
 top-01-batch                   take a snapshot with top
 dmesg-01-level                 show only kernel warnings and errors
+dmesg-02-oom                   spot a killed process in the kernel log
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
