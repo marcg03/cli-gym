@@ -170,6 +170,7 @@ expand-05-arithmetic           do arithmetic in the shell
 expand-06-brace-list           make several names at once
 expand-07-brace-range          make a numbered sequence
 expand-08-glob-star            match file names with a star
+expand-09-glob-question        match exactly one character
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
