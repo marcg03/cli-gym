@@ -806,6 +806,7 @@ strace-07-inject               test how a program handles a full disk
 perf-01-stat                   count events for a command
 perf-02-record                 find the hot function
 perf-03-repeat                 measure run-to-run variation
+gcc-13-static-lib              build and use a static library
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
