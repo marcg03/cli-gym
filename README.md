@@ -644,6 +644,7 @@ jq-09-construct                build new objects
 jq-10-update                   change a value in place
 jq-11-del                      remove a field
 jq-12-group                    group and count
+jq-13-csv                      export as CSV
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
