@@ -675,6 +675,7 @@ py-12-argparse                 read command-line options
 py-13-groupby                  group consecutive items
 py-14-mutable-default          fix a shared default list
 py-15-late-binding             fix closures made in a loop
+py-16-rounding                 round money correctly
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
