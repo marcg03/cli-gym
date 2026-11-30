@@ -251,6 +251,7 @@ perm-03-octal                  set permissions with a number
 perm-04-recursive              change a whole folder tree
 perm-05-umask                  choose the permissions of new files
 perm-06-sticky                 let users delete only their own files
+perm-07-setgid                 make new files inherit a folder's group
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
