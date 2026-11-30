@@ -330,6 +330,7 @@ comm-02-only-first             find lines only in one list
 echo-01-no-newline             write without a newline
 sum-01-hash                    make checksums
 sum-02-verify                  check files against checksums
+kill-01-signal-names           look up signal names
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
