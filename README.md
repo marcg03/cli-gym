@@ -641,6 +641,7 @@ jq-06-default                  fill in missing values
 jq-07-arg                      pass a shell value into jq
 jq-08-keys-length              count and list keys
 jq-09-construct                build new objects
+jq-10-update                   change a value in place
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
