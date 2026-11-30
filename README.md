@@ -412,6 +412,7 @@ git-24-amend                   fix the last commit message
 git-25-reset-soft              undo a commit, keep its changes
 git-26-reset-hard              drop the last commits entirely
 git-27-revert                  undo a pushed commit safely
+git-28-restore-old             bring back an older version of a file
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
