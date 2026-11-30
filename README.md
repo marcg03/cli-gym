@@ -443,6 +443,7 @@ gcc-01-output                  compile a program
 gcc-02-compile-only            compile without linking
 gcc-03-several-files           build from several files
 gcc-04-include-path            point gcc at a header folder
+gcc-05-link-library            link a library
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
