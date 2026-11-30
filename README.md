@@ -604,6 +604,7 @@ nixlang-19-set-pattern         take named arguments with defaults
 nixlang-20-ellipsis            accept extra arguments
 nixlang-21-with-scope          know which name wins
 nixlang-22-lazy                use a list with a broken element
+nixlang-23-try-eval            catch an evaluation error
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
