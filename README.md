@@ -802,6 +802,7 @@ gdb-13-sizeof                  check a struct's real layout
 strace-04-attach               trace a running process
 strace-05-strsize              see a whole string strace cuts short
 strace-06-fd-paths             see which file a write goes to
+strace-07-inject               test how a program handles a full disk
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
