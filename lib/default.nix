@@ -29,7 +29,7 @@ let
     cp -r --no-preserve=mode ${c.start}/. ${dest}/
   ''
   + lib.optionalString (c ? init) ''
-    (cd ${dest} && HOME=${dest} bash ${c.init})
+    (cd ${dest} && HOME=$PWD bash ${c.init})
   '';
 
   # Bash writes history only on exit. This saves each command to ~/.bash_history as
