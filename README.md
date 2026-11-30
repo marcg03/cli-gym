@@ -429,6 +429,7 @@ git-41-stash-untracked         put aside new files too
 git-42-stash-pop               bring changes back
 git-43-ignore                  ignore a kind of file
 git-44-check-ignore            find why a file is ignored
+git-45-rm-cached               stop tracking a file but keep it
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
