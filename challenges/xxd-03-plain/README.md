@@ -1,0 +1,10 @@
+# Answer: Get plain hex
+
+```sh
+xxd -p key.bin
+```
+
+- `-p` prints plain hex, 30 bytes per line. Join the lines with `tr -d '\n'`.
+  `xxd -i` writes a C array.
+
+**Remember:** `xxd -p`.

@@ -484,6 +484,7 @@ objdump-03-section             dump one section's bytes
 ldd-01-libraries               see which libraries a program loads
 xxd-01-dump                    look at a file's bytes
 xxd-02-length                  dump only the first bytes
+xxd-03-plain                   get plain hex
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
