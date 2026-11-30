@@ -281,57 +281,6 @@ diff-01-lines                  compare two files
 diff-02-unified                compare in unified format
 diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
-journal-01-messages-only       show only the messages
-journal-02-last-lines          show the last lines
-journal-03-reverse             show the newest first
-journal-04-priority            show only errors
-journal-05-grep                search the messages
-journal-06-kernel              show kernel messages
-journal-07-boots               list the boots
-journal-08-field               filter by a journal field
-journal-09-since               show a time window
-journal-10-follow              follow a log live
-journal-11-disk-usage          see how big the journal is
-journal-12-vacuum              shrink the journal
-sd-01-run                      run a command as a temporary service
-sd-02-run-later                run a command later
-sd-03-blame                    find what slowed the boot
-sd-04-tmpfiles                 create a folder at every boot
-sd-05-hostnamectl              change the hostname
-sd-06-timedatectl              set the time zone
-sd-07-localectl                read the system locale
-sd-08-loginctl                 list login sessions
-svc-06-stop                    stop a service
-svc-07-is-active               ask whether services run
-svc-08-is-enabled              ask whether services start at boot
-svc-09-enable                  start a service at every boot
-svc-10-enable-now              enable and start in one command
-svc-11-disable-now             disable and stop in one command
-svc-12-mask                    forbid a service from starting
-svc-13-unmask                  start a masked service
-svc-14-list-running            list the running services
-svc-15-list-unit-files         list the enabled services
-svc-16-cat                     print a unit file
-svc-17-main-pid                get a service's main PID
-svc-18-daemon-reload           load a changed unit file
-svc-19-drop-in                 change a unit without editing it
-svc-20-reload                  reload a service without restarting it
-svc-21-default-target          find the boot target
-svc-22-dependencies            list what a unit pulls in
-svc-23-kill-signal             send a signal to a service
-svc-24-user-unit               run a service as your own user
-timer-01-list                  list the timers
-timer-02-calendar              read a calendar expression
-timer-03-write                 schedule a job with a timer
-timer-04-run-now               run a timer's job now
-unit-01-write                  write a service unit
-unit-02-install                make a unit enableable
-unit-03-restart                restart a service when it crashes
-unit-04-environment-file       load a service's variables from a file
-unit-05-user                   run a service as another user
-unit-06-oneshot                run a one-time job as a service
-unit-07-after                  start one service after another
-unit-08-verify                 check a unit file for mistakes
 ls-01-hidden                   list hidden files too
 ls-02-by-size                  sort by size
 ls-03-reverse                  reverse the order
@@ -385,6 +334,57 @@ kill-01-signal-names           look up signal names
 sys-01-kernel                  find the kernel version
 sys-02-cpus                    count the CPUs
 sys-03-memory                  see free memory
+svc-06-stop                    stop a service
+svc-07-is-active               ask whether services run
+svc-08-is-enabled              ask whether services start at boot
+svc-09-enable                  start a service at every boot
+svc-10-enable-now              enable and start in one command
+svc-11-disable-now             disable and stop in one command
+svc-12-mask                    forbid a service from starting
+svc-13-unmask                  start a masked service
+svc-14-list-running            list the running services
+svc-15-list-unit-files         list the enabled services
+svc-16-cat                     print a unit file
+svc-17-main-pid                get a service's main PID
+svc-18-daemon-reload           load a changed unit file
+svc-19-drop-in                 change a unit without editing it
+svc-20-reload                  reload a service without restarting it
+svc-21-default-target          find the boot target
+svc-22-dependencies            list what a unit pulls in
+svc-23-kill-signal             send a signal to a service
+svc-24-user-unit               run a service as your own user
+unit-01-write                  write a service unit
+unit-02-install                make a unit enableable
+unit-03-restart                restart a service when it crashes
+unit-04-environment-file       load a service's variables from a file
+unit-05-user                   run a service as another user
+unit-06-oneshot                run a one-time job as a service
+unit-07-after                  start one service after another
+unit-08-verify                 check a unit file for mistakes
+timer-01-list                  list the timers
+timer-02-calendar              read a calendar expression
+timer-03-write                 schedule a job with a timer
+timer-04-run-now               run a timer's job now
+journal-01-messages-only       show only the messages
+journal-02-last-lines          show the last lines
+journal-03-reverse             show the newest first
+journal-04-priority            show only errors
+journal-05-grep                search the messages
+journal-06-kernel              show kernel messages
+journal-07-boots               list the boots
+journal-08-field               filter by a journal field
+journal-09-since               show a time window
+journal-10-follow              follow a log live
+journal-11-disk-usage          see how big the journal is
+journal-12-vacuum              shrink the journal
+sd-01-run                      run a command as a temporary service
+sd-02-run-later                run a command later
+sd-03-blame                    find what slowed the boot
+sd-04-tmpfiles                 create a folder at every boot
+sd-05-hostnamectl              change the hostname
+sd-06-timedatectl              set the time zone
+sd-07-localectl                read the system locale
+sd-08-loginctl                 list login sessions
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
