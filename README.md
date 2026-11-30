@@ -458,6 +458,7 @@ make-04-variable               override a Makefile variable
 make-05-jobs                   build in parallel
 make-06-always                 rebuild everything
 make-07-write-rule             write a rule
+make-08-phony                  fix a target that never runs
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
