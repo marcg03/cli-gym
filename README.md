@@ -197,6 +197,7 @@ flow-13-function               name a piece of code
 flow-14-all-arguments          loop over all arguments
 script-01-run                  run a script file
 script-02-arguments            give arguments to a script
+script-03-trace                trace what a script runs
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
