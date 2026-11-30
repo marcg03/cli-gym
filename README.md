@@ -363,6 +363,7 @@ unit-07-after                  start one service after another
 unit-08-verify                 check a unit file for mistakes
 timer-01-list                  list the timers
 timer-02-calendar              read a calendar expression
+timer-03-write                 schedule a job with a timer
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
