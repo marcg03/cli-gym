@@ -494,6 +494,7 @@ git-55-worktree-add            work on two branches at once
 git-56-worktree-remove         remove a worktree
 git-57-worktree-prune          clean up a worktree deleted by hand
 git-58-shallow-clone           clone only the latest commit
+git-59-unshallow               get the full history of a shallow clone
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
