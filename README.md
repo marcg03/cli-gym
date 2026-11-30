@@ -835,6 +835,7 @@ ssh-18-agent-forward           use your keys from a server
 ssh-19-multiplex               share one connection between sessions
 ssh-20-cert-login              log in with a certificate
 ssh-21-sshd-config             read the server's effective config
+ssh-22-scp-port                copy files over a non-default port
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
