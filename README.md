@@ -581,6 +581,7 @@ nix-05-strict                  force a whole value with nix-instantiate
 nix-06-impure-env              read an environment variable
 nix-07-nixpkgs-attr            look up a package attribute
 nix-08-meta                    read a package's description
+nix-09-flake-show              list a flake's outputs
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
