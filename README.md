@@ -614,6 +614,7 @@ rg-03-smart-case               ignore case only when the pattern is lowercase
 rg-04-files-with-matches       list only the files that match
 rg-05-type                     search only one language
 rg-06-glob                     search only some paths
+rg-07-only-matching            print only the matched part
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
