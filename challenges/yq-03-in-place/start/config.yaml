@@ -1,0 +1,10 @@
+# shop settings
+app:
+  name: shop
+  port: 8080
+  hosts:
+    - web-1
+    - web-2
+db:
+  host: db.internal
+  port: 5432
