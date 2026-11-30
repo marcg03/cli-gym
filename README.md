@@ -624,6 +624,7 @@ fd-01-find                     find files by name
 fd-02-extension                find files by extension
 fd-03-type                     find only folders
 fd-04-glob                     match a whole name with a glob
+fd-05-exec                     run a command on each result
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
