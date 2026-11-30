@@ -163,6 +163,7 @@ pipe-03-tee                    save and pass on at the same time
 pipe-04-tee-append             append from a pipe
 pipe-05-process-substitution   use a command's output as a file
 expand-01-variable             store a value in a variable
+expand-02-braces               mark where a variable name ends
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
