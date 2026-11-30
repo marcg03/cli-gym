@@ -853,6 +853,7 @@ bash-26-last-line              read a last line without a newline
 bash-27-pipe-subshell          keep a variable set inside a loop
 bash-28-pipestatus             get the status of one command in a pipe
 bash-29-local-status           catch a failure hidden by local
+bash-30-nameref                set a variable by its name
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
