@@ -310,6 +310,7 @@ file-01-type                   find out what a file is
 du-01-summary                  measure a folder
 du-02-depth                    measure each folder one level down
 df-01-human                    see free disk space
+df-02-type                     find a filesystem's type
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
