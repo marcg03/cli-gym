@@ -814,6 +814,7 @@ gcc-17-predefined              list the compiler's built-in macros
 make-11-header-deps            rebuild when a header changes
 make-12-simple-var             capture a variable's value now
 make-13-one-shell              fix a recipe that loses its cd
+make-14-dollar                 use a shell variable in a recipe
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
