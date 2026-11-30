@@ -713,6 +713,7 @@ py-15-late-binding             fix closures made in a loop
 py-16-rounding                 round money correctly
 py-17-pathlib                  walk files with pathlib
 py-18-subprocess               run a command and use its output
+ps-01-pgrep                    find a process by its command line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
