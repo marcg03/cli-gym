@@ -844,6 +844,7 @@ tmux-11-layout                 tile a window's panes
 tmux-12-sync-panes             type into every pane at once
 tmux-13-respawn                restart a pane's command
 tmux-14-current-command        see what runs in each window
+tmux-15-attach-or-create       attach to a session, creating it if needed
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
