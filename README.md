@@ -648,6 +648,7 @@ jq-13-csv                      export as CSV
 jq-14-slurp                    combine many JSON documents
 jq-15-to-entries               turn an object into key-value pairs
 jq-16-paths                    find where a value is
+jq-17-reduce                   fold values into one
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
