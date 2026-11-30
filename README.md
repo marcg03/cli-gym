@@ -249,6 +249,7 @@ perm-01-add-execute            let the owner run a file
 perm-02-remove                 hide a file from everyone else
 perm-03-octal                  set permissions with a number
 perm-04-recursive              change a whole folder tree
+perm-05-umask                  choose the permissions of new files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
