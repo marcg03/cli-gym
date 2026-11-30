@@ -790,6 +790,7 @@ cron-02-step                   run a job every 15 minutes
 cron-03-percent                fix a crontab line that breaks on %
 cron-04-dom-dow                understand day of month plus day of week
 gdb-04-frame                   inspect a caller's variables
+gdb-05-condition               stop only when a condition holds
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
