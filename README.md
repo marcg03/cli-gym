@@ -256,6 +256,7 @@ user-01-groups                 list a user's groups
 user-02-passwd                 read a user's entry
 user-03-useradd                create a user
 user-04-add-to-group           add a user to a group
+user-05-chown                  change a file's owner and group
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
