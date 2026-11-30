@@ -474,6 +474,7 @@ strings-01-find-text           find text inside a program
 strings-02-min-length          show only long strings
 nm-01-defined                  list the functions an object file defines
 nm-02-undefined                list what an object file needs
+readelf-01-header              read a program's ELF header
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
