@@ -291,6 +291,7 @@ cp-01-recursive                copy a folder
 cp-02-into-folder              copy several files into a folder
 cp-03-no-clobber               copy without overwriting
 mv-01-into-folder              move files into a folder
+mv-02-no-clobber               move without overwriting
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
