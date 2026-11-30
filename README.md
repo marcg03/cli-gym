@@ -780,6 +780,7 @@ parallel-03-replace            build names from each argument
 parallel-04-combine            run every combination
 hyperfine-01-compare           compare two commands' speed
 hyperfine-02-runs              set warmup and run counts
+hyperfine-03-scan              benchmark across parameter values
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
