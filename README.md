@@ -873,6 +873,7 @@ find-20-samefile               find all hard links to a file
 find-21-regex                  match whole paths with a regex
 find-22-size-round             find files under a size
 find-23-or-exec                combine OR with an action
+find-24-mindepth               list a folder's direct entries
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
