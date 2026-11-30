@@ -541,6 +541,38 @@ git-102-count                  count commits
 git-103-detach                 look at an old commit without a branch
 git-104-save-detached-work     rescue commits made on a detached HEAD
 git-105-rerere                 make git remember conflict resolutions
+module-01-declare-option       declare an option
+module-02-default              give an option a default
+module-03-list-merge           add to a list from another module
+module-04-config-section       options and config in one module
+module-05-mkdefault            make a value a default
+module-06-mkforce              force a value
+module-07-mkif                 set a value only on some hosts
+module-08-infinite-recursion   infinite recursion in a module
+module-09-mkmerge              merge a fixed and a conditional part
+module-10-mkbefore             put a list entry first
+module-11-specialargs          pass an extra argument to every module
+module-12-curried              import a module with an argument
+module-13-submodule            declare an option per name
+module-14-enable-option        declare an enable switch
+module-15-type-error           a value of the wrong type
+module-16-missing-import       an import that does not exist
+nixlang-01-or-default          fall back when an attribute is missing
+nixlang-02-inherit-from        take several attributes from a set
+nixlang-03-missing-attribute   an attribute that is not there
+nixlang-04-dynamic-attr        use a variable as an attribute name
+nixlang-05-parse               find a syntax error
+nixlang-06-optionals           add list entries only if
+flake-01-follows               make an input use your nixpkgs
+flake-02-drop-input            drop an input you don't need
+flake-03-eval-attr             read one value from a flake
+overlay-01-add                 add a package with an overlay
+overlay-02-prev                infinite recursion in an overlay
+overlay-03-override            change a package's build options
+nixos-01-eval-option           read a NixOS option's final value
+nixos-02-unfree                allow only some unfree packages
+facter-01-report               use a hardware report
+facter-02-detected             turn off one thing facter detects
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
@@ -624,6 +656,13 @@ Drills, which ask for an exact output, can share `lib/drill-check.sh` as their c
 `.git` folders are not compared. If the drill
 folder has a file named `unordered`, lines are compared in any order.
 
+The Nix drills share `lib/nix-check.sh` instead. It runs `solution.sh` on a fresh
+copy of `start/`, then evaluates the drill's `probe.nix` (a function of a folder's
+path) on that copy and on `/root`; the same value means solved, however it is
+written. They get Nix with `tools = p: [ (import ../../lib/nix.nix p) ];`, which
+works offline in the sandbox: flakes on, `<nixpkgs>` set to the gym's nixpkgs, and
+a throwaway store under `/tmp`.
+
 ### The answer
 
 `README.md` is the back of the card, shown by `gym answer`. Give the solution first,
@@ -651,5 +690,7 @@ lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
+lib/nix-check.sh   the check shared by the Nix drills
+lib/nix.nix        Nix for the Nix drills, offline
 challenges/<id>/   one folder per challenge
 ```
