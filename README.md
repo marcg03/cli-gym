@@ -299,6 +299,7 @@ sd-03-blame                    find what slowed the boot
 sd-04-tmpfiles                 create a folder at every boot
 sd-05-hostnamectl              change the hostname
 sd-06-timedatectl              set the time zone
+sd-07-localectl                read the system locale
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
