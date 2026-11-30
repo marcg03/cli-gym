@@ -776,6 +776,7 @@ timeout-02-kill                stop a command that ignores TERM
 flock-01-nonblock              skip a job that is already running
 parallel-01-basic              run a command on many files at once
 parallel-02-keep-order         keep output in input order
+parallel-03-replace            build names from each argument
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
