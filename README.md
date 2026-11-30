@@ -354,6 +354,7 @@ svc-22-dependencies            list what a unit pulls in
 svc-23-kill-signal             send a signal to a service
 svc-24-user-unit               run a service as your own user
 unit-01-write                  write a service unit
+unit-02-install                make a unit enableable
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
