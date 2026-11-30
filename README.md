@@ -774,6 +774,7 @@ timeout-01-status              stop a command that hangs
 timeout-02-kill                stop a command that ignores TERM
 flock-01-nonblock              skip a job that is already running
 parallel-01-basic              run a command on many files at once
+parallel-02-keep-order         keep output in input order
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
