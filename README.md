@@ -404,6 +404,7 @@ git-16-show-old-file           read a file from an earlier commit
 git-17-show-files              list the files a commit changed
 git-18-blame                   find who last changed a line
 git-19-grep                    search the tracked files
+git-20-rev-parse               get a commit's full hash
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
