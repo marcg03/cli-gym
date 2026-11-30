@@ -402,6 +402,7 @@ git-14-log-pickaxe             find when a line appeared
 git-15-range                   list commits on one branch only
 git-16-show-old-file           read a file from an earlier commit
 git-17-show-files              list the files a commit changed
+git-18-blame                   find who last changed a line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
