@@ -335,6 +335,7 @@ unit-08-verify                 check a unit file for mistakes
 ls-01-hidden                   list hidden files too
 ls-02-by-size                  sort by size
 ls-03-reverse                  reverse the order
+ls-04-recursive                list a whole tree
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
