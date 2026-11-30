@@ -415,6 +415,7 @@ git-27-revert                  undo a pushed commit safely
 git-28-restore-old             bring back an older version of a file
 git-29-reflog                  recover a lost commit
 git-30-clean                   delete untracked files
+git-31-branch-create           create a branch and switch to it
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
