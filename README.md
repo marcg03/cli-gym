@@ -744,6 +744,7 @@ ssh-07-host-alias              add a host alias
 ssh-08-proxyjump               reach a host through a bastion
 ssh-09-permissions             fix permissions ssh rejects
 ssh-10-agent                   load a key into an agent
+ssh-11-sign-cert               sign a user certificate
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
