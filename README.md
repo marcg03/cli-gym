@@ -290,6 +290,7 @@ ls-06-classify                 mark folders and links
 cp-01-recursive                copy a folder
 cp-02-into-folder              copy several files into a folder
 cp-03-no-clobber               copy without overwriting
+mv-01-into-folder              move files into a folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
