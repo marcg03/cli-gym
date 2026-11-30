@@ -324,6 +324,7 @@ timer-01-list                  list the timers
 timer-02-calendar              read a calendar expression
 timer-03-write                 schedule a job with a timer
 timer-04-run-now               run a timer's job now
+unit-01-write                  write a service unit
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
