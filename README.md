@@ -177,6 +177,7 @@ expand-12-strip-prefix         cut the start off a value
 expand-13-replace              replace text in a value
 expand-14-length               get the length of a value
 quote-01-single                keep text exactly as typed
+quote-02-double                keep spaces in a line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
