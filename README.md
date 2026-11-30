@@ -332,6 +332,7 @@ sum-01-hash                    make checksums
 sum-02-verify                  check files against checksums
 kill-01-signal-names           look up signal names
 sys-01-kernel                  find the kernel version
+sys-02-cpus                    count the CPUs
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
