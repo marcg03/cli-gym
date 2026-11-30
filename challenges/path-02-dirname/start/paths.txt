@@ -1,0 +1,4 @@
+/etc/nginx/nginx.conf
+/var/log/syslog
+/home/ana/photos/cat.jpg
+relative/notes.md
