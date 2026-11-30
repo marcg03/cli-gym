@@ -1,0 +1,7 @@
+[
+  {"name": "ana", "team": "web", "score": 7},
+  {"name": "bo", "team": "db", "score": 9},
+  {"name": "cy", "team": "web", "score": 9},
+  {"name": "di", "team": "db", "score": 4},
+  {"name": "ed", "team": "web", "score": 8}
+]
