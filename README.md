@@ -265,6 +265,7 @@ proc-03-cwd                    find a process's working folder
 proc-04-open-file              find who holds a file open
 proc-05-port                   find what listens on a port
 svc-01-start                   start a service
+svc-02-restart                 make a service read its new config
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
