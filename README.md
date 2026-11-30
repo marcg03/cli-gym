@@ -362,6 +362,7 @@ unit-06-oneshot                run a one-time job as a service
 unit-07-after                  start one service after another
 unit-08-verify                 check a unit file for mistakes
 timer-01-list                  list the timers
+timer-02-calendar              read a calendar expression
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
