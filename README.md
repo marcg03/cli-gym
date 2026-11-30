@@ -865,6 +865,7 @@ bash-38-read-array             split a line into an array
 bash-39-printf-q               quote a string for reuse in a command
 find-14-mtime                  find files older than some days
 find-15-newer                  find files changed after another
+find-16-perm                   find world-writable files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
