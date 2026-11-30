@@ -503,6 +503,7 @@ git-64-subtree                 copy another repository into a folder
 git-65-squash                  squash commits into one
 git-66-reword                  fix an older commit message
 git-67-drop                    remove a commit from the middle
+git-68-fixup-autosquash        fold a fix into an older commit
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
