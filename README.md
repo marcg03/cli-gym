@@ -202,6 +202,7 @@ env-01-export                  pass a variable to programs
 env-02-one-command             set a variable for one command
 env-03-path                    add a folder to PATH
 env-04-type                    find out what a command is
+job-01-background              run a command in the background
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
