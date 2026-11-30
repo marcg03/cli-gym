@@ -329,6 +329,7 @@ unit-02-install                make a unit enableable
 unit-03-restart                restart a service when it crashes
 unit-04-environment-file       load a service's variables from a file
 unit-05-user                   run a service as another user
+unit-06-oneshot                run a one-time job as a service
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
