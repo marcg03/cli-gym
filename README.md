@@ -386,6 +386,16 @@ ftrace-01-event                turn on a kernel trace event
 fw-01-missing                  fix a driver missing its firmware
 fw-02-path                     find where the kernel looks for firmware
 initrd-01-modules              look inside the initrd
+sched-01-nice                  lower a running process's priority
+sched-02-chrt                  give a process real-time priority
+sched-03-ionice                lower a process's disk priority
+mem-01-top-rss                 find the process using the most memory
+mem-02-fincore                 see how much of a file is cached
+mem-03-drop-caches             empty the page cache
+mem-04-hugepages               reserve huge pages
+vfs-01-inotifywait             catch a file that only exists briefly
+uring-01-denied                fix a program denied io_uring
+kvm-01-module                  find the KVM module a CPU needs
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
