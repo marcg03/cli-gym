@@ -311,6 +311,7 @@ svc-12-mask                    forbid a service from starting
 svc-13-unmask                  start a masked service
 svc-14-list-running            list the running services
 svc-15-list-unit-files         list the enabled services
+svc-16-cat                     print a unit file
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
