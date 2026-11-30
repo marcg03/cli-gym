@@ -1,0 +1,1 @@
+{"name": "shop", "ports": [80, 443], "db": {"host": "db", "pool": 5}}
