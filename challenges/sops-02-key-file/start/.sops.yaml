@@ -1,0 +1,7 @@
+keys:
+  - &thinkpad-x230 age1vffwfexvhnd6jh7vn55eh9p3fng39nt5436khlh94cc8tas05ehqd82u9w
+  - &lenovo-loq age1lldhtdutd7r87f5e2pcanh3x36t09760fj0ktf43nahtryvyk3tsal5tqu
+creation_rules:
+  - path_regex: ^secrets/.*\.yaml$
+    key_groups:
+      - age: [*thinkpad-x230, *lenovo-loq]

@@ -1,0 +1,7 @@
+keys:
+  - &thinkpad-x230 age1vffwfexvhnd6jh7vn55eh9p3fng39nt5436khlh94cc8tas05ehqd82u9w
+  - &hetzner-cx23 age1xsr9uatq59mmew47na699wwrcfnsn2g23f9630wl4vd4lgl2wqrs46wwse
+creation_rules:
+  - path_regex: ^secrets/.*\.yaml$
+    key_groups:
+      - age: [*thinkpad-x230, *hetzner-cx23]
