@@ -660,6 +660,7 @@ sqlite-03-query-csv            run a query and get CSV
 sqlite-04-join                 join two tables
 sqlite-05-import               load a CSV file into a table
 sqlite-06-query-plan           see whether a query uses an index
+py-01-one-liner                run Python from the command line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
