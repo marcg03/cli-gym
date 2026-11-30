@@ -334,6 +334,13 @@ kern-02-release                find the kernel version
 kern-03-meminfo                read the memory the kernel sees
 kern-04-dmesg-denied           let users read the kernel log
 kern-05-inotify                fix file watching
+log-01-level                   show only kernel errors
+log-02-time                    show kernel log times as dates
+log-03-write                   write to the kernel log
+oom-01-victim                  find what the OOM killer killed
+oom-02-limit                   fix a service killed for memory
+oops-01-trace                  read a kernel call trace
+hang-01-unkillable             unblock a process stuck on a disk
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
