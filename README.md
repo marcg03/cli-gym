@@ -595,6 +595,7 @@ nixlang-10-rec                 refer to other attributes of the same set
 nixlang-11-tostring            put a number into a string
 nixlang-12-multiline           write a multi-line string
 nixlang-13-map                 transform each element of a list
+nixlang-14-filter              keep matching elements
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
