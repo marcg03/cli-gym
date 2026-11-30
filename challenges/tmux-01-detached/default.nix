@@ -7,5 +7,4 @@
   solution = ./solution.sh;
   init = ./init.sh;
   tools = p: [ p.tmux ];
-  selfTest = false;
 }
