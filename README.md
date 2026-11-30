@@ -633,6 +633,7 @@ ast-grep-01-find               search code by structure
 ast-grep-02-rewrite            rewrite code by structure
 ast-grep-03-metavar            match repeated code
 jq-01-field                    read a nested field
+jq-02-raw                      print strings without quotes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
