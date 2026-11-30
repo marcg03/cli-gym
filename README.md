@@ -529,6 +529,7 @@ git-90-include-if              use another identity for some folders
 git-91-force-with-lease        overwrite a remote branch safely
 git-92-delete-remote-branch    delete a branch on the server
 git-93-fetch-refspec           fetch a branch into a local branch
+git-94-gc                      pack loose objects
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
