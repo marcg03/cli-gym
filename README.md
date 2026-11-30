@@ -441,6 +441,7 @@ git-53-fetch                   see what's new on the server
 git-54-pull-rebase             pull without a merge commit
 gcc-01-output                  compile a program
 gcc-02-compile-only            compile without linking
+gcc-03-several-files           build from several files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
