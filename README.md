@@ -717,6 +717,7 @@ ps-01-pgrep                    find a process by its command line
 ps-02-pkill-exact              kill processes by exact name
 ps-03-columns                  choose ps columns
 ps-04-sort-mem                 find the process using the most memory
+ps-05-parent                   find a process's parent
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
