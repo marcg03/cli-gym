@@ -722,6 +722,7 @@ ps-06-zombie                   find who leaves a zombie
 ps-07-elapsed                  see how long a process has run
 ulimit-01-open-files           read the open-file limit
 ulimit-02-hard                 read the hard limit
+ulimit-03-subshell             limit one command only
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
