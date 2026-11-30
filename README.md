@@ -658,6 +658,7 @@ sqlite-01-tables               list the tables
 sqlite-02-schema               see how a table is defined
 sqlite-03-query-csv            run a query and get CSV
 sqlite-04-join                 join two tables
+sqlite-05-import               load a CSV file into a table
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
