@@ -791,6 +791,7 @@ cron-03-percent                fix a crontab line that breaks on %
 cron-04-dom-dow                understand day of month plus day of week
 gdb-04-frame                   inspect a caller's variables
 gdb-05-condition               stop only when a condition holds
+gdb-06-watch                   find what changes a variable
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
