@@ -496,6 +496,7 @@ git-57-worktree-prune          clean up a worktree deleted by hand
 git-58-shallow-clone           clone only the latest commit
 git-59-unshallow               get the full history of a shallow clone
 git-60-partial-clone           clone history without file contents
+git-61-sparse-checkout         check out only one folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
