@@ -409,6 +409,7 @@ git-21-shortlog                count commits per author
 git-22-restore                 throw away changes to a file
 git-23-unstage                 unstage a file
 git-24-amend                   fix the last commit message
+git-25-reset-soft              undo a commit, keep its changes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
