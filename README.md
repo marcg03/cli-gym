@@ -540,6 +540,7 @@ git-101-for-each-ref           list refs in your own format
 git-102-count                  count commits
 git-103-detach                 look at an old commit without a branch
 git-104-save-detached-work     rescue commits made on a detached HEAD
+git-105-rerere                 make git remember conflict resolutions
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
