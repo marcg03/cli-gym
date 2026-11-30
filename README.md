@@ -340,6 +340,7 @@ svc-08-is-enabled              ask whether services start at boot
 svc-09-enable                  start a service at every boot
 svc-10-enable-now              enable and start in one command
 svc-11-disable-now             disable and stop in one command
+svc-12-mask                    forbid a service from starting
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
