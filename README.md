@@ -502,6 +502,7 @@ git-63-submodule-update        fill in empty submodules
 git-64-subtree                 copy another repository into a folder
 git-65-squash                  squash commits into one
 git-66-reword                  fix an older commit message
+git-67-drop                    remove a commit from the middle
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
