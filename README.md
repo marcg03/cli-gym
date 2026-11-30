@@ -317,6 +317,7 @@ date-03-from-epoch             turn a timestamp into a date
 date-04-to-epoch               turn a date into a timestamp
 date-05-many                   convert a list of dates
 path-01-basename               take the file name off a path
+path-02-dirname                take the folder off a path
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
