@@ -150,6 +150,7 @@ xargs-04-from-find             act on what find finds
 xargs-05-null                  handle names with spaces
 redirect-01-append             add to the end of a file
 redirect-02-input              read a file as input
+redirect-03-errors             save the error messages
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
