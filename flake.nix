@@ -26,7 +26,8 @@
     {
       # <id>: the sandbox, or the VM if the challenge has a machine. <id>-vm: always the VM.
       packages = forAllSystems (gym:
-        gym.players // nixpkgs.lib.mapAttrs' (id: vm: nixpkgs.lib.nameValuePair "${id}-vm" vm) gym.vms);
+        gym.players // nixpkgs.lib.mapAttrs' (id: vm: nixpkgs.lib.nameValuePair "${id}-vm" vm) gym.vms
+        // { anki-deck = gym.ankiDeck; });
       checks = forAllSystems (gym: gym.tests);
       devShells = forAllSystems (gym: { default = gym.shell; });
     };

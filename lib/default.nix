@@ -174,4 +174,11 @@ in
   tests = lib.genAttrs (lib.filter (id: (load id).selfTest or true) ids)
     (id: if needsVm id then test id else quickTest id);
   shell = pkgs.mkShell { packages = [ pkgs.bashInteractive ]; };
+  # nix build .#anki-deck: every drill as an Anki note, in result/cli-gym.apkg.
+  ankiDeck = pkgs.runCommand "cli-gym-anki" {
+    nativeBuildInputs = [ (pkgs.python3.withPackages (p: [ p.genanki p.markdown ])) ];
+  } ''
+    mkdir $out
+    python3 ${../anki/gen.py} ${challengeDir} $out/cli-gym.apkg
+  '';
 }
