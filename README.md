@@ -747,6 +747,7 @@ ssh-10-agent                   load a key into an agent
 ssh-11-sign-cert               sign a user certificate
 ssh-12-read-cert               read a certificate
 ssh-13-restrict-key            restrict an authorized key
+rsync-01-trailing-slash        copy a folder's contents
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
