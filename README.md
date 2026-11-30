@@ -289,6 +289,7 @@ ls-05-directory                list a folder, not its contents
 ls-06-classify                 mark folders and links
 cp-01-recursive                copy a folder
 cp-02-into-folder              copy several files into a folder
+cp-03-no-clobber               copy without overwriting
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
