@@ -878,6 +878,7 @@ jq-19-argjson                  pass a number into jq
 jq-20-test                     filter with a regex
 jq-21-capture                  extract named parts of strings
 jq-22-recursive                find a key at any depth
+jq-23-inputs                   sum over a stream of JSON lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
