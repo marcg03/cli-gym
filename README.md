@@ -520,6 +520,7 @@ git-81-apply                   apply a diff without committing
 git-82-filter-branch           remove a file from all history
 git-83-replace-graft           cut old history off
 git-84-pre-commit-hook         block a commit with a hook
+git-85-commit-msg-hook         require a ticket in every message
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
