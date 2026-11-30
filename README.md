@@ -660,6 +660,41 @@ sqlite-03-query-csv            run a query and get CSV
 sqlite-04-join                 join two tables
 sqlite-05-import               load a CSV file into a table
 sqlite-06-query-plan           see whether a query uses an index
+age-01-keygen                  make an age key
+age-02-public-key              get the public key back
+age-03-encrypt                 encrypt a file to a public key
+age-04-decrypt                 decrypt with your key
+age-05-armor                   encrypt to text you can paste
+ssh-to-age-01-recipient        turn an SSH host key into an age key
+ssh-to-age-02-identity         turn an SSH private key into an age identity
+sops-01-decrypt                decrypt a sops file
+sops-02-key-file               point sops at a key file
+sops-03-extract                decrypt one value
+sops-04-encrypt                encrypt a new secret
+sops-05-no-matching-rule       no matching creation rules
+sops-06-updatekeys             let a new host decrypt old secrets
+sops-07-set                    change one value without an editor
+sops-08-ssh-host-key           decrypt as the host, with its SSH key
+gpg-01-gen-key                 make a GPG key in one command
+gpg-02-import                  import someone's public key
+gpg-03-fingerprint             get a key's fingerprint for scripts
+gpg-04-encrypt                 encrypt a file for someone
+gpg-05-untrusted               there is no assurance this key belongs to the named user
+gpg-06-decrypt                 decrypt a file sent to you
+gpg-07-sign                    sign a file
+gpg-08-verify                  check which download was tampered with
+gpg-09-export                  export your public key
+pass-01-init                   start a password store
+pass-02-insert                 save a password without a prompt
+pass-03-generate               generate a password
+pass-04-multiline              store a password with extra lines
+pass-05-store-dir              use a store in another folder
+pass-06-grep                   search inside encrypted entries
+pass-07-otp                    keep a 2FA secret in pass
+direnv-01-allow                a blocked .envrc
+direnv-02-export               set a variable for one folder
+direnv-03-path-add             put a project's scripts on PATH
+direnv-04-dotenv               load a .env file
 py-01-one-liner                run Python from the command line
 py-02-json-tool                pretty-print JSON with Python
 py-03-venv                     create a virtual environment
