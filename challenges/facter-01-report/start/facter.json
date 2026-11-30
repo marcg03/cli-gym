@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "system": "x86_64-linux",
+  "virtualisation": "kvm",
+  "hardware": {
+    "network_interface": [
+      {
+        "model": "Virtio Ethernet Card 0",
+        "sub_class": { "hex": "0000", "name": "Ethernet", "value": 0 },
+        "unix_device_names": [ "enp1s0" ],
+        "driver_module": "virtio_net"
+      }
+    ]
+  }
+}
