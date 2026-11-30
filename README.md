@@ -487,6 +487,7 @@ xxd-02-length                  dump only the first bytes
 xxd-03-plain                   get plain hex
 xxd-04-reverse                 turn hex back into bytes
 hexdump-01-canonical           dump bytes with hexdump
+od-01-chars                    show characters and escapes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
