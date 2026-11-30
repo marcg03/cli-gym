@@ -169,6 +169,9 @@ in
 {
   players = lib.genAttrs ids (id: if needsVm id then vm id else sandbox id);
   vms = lib.genAttrs ids vm;
-  tests = lib.genAttrs ids (id: if needsVm id then test id else quickTest id);
+  # selfTest = false skips a challenge the Nix build sandbox can't run, such as gdb
+  # on a crashing program (it hangs there, but works in the gym's own sandbox).
+  tests = lib.genAttrs (lib.filter (id: (load id).selfTest or true) ids)
+    (id: if needsVm id then test id else quickTest id);
   shell = pkgs.mkShell { packages = [ pkgs.bashInteractive ]; };
 }

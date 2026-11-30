@@ -484,6 +484,7 @@ challenges/<id>/
   start = ./start;                # optional: a folder copied into /root at boot
   init = ./init.sh;               # optional: run in /root after the copy, e.g. to build a git repo
   tools = p: [ p.git ];           # optional: tools added to the base ones
+  selfTest = false;               # optional: skip the self-test (only when Nix's build sandbox can't run it)
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
 }
 ```
