@@ -651,6 +651,7 @@ jq-16-paths                    find where a value is
 jq-17-reduce                   fold values into one
 jq-18-exit-status              use jq's answer in a shell test
 yq-01-read                     read a value from YAML
+yq-02-to-json                  convert YAML to JSON
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
