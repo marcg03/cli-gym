@@ -296,6 +296,27 @@ mod-10-no-wifi                 bring back a missing WiFi interface
 drv-01-block-driver            find a disk's driver
 drv-02-pci-driver              find a PCI device's driver
 drv-03-udev-property           read a device's udev property
+elf-01-interpreter             find a program's loader
+elf-02-ldd                     find which library file a program uses
+elf-03-glibc-version           find the glibc a program needs
+sym-01-not-found               run a program that is not found
+sym-02-missing-library         run a program missing a library
+sym-03-exec-format             recognize a binary for another CPU
+sym-04-noexec                  run a script on a noexec mount
+sym-05-read-only               write to a read-only filesystem
+sym-06-open-files              fix too many open files
+sym-07-zombie                  get rid of a zombie process
+udev-01-by-uuid                find a filesystem by UUID
+udev-02-symlink                name a device with a udev rule
+udev-03-broken-rule            fix a udev rule that does nothing
+sysctl-01-read                 read a kernel setting
+sysctl-02-write                change a kernel setting
+sysctl-03-persist              keep a kernel setting after reboot
+kern-01-cmdline                read the kernel command line
+kern-02-release                find the kernel version
+kern-03-meminfo                read the memory the kernel sees
+kern-04-dmesg-denied           let users read the kernel log
+kern-05-inotify                fix file watching
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
