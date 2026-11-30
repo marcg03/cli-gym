@@ -297,6 +297,7 @@ sd-01-run                      run a command as a temporary service
 sd-02-run-later                run a command later
 sd-03-blame                    find what slowed the boot
 sd-04-tmpfiles                 create a folder at every boot
+sd-05-hostnamectl              change the hostname
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
