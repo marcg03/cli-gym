@@ -1,2 +1,2 @@
-Save the contents of every `.log` file in the current folder, in the order the
-shell lists them, to `out.txt`.
+Save the contents of every `.log` file here to `out.txt`, in the order the shell
+lists them.

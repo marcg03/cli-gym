@@ -1,2 +1,2 @@
-Save the line `There are 4 items` to `out.txt`, where the number comes from
-counting the lines of `list.txt` inside the same command.
+Save `There are N items` to `out.txt`, where N is the line count of `list.txt`,
+computed inside the same command.

@@ -1,2 +1,2 @@
-Start `sleep 903` in the background. Find its process ID with `ps` or `pgrep`,
-and end it with kill and that number. Then run `gym check`.
+Start `sleep 903` in the background, find its process ID, and end it with kill
+and that number.

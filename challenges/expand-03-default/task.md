@@ -1,3 +1,2 @@
-The variable `color` is not set. Save `blue` to `out.txt` by expanding `color`
-with `blue` as the default, so the same command would print the value of `color`
-if it were set.
+`color` is not set. Save the value of `color` to `out.txt`, with `blue` as the
+default when it's unset.

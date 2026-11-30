@@ -1,2 +1,1 @@
-Set a shell variable `name` to `Ana`. Then use it to save the line `hello Ana` to
-`out.txt`.
+Set a variable `name` to `Ana`, then use it to save `hello Ana` to `out.txt`.

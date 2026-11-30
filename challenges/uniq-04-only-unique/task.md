@@ -1,2 +1,1 @@
-Save only the lines of the sorted `events.txt` that appear exactly once to
-`out.txt`.
+`events.txt` is sorted. Save the lines that appear exactly once to `out.txt`.

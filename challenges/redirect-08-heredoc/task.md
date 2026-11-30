@@ -1,5 +1,4 @@
-Create `config.txt` with exactly these three lines, using cat and a
-here-document (no editor):
+Create `config.txt` with exactly these lines, using cat and a here-document:
 
 ```
 host=localhost

@@ -1,1 +1,1 @@
-Set `fruit=apple`. Then use it to save the line `apples` to `out.txt`.
+Set `fruit=apple`, then use it to save `apples` to `out.txt`.

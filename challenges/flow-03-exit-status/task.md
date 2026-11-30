@@ -1,2 +1,1 @@
-Run `grep root users.txt` (there's no root in it), then save its exit status,
-the number, to `out.txt`.
+Run `grep root users.txt`, then save its exit status to `out.txt`.

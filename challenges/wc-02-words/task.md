@@ -1,2 +1,2 @@
-Save what `wc` reports as the number of words in `poem.txt` to `out.txt`, the way
-it prints it.
+Save wc's word count of `poem.txt`, as it prints it (number and file name), to
+`out.txt`.

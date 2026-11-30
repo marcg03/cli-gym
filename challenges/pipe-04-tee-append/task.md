@@ -1,3 +1,2 @@
-`history.txt` keeps a list of words. Add the words of `new.txt` in capitals to
-the end of `history.txt` and also show them on the screen, with tr piped into
-tee.
+Add the lines of `new.txt` in capitals to the end of `history.txt`, and show
+them on the screen too, using tr and tee.

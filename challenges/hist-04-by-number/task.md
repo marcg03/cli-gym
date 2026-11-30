@@ -1,3 +1,2 @@
-List your history with its line numbers. One of the commands counts the `ERROR`
-lines of `app.log` into `errors.txt`. Run it again by its number. Then run
-`gym check`.
+Your history has a command that counts the `ERROR` lines of `app.log` into
+`errors.txt`. List your history and run that command again by its number.

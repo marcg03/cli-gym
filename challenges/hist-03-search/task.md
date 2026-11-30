@@ -1,3 +1,2 @@
-Your history holds a long command that wrote `big-orders.txt`, which is now
-gone. Find that command by searching your history as you type, and run it again.
-Then run `gym check`.
+Your history has a command that wrote `big-orders.txt`, now deleted. Find it by
+searching your history, and run it again.

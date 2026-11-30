@@ -1,3 +1,2 @@
-`old.txt` and `new.txt` hold the same kind of list, in different orders. Save
-`diff` of the two lists, each sorted first, to `out.txt`, without writing any
-sorted copies to disk.
+Save the `diff` of `old.txt` and `new.txt`, each sorted first, to `out.txt`,
+without saving sorted copies to disk.
