@@ -742,6 +742,7 @@ ssh-05-known-hosts             forget a changed host key
 ssh-06-first-match             find which config value wins
 ssh-07-host-alias              add a host alias
 ssh-08-proxyjump               reach a host through a bastion
+ssh-09-permissions             fix permissions ssh rejects
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
