@@ -373,6 +373,7 @@ journal-05-grep                search the messages
 journal-06-kernel              show kernel messages
 journal-07-boots               list the boots
 journal-08-field               filter by a journal field
+journal-09-since               show a time window
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
