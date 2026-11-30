@@ -378,6 +378,7 @@ paste-02-delimiter             join files with a comma
 paste-03-serial                join all lines into one
 comm-01-common                 find the lines two lists share
 comm-02-only-first             find lines only in one list
+echo-01-no-newline             write without a newline
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
