@@ -243,6 +243,7 @@ zsh-04-glob-qualifier          match only folders
 zsh-05-sort-qualifier          find the biggest file
 zsh-06-no-match                allow a glob to match nothing
 zsh-07-negation                match everything except a pattern
+zsh-08-split-flag              split a value into an array
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
