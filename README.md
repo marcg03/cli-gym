@@ -621,6 +621,7 @@ rg-10-multiline                match across lines
 rg-11-files                    list the files rg would search
 rg-12-dash-pattern             search for text that starts with a dash
 fd-01-find                     find files by name
+fd-02-extension                find files by extension
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
