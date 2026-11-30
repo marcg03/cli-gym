@@ -190,6 +190,7 @@ flow-06-if-command             branch on any command
 flow-07-for-list               repeat for each word
 flow-08-for-files              repeat for each file
 flow-09-for-counter            count with a loop
+flow-10-while-read             read a file line by line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
