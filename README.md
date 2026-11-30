@@ -348,6 +348,7 @@ rm-02-dash-name                delete a file whose name starts with a dash
 mkdir-01-parents               create nested folders
 touch-01-date                  set a file's time
 truncate-01-empty              empty a file without deleting it
+ln-01-symlink                  make a symbolic link
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
