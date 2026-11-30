@@ -13,7 +13,7 @@ let
   # Tools you would find on a typical server, so a missing command is never the puzzle.
   baseTools = with pkgs; [
     coreutils gnused gnugrep gawk findutils diffutils less vim nano
-    lsof psmisc procps file tree
+    lsof psmisc procps file tree gnutar gzip gnupatch zsh
   ];
 
   # Shell commands that copy a challenge's starting files into the folder dest.
