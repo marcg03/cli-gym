@@ -858,6 +858,7 @@ bash-31-wait-status            collect background jobs' statuses
 bash-32-double-bracket         test a pattern on a name with spaces
 bash-33-bases                  do arithmetic in other bases
 bash-34-indirect               read a variable whose name is in another
+bash-35-exec-redirect          send a whole script's output to a log
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
