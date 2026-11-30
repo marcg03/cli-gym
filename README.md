@@ -482,6 +482,7 @@ objdump-01-disassemble         disassemble a function
 objdump-02-intel               disassemble in Intel syntax
 objdump-03-section             dump one section's bytes
 ldd-01-libraries               see which libraries a program loads
+xxd-01-dump                    look at a file's bytes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
