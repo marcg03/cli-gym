@@ -228,6 +228,7 @@ bash-10-assoc-keys             go through all keys
 bash-11-substring              take part of a value
 bash-12-case                   change the case of a value
 bash-13-regex                  match a pattern and pull out parts
+bash-14-printf                 format numbers with printf
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
