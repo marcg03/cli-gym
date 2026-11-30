@@ -757,6 +757,7 @@ tmux-01-detached               start a session in the background
 tmux-02-send-keys              type into a session from a script
 tmux-03-capture                read what a pane shows
 tmux-04-windows-panes          lay out windows and panes
+tmux-05-format                 list sessions in a script-friendly way
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
