@@ -579,6 +579,7 @@ nix-03-eval-raw                print a string without quotes
 nix-04-apply                   transform a value on the command line
 nix-05-strict                  force a whole value with nix-instantiate
 nix-06-impure-env              read an environment variable
+nix-07-nixpkgs-attr            look up a package attribute
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
