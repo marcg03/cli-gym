@@ -1,0 +1,10 @@
+# Answer: Debug a program that takes arguments
+
+```sh
+gdb -q -batch -ex run -ex bt --args ./store 5
+```
+
+- `--args` makes everything after the program its arguments. Inside gdb,
+  `run 5` works too. The backtrace shows `at store.c:LINE`.
+
+**Remember:** `gdb --args ./prog arg...`.
