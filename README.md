@@ -525,6 +525,7 @@ git-86-hooks-path              use the team's shared hooks
 git-87-eol                     force line endings for some files
 git-88-binary-attr             treat a file type as binary
 git-89-config-origin           find where a setting comes from
+git-90-include-if              use another identity for some folders
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
