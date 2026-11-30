@@ -417,6 +417,7 @@ git-29-reflog                  recover a lost commit
 git-30-clean                   delete untracked files
 git-31-branch-create           create a branch and switch to it
 git-32-branch-list             list the branches
+git-33-branch-merged           list branches already merged
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
