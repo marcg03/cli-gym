@@ -702,6 +702,7 @@ py-04-syntax-check             check a file's syntax without running it
 py-05-pythonpath               import a module from another folder
 py-06-optimize                 run without assertions
 py-07-unittest                 run the tests
+py-08-profile                  find where a program spends its time
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
