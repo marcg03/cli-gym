@@ -822,6 +822,7 @@ patchelf-01-rpath              point a binary at its libraries
 patchelf-02-interpreter        run a binary built for another distribution
 nm-03-dynamic                  list what a shared library exports
 cxxfilt-01-demangle            read C++ symbol names
+addr2line-01-line              turn an address into a source line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
