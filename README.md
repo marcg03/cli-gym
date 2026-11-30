@@ -591,6 +591,7 @@ nix-15-flake-update-input      update one input
 nixlang-07-has-attr            test whether an attribute exists
 nixlang-08-update              merge two sets
 nixlang-09-update-shallow      merge nested sets deeply
+nixlang-10-rec                 refer to other attributes of the same set
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
