@@ -223,6 +223,7 @@ bash-05-array-loop             loop over an array
 bash-06-array-length           count the elements of an array
 bash-07-array-append           add elements to an array
 bash-08-mapfile                read a file into an array
+bash-09-assoc                  look up a value by name
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
