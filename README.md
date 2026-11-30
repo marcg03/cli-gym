@@ -735,6 +735,7 @@ sysctl-02-write                change a kernel setting now
 free-01-total                  read total memory
 lsblk-01-disks                 list block devices
 ssh-01-keygen                  create an SSH key
+ssh-02-fingerprint             show a key's fingerprint
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
