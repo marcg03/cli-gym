@@ -283,6 +283,7 @@ diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
 journal-01-messages-only       show only the messages
 journal-02-last-lines          show the last lines
+journal-03-reverse             show the newest first
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
