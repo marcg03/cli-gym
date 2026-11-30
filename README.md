@@ -173,6 +173,7 @@ expand-08-glob-star            match file names with a star
 expand-09-glob-question        match exactly one character
 expand-10-glob-class           match a set of characters
 expand-11-strip-suffix         cut the end off a value
+expand-12-strip-prefix         cut the start off a value
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
