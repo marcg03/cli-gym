@@ -189,7 +189,7 @@ let
       };
     };
     testScript = ''
-      machine.wait_for_unit("gym-setup.service")
+      machine.wait_for_unit("multi-user.target")
       print(machine.fail("gym check"))
       machine.succeed("cd /root && bash ${(load id).solution}")
       print(machine.succeed("gym check"))

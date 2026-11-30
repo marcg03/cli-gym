@@ -284,6 +284,18 @@ diff-04-patch                  apply a patch
 lvm-01-volume                  make a logical volume
 luks-01-open                   encrypt a disk
 mod-01-parameter               set a module parameter
+mod-02-load                    load a module
+mod-03-unload                  unload a module
+mod-04-used-by                 find who uses a module
+mod-05-file                    find a module's file
+mod-06-options                 set a module parameter for good
+mod-07-blacklist               blacklist a module
+mod-08-load-at-boot            load a module at boot
+mod-09-wont-load               find why a module won't load
+mod-10-no-wifi                 bring back a missing WiFi interface
+drv-01-block-driver            find a disk's driver
+drv-02-pci-driver              find a PCI device's driver
+drv-03-udev-property           read a device's udev property
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
