@@ -356,6 +356,7 @@ ln-05-repoint                  point a link somewhere else
 cat-01-number                  number the lines
 cat-02-show-all                show invisible characters
 tac-01-reverse                 print a file backwards
+stat-01-format                 print chosen file details
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
