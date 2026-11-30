@@ -239,6 +239,7 @@ bash-21-alias                  make a shortcut for a command
 zsh-01-array-index             count array elements from 1
 zsh-02-no-word-splitting       use a variable without quotes
 zsh-03-recursive-glob          match files at any depth
+zsh-04-glob-qualifier          match only folders
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
