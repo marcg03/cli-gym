@@ -489,6 +489,7 @@ xxd-04-reverse                 turn hex back into bytes
 hexdump-01-canonical           dump bytes with hexdump
 od-01-chars                    show characters and escapes
 asm-01-assemble-link           assemble and link by hand
+asm-02-syscall                 change a system call
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
