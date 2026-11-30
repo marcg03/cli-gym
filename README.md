@@ -393,6 +393,7 @@ git-05-commit                  commit with a message
 git-06-diff                    see unstaged changes
 git-07-diff-staged             see staged changes
 git-08-log-oneline             list commits briefly
+git-09-log-count               show the last few commits
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
