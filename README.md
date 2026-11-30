@@ -442,6 +442,7 @@ git-54-pull-rebase             pull without a merge commit
 gcc-01-output                  compile a program
 gcc-02-compile-only            compile without linking
 gcc-03-several-files           build from several files
+gcc-04-include-path            point gcc at a header folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
