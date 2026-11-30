@@ -407,6 +407,13 @@ nss-02-hosts                   fix a name that ignores /etc/hosts
 logind-01-linger               keep a user's services after logout
 sudo-01-rule                   allow one command with sudo
 sudo-02-parse-error            fix a broken sudoers file
+boot-01-default-target         find the default boot target
+boot-02-blame                  find what slows down boot
+boot-03-dependency             start a service whose dependency fails
+fhs-01-tmpfs                   find what lives in RAM
+seccomp-01-mode                check if a process is sandboxed by seccomp
+seccomp-02-sigsys              fix a service killed by its syscall filter
+tmpfiles-01-create             create a runtime folder at boot
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
