@@ -371,6 +371,7 @@ journal-03-reverse             show the newest first
 journal-04-priority            show only errors
 journal-05-grep                search the messages
 journal-06-kernel              show kernel messages
+journal-07-boots               list the boots
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
