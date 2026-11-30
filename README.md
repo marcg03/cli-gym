@@ -375,6 +375,7 @@ seq-02-width                   pad numbers to the same width
 seq-03-separator               put numbers on one line
 paste-01-columns               put files side by side
 paste-02-delimiter             join files with a comma
+paste-03-serial                join all lines into one
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
