@@ -762,6 +762,7 @@ tmux-06-kill-session           close one session
 tmux-07-option                 change an option on a running server
 openssl-01-digest              hash a file
 openssl-02-genkey              generate a private key
+openssl-03-self-signed         make a self-signed certificate
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
