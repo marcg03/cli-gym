@@ -1,3 +1,3 @@
-double() { echo $(( $1 * 2 )); }
-n=$(double 21)
-echo "n is $n" > out.txt
+errors() { grep -c ERROR "$1"; }
+n=$(errors app.log)
+echo "app.log: $n errors" > out.txt

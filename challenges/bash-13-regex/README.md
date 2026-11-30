@@ -1,8 +1,9 @@
 # Answer: Match a pattern and pull out parts
 
 ```sh
-version=v12.4.1
-[[ $version =~ ^v([0-9]+)\. ]] && echo "${BASH_REMATCH[1]}" > out.txt
+while read -r v; do
+  [[ $v =~ ^v([0-9]+)\. ]] && echo "${BASH_REMATCH[1]}"
+done < versions.txt > out.txt
 ```
 
 - `=~` matches an extended regular expression. Don't quote the pattern, or it is

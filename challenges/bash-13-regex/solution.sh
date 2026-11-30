@@ -1,2 +1,1 @@
-version=v12.4.1
-[[ $version =~ ^v([0-9]+)\. ]] && echo "${BASH_REMATCH[1]}" > out.txt
+while read -r v; do [[ $v =~ ^v([0-9]+)\. ]] && echo "${BASH_REMATCH[1]}"; done < versions.txt > out.txt

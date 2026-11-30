@@ -1,12 +1,14 @@
 # Answer: Allow a glob to match nothing
 
 ```sh
-files=(*.bak(N))
-print $#files > out.txt
+for d in jan feb mar; do
+  files=($d/*.bak(N))
+  print "$d: $#files"
+done > out.txt
 ```
 
 - In zsh, a glob that matches nothing is an error: `no matches found`. bash
-  would keep the text `*.bak`.
+  would keep the text `feb/*.bak`.
 - The `(N)` qualifier makes it expand to nothing instead.
 - `$#files` is the number of elements.
 

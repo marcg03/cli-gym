@@ -1,2 +1,2 @@
-Create an array `colors` holding `red`, `green` and `blue`. Save the element at
-index 1 to `out.txt`.
+`servers.sh` defines an array `servers`. Load it with `source servers.sh`, then
+save the element at index 3 to `out.txt`.

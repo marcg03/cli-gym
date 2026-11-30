@@ -1,4 +1,6 @@
 zsh -f <<'EOF'
-files=(*.bak(N))
-print $#files > out.txt
+for d in jan feb mar; do
+  files=($d/*.bak(N))
+  print "$d: $#files"
+done > out.txt
 EOF

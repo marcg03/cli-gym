@@ -1,3 +1,3 @@
-list=(a b)
-list+=(c d)
-echo "${list[@]}" > out.txt
+source servers.sh
+servers+=('web 3' backup)
+printf '%s\n' "${servers[@]}" > out.txt

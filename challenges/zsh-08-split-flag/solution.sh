@@ -1,4 +1,3 @@
 zsh -f <<'EOF'
-csv=red,green,blue
-print -l ${(s:,:)csv} > out.txt
+print -l ${(s.:.)PATH} > out.txt
 EOF

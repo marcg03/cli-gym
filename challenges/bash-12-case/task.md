@@ -1,2 +1,2 @@
-Set `name=ana`. Save it with only its first letter in capitals, `Ana`, to
-`out.txt`, without running a command.
+Save each name in `names.txt` with its first letter in capitals, like `Ana`, to
+`out.txt`, with a while loop and case-changing expansion.

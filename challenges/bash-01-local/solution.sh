@@ -1,4 +1,1 @@
-x=outer
-f() { local x=inner; }
-f
-echo "$x" > out.txt
+sed -i 's/  name=/  local name=/' lib.sh

@@ -217,7 +217,7 @@ rl-01-tab                      let the shell finish names
 rl-02-line-start               fix the start of a command
 bash-01-local                  keep a variable inside a function
 bash-02-return-status          return success or failure
-bash-03-function-output        get a value out of a function
+bash-03-function-output        store a function's result in a variable
 bash-04-array-index            pick an element of an array
 bash-05-array-loop             loop over an array
 bash-06-array-length           count the elements of an array

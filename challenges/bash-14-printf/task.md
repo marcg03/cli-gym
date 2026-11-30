@@ -1,2 +1,2 @@
-Save `7`, `42` and `315` as three-digit numbers with leading zeros, one per line,
-to `out.txt`, with one printf command.
+Save the numbers in `ids.txt` as five-digit numbers with leading zeros, like
+`00042`, one per line, to `out.txt`, with one printf command.

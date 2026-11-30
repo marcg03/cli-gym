@@ -1,2 +1,2 @@
-colors=(red green blue)
-echo "${colors[1]}" > out.txt
+source servers.sh
+echo "${servers[3]}" > out.txt

@@ -1,1 +1,1 @@
-printf '%03d\n' 7 42 315 > out.txt
+printf '%05d\n' $(cat ids.txt) > out.txt

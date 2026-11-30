@@ -1,9 +1,9 @@
 # Answer: Add elements to an array
 
 ```sh
-list=(a b)
-list+=(c d)
-echo "${list[@]}" > out.txt
+source servers.sh
+servers+=('web 3' backup)
+for s in "${servers[@]}"; do echo "$s"; done > out.txt
 ```
 
 - `arr+=(x y)` appends elements. `arr+=x` (no brackets) would glue text onto the

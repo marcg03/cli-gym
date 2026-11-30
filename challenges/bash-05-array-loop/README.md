@@ -1,11 +1,11 @@
 # Answer: Loop over an array
 
 ```sh
-colors=(red 'dark green' blue)
-for c in "${colors[@]}"; do echo "$c"; done > out.txt
+source servers.sh
+for s in "${servers[@]}"; do echo "$s"; done > out.txt
 ```
 
-- `"${colors[@]}"` gives every element as its own word, spaces kept.
-- Without the quotes, `dark green` splits into two.
+- `"${servers[@]}"` gives every element as its own word, spaces kept.
+- Without the quotes, `web 1` splits into two.
 
 **Remember:** `"${arr[@]}"`, always quoted.
