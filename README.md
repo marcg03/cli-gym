@@ -478,6 +478,7 @@ readelf-01-header              read a program's ELF header
 readelf-02-needed              list the libraries a program needs
 readelf-03-interpreter         find a program's loader
 readelf-04-sections            list the sections
+objdump-01-disassemble         disassemble a function
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
