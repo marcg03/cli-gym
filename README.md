@@ -281,6 +281,9 @@ diff-01-lines                  compare two files
 diff-02-unified                compare in unified format
 diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
+lvm-01-volume                  make a logical volume
+luks-01-open                   encrypt a disk
+mod-01-parameter               set a module parameter
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
@@ -325,6 +328,7 @@ challenges/<id>/
   files = [ ./app.conf ];         # optional: copied into /root at boot
   start = ./start;                # optional: a folder copied into /root at boot
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
+  disks = [ 512 512 ];            # optional: blank disks /dev/vda, /dev/vdb... in MiB
 }
 ```
 
@@ -332,7 +336,11 @@ challenges/<id>/
 challenges about a running system: a service to debug, a full disk, a broken mount.
 See `challenges/deleted-file-disk-full/machine.nix` for an example.
 
-The runner follows from that: a challenge with a `machine` boots the microVM, one
+`disks` attaches blank virtual disks and the usual storage tools (parted, cryptsetup,
+mdadm, mkfs...), for challenges about partitions, filesystems, LVM, RAID and LUKS.
+The disks are temporary files, new and empty on every boot and after `gym restart`.
+
+The runner follows from that: a challenge with a `machine` or `disks` boots the microVM, one
 without runs in the sandbox. The sandbox has the same base tools as the VM, no
 network, and nothing of your computer but a read-only `/nix/store`.
 
