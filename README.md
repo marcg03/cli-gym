@@ -584,6 +584,7 @@ nix-08-meta                    read a package's description
 nix-09-flake-show              list a flake's outputs
 nix-10-flake-function          call a function from a flake
 nix-11-drv-path                find a package's derivation
+nix-12-derivation-show         read a build recipe
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
