@@ -597,6 +597,7 @@ nixlang-12-multiline           write a multi-line string
 nixlang-13-map                 transform each element of a list
 nixlang-14-filter              keep matching elements
 nixlang-15-fold                sum a list
+nixlang-16-attr-names          list a set's keys
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
