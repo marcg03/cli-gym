@@ -183,6 +183,7 @@ quote-04-filename-spaces       use a file name with spaces
 quote-05-quote-variables       quote your variables
 flow-01-and                    run a command only if the first worked
 flow-02-or                     run a command only if the first failed
+flow-03-exit-status            read the exit status
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
