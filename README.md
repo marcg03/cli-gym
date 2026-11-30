@@ -816,6 +816,7 @@ make-12-simple-var             capture a variable's value now
 make-13-one-shell              fix a recipe that loses its cd
 make-14-dollar                 use a shell variable in a recipe
 make-15-order-only             stop a folder from forcing rebuilds
+readelf-05-runpath             read where a program looks for libraries
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
