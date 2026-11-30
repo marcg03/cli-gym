@@ -319,6 +319,7 @@ date-05-many                   convert a list of dates
 path-01-basename               take the file name off a path
 path-02-dirname                take the folder off a path
 path-03-realpath               get a clean absolute path
+seq-01-step                    count in steps
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
