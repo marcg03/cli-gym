@@ -425,6 +425,7 @@ git-37-conflict-theirs         settle a conflict with their side
 git-38-rebase                  replay a branch on top of main
 git-39-cherry-pick             copy one commit to this branch
 git-40-stash                   put changes aside
+git-41-stash-untracked         put aside new files too
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
