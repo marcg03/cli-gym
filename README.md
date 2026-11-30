@@ -226,6 +226,7 @@ bash-08-mapfile                read a file into an array
 bash-09-assoc                  look up a value by name
 bash-10-assoc-keys             go through all keys
 bash-11-substring              take part of a value
+bash-12-case                   change the case of a value
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
