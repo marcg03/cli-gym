@@ -600,6 +600,7 @@ nixlang-15-fold                sum a list
 nixlang-16-attr-names          list a set's keys
 nixlang-17-map-attrs           transform each value of a set
 nixlang-18-list-to-attrs       build a set from a list
+nixlang-19-set-pattern         take named arguments with defaults
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
