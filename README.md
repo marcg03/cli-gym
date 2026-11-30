@@ -331,6 +331,7 @@ echo-01-no-newline             write without a newline
 sum-01-hash                    make checksums
 sum-02-verify                  check files against checksums
 kill-01-signal-names           look up signal names
+sys-01-kernel                  find the kernel version
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
