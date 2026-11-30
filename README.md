@@ -833,6 +833,7 @@ ssh-16-remote-forward          expose a local port on a server
 ssh-17-socks                   browse through a server with a SOCKS proxy
 ssh-18-agent-forward           use your keys from a server
 ssh-19-multiplex               share one connection between sessions
+ssh-20-cert-login              log in with a certificate
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
