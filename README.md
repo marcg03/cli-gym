@@ -827,6 +827,7 @@ size-01-sections               read a program's section sizes
 objcopy-01-split-debug         ship a binary without its debug info
 ld-01-preload                  override a library function
 objdump-04-function            disassemble one function
+ssh-14-remote-command          run a command on a server
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
