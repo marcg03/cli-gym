@@ -605,6 +605,7 @@ nixlang-20-ellipsis            accept extra arguments
 nixlang-21-with-scope          know which name wins
 nixlang-22-lazy                use a list with a broken element
 nixlang-23-try-eval            catch an evaluation error
+nixlang-24-json                read JSON
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
