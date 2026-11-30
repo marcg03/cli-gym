@@ -302,6 +302,7 @@ sd-06-timedatectl              set the time zone
 sd-07-localectl                read the system locale
 sd-08-loginctl                 list login sessions
 svc-06-stop                    stop a service
+svc-07-is-active               ask whether services run
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
