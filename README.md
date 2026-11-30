@@ -782,6 +782,7 @@ hyperfine-01-compare           compare two commands' speed
 hyperfine-02-runs              set warmup and run counts
 hyperfine-03-scan              benchmark across parameter values
 watch-01-diff                  watch a command's output change
+watch-02-until-change          wait until something changes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
