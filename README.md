@@ -629,6 +629,7 @@ fd-06-exclude                  leave a folder out
 fzf-01-filter                  fuzzy-filter without the interface
 fzf-02-exact                   match exact words
 fzf-03-nth                     match only some columns
+ast-grep-01-find               search code by structure
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
