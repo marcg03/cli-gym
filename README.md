@@ -355,6 +355,7 @@ svc-23-kill-signal             send a signal to a service
 svc-24-user-unit               run a service as your own user
 unit-01-write                  write a service unit
 unit-02-install                make a unit enableable
+unit-03-restart                restart a service when it crashes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
