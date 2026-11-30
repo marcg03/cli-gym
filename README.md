@@ -481,6 +481,7 @@ readelf-04-sections            list the sections
 objdump-01-disassemble         disassemble a function
 objdump-02-intel               disassemble in Intel syntax
 objdump-03-section             dump one section's bytes
+ldd-01-libraries               see which libraries a program loads
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
