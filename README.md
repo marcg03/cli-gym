@@ -453,6 +453,7 @@ gcc-11-assembly                see the assembly
 gcc-12-sanitizer               catch memory errors at run time
 make-01-target                 run one make target
 make-02-dry-run                see what make would run
+make-03-directory              run make in another folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
