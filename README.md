@@ -476,6 +476,7 @@ nm-01-defined                  list the functions an object file defines
 nm-02-undefined                list what an object file needs
 readelf-01-header              read a program's ELF header
 readelf-02-needed              list the libraries a program needs
+readelf-03-interpreter         find a program's loader
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
