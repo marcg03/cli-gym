@@ -1,0 +1,15 @@
+# Answer: Find where the kernel looks for firmware
+
+```sh
+cat /sys/module/firmware_class/parameters/path    # NixOS: /nix/store/...-firmware/lib/firmware
+```
+
+- It is set with the kernel parameter `firmware_class.path=`, or written to that
+  file at runtime (NixOS does it at boot).
+
+- Drivers ask for firmware files (WiFi, GPUs, Bluetooth) by name. The kernel looks
+  in this path first, then `/lib/firmware/updates/` and `/lib/firmware/`.
+- Most come from the `linux-firmware` package (NixOS: `hardware.firmware`,
+  `hardware.enableRedistributableFirmware`).
+
+**Remember:** `/lib/firmware/`, and `firmware_class.path`.

@@ -364,6 +364,17 @@ nft-03-set                     block addresses with a set
 nft-04-masquerade              masquerade outgoing traffic
 nft-05-blocked-port            find a firewall rule that blocks a port
 nft-06-conntrack               read the connection tracking limit
+trace-01-missing-file          find the file a program misses
+trace-02-follow-forks          trace a program's child processes
+trace-03-attach                find what a stuck process waits for
+ltrace-01-getenv               find the variable a program reads
+bpf-01-who-opens               catch who opens a file
+bpf-02-prog-list               list the BPF programs in the kernel
+perf-01-hot-function           find where a program spends its CPU
+ftrace-01-event                turn on a kernel trace event
+fw-01-missing                  fix a driver missing its firmware
+fw-02-path                     find where the kernel looks for firmware
+initrd-01-modules              look inside the initrd
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
