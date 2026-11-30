@@ -846,6 +846,7 @@ tmux-13-respawn                restart a pane's command
 tmux-14-current-command        see what runs in each window
 tmux-15-attach-or-create       attach to a session, creating it if needed
 bash-22-case                   change a variable's case
+bash-23-nullglob               handle a glob that matches nothing
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
