@@ -278,6 +278,7 @@ tar-06-extract-to              unpack into another folder
 gzip-01-compress               compress a file
 gzip-02-read                   search a compressed file
 diff-01-lines                  compare two files
+diff-02-unified                compare in unified format
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
