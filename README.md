@@ -445,6 +445,7 @@ gcc-03-several-files           build from several files
 gcc-04-include-path            point gcc at a header folder
 gcc-05-link-library            link a library
 gcc-06-define                  set a macro from the command line
+gcc-07-warnings                turn on warnings
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
