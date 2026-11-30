@@ -684,6 +684,7 @@ gpg-06-decrypt                 decrypt a file sent to you
 gpg-07-sign                    sign a file
 gpg-08-verify                  check which download was tampered with
 gpg-09-export                  export your public key
+gpg-10-symmetric               encrypt with a passphrase only
 pass-01-init                   start a password store
 pass-02-insert                 save a password without a prompt
 pass-03-generate               generate a password
