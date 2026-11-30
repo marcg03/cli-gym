@@ -619,6 +619,7 @@ rg-08-context                  show lines around each match
 rg-09-lookaround               match with a lookahead
 rg-10-multiline                match across lines
 rg-11-files                    list the files rg would search
+rg-12-dash-pattern             search for text that starts with a dash
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
