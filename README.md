@@ -871,6 +871,7 @@ find-18-exec-plus              run a command once for many files
 find-19-broken-links           find broken symlinks
 find-20-samefile               find all hard links to a file
 find-21-regex                  match whole paths with a regex
+find-22-size-round             find files under a size
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
