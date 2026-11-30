@@ -353,6 +353,7 @@ ln-02-hard                     make a hard link
 ln-03-readlink                 read where a link points
 ln-04-relative                 make a link that works from its folder
 ln-05-repoint                  point a link somewhere else
+cat-01-number                  number the lines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
