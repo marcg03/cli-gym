@@ -508,6 +508,7 @@ git-69-rebase-onto             move a branch to another base
 git-70-range-diff              compare two versions of a branch
 git-71-log-line                follow the history of a function
 git-72-log-follow              follow a file through a rename
+git-73-log-regex               find commits whose changes match a pattern
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
