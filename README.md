@@ -470,6 +470,7 @@ strace-03-summary              count system calls
 ltrace-01-library-calls        watch a program's library calls
 valgrind-01-leak               find leaked memory
 valgrind-02-invalid            find a bad memory access
+strings-01-find-text           find text inside a program
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
