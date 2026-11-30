@@ -532,6 +532,7 @@ git-93-fetch-refspec           fetch a branch into a local branch
 git-94-gc                      pack loose objects
 git-95-fsck-lost               find a dropped stash
 git-96-cat-file                read a raw commit object
+git-97-hash-object             compute a file's object hash
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
