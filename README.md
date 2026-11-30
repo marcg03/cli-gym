@@ -618,6 +618,7 @@ rg-07-only-matching            print only the matched part
 rg-08-context                  show lines around each match
 rg-09-lookaround               match with a lookahead
 rg-10-multiline                match across lines
+rg-11-files                    list the files rg would search
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
