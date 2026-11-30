@@ -726,6 +726,7 @@ ulimit-03-subshell             limit one command only
 sysctl-01-read                 read a kernel setting
 findmnt-01-type                find a mount's filesystem type
 findmnt-02-target              find which mount holds a path
+findmnt-03-options             check whether a mount is read-only
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
