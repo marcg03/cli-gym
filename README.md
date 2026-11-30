@@ -514,6 +514,7 @@ git-75-blame-moved             blame code that moved between files
 git-76-ignore-revs-file        always skip formatting commits in blame
 git-77-notes                   attach a note to a commit
 git-78-bundle                  pack a repository into one file
+git-79-format-patch            turn commits into patch files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
