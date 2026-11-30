@@ -260,6 +260,7 @@ user-05-chown                  change a file's owner and group
 user-06-chown-recursive        give a folder tree to a user
 user-07-run-as                 run a command as another user
 proc-01-pid                    find a process ID
+proc-02-environ                read a process's environment
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
