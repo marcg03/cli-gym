@@ -587,6 +587,7 @@ nix-11-drv-path                find a package's derivation
 nix-12-derivation-show         read a build recipe
 nix-13-flake-check             find a broken flake output
 nix-14-flake-lock              pin a flake's inputs
+nix-15-flake-update-input      update one input
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
