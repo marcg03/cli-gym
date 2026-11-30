@@ -761,6 +761,7 @@ tmux-05-format                 list sessions in a script-friendly way
 tmux-06-kill-session           close one session
 tmux-07-option                 change an option on a running server
 openssl-01-digest              hash a file
+openssl-02-genkey              generate a private key
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
