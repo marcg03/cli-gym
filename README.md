@@ -348,6 +348,7 @@ svc-16-cat                     print a unit file
 svc-17-main-pid                get a service's main PID
 svc-18-daemon-reload           load a changed unit file
 svc-19-drop-in                 change a unit without editing it
+svc-20-reload                  reload a service without restarting it
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
