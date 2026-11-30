@@ -4,13 +4,15 @@
 pkgs:
 let
   wrap = name: pkgs.writeShellScriptBin name ''
+    export XDG_CACHE_HOME=''${XDG_CACHE_HOME:-''${TMPDIR:-/tmp}/cache}
     export NIX_PATH=''${NIX_PATH:-nixpkgs=${pkgs.path}}
     export NIX_CONFIG="experimental-features = nix-command flakes
     store = local?root=''${TMPDIR:-/tmp}/nix-root
     build-users-group =
     warn-dirty = false
     ''${NIX_CONFIG:-}"
-    exec ${pkgs.nix}/bin/${name} "$@"
+    # No network in the gym, and Nix would say so on every flake command.
+    exec ${pkgs.nix}/bin/${name} "$@" 2> >(grep -v "you don't have Internet access" >&2)
   '';
 in
 pkgs.symlinkJoin {
