@@ -707,6 +707,7 @@ py-09-main-guard               stop a module from running on import
 py-10-counter                  count the most common items
 py-11-csv                      read CSV with quoted commas
 py-12-argparse                 read command-line options
+py-13-groupby                  group consecutive items
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
