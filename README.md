@@ -250,6 +250,7 @@ perm-02-remove                 hide a file from everyone else
 perm-03-octal                  set permissions with a number
 perm-04-recursive              change a whole folder tree
 perm-05-umask                  choose the permissions of new files
+perm-06-sticky                 let users delete only their own files
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
