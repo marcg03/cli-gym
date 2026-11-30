@@ -754,6 +754,7 @@ rsync-04-only-md               copy only some files
 rsync-05-checksum              copy files rsync thinks are unchanged
 rsync-06-dry-run               preview what rsync would change
 tmux-01-detached               start a session in the background
+tmux-02-send-keys              type into a session from a script
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
