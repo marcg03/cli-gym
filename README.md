@@ -472,6 +472,7 @@ valgrind-01-leak               find leaked memory
 valgrind-02-invalid            find a bad memory access
 strings-01-find-text           find text inside a program
 strings-02-min-length          show only long strings
+nm-01-defined                  list the functions an object file defines
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
