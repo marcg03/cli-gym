@@ -274,6 +274,7 @@ tar-02-list                    list what's in an archive
 tar-03-extract                 unpack an archive
 tar-04-extract-one             unpack only one file
 tar-05-gzip                    pack and compress
+tar-06-extract-to              unpack into another folder
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
