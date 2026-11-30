@@ -466,6 +466,7 @@ gdb-02-break-print             stop at a function and print a value
 gdb-03-args                    debug a program that takes arguments
 strace-01-trace-open           see which files a program opens
 strace-02-follow               trace child processes too
+strace-03-summary              count system calls
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
