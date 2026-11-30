@@ -820,6 +820,7 @@ readelf-05-runpath             read where a program looks for libraries
 readelf-06-build-id            read a binary's build ID
 patchelf-01-rpath              point a binary at its libraries
 patchelf-02-interpreter        run a binary built for another distribution
+nm-03-dynamic                  list what a shared library exports
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
