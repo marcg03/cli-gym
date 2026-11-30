@@ -589,6 +589,7 @@ nix-13-flake-check             find a broken flake output
 nix-14-flake-lock              pin a flake's inputs
 nix-15-flake-update-input      update one input
 nixlang-07-has-attr            test whether an attribute exists
+nixlang-08-update              merge two sets
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
