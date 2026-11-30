@@ -616,6 +616,7 @@ rg-05-type                     search only one language
 rg-06-glob                     search only some paths
 rg-07-only-matching            print only the matched part
 rg-08-context                  show lines around each match
+rg-09-lookaround               match with a lookahead
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
