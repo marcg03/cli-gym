@@ -800,6 +800,7 @@ gdb-11-attach                  change a running program's variable
 gdb-12-dprintf                 log every call without stopping
 gdb-13-sizeof                  check a struct's real layout
 strace-04-attach               trace a running process
+strace-05-strsize              see a whole string strace cuts short
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
