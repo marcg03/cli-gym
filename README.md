@@ -160,6 +160,7 @@ redirect-09-herestring         feed a string as input
 pipe-01-chain                  pipe one command into another
 pipe-02-errors-too             pipe the errors too
 pipe-03-tee                    save and pass on at the same time
+pipe-04-tee-append             append from a pipe
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
