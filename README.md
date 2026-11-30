@@ -321,6 +321,7 @@ path-02-dirname                take the folder off a path
 path-03-realpath               get a clean absolute path
 seq-01-step                    count in steps
 seq-02-width                   pad numbers to the same width
+seq-03-separator               put numbers on one line
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
