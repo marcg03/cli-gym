@@ -396,6 +396,7 @@ git-08-log-oneline             list commits briefly
 git-09-log-count               show the last few commits
 git-10-log-format              print commits your way
 git-11-log-author              filter commits by author
+git-12-log-grep                search commit messages
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
