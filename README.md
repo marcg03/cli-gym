@@ -253,6 +253,7 @@ perm-05-umask                  choose the permissions of new files
 perm-06-sticky                 let users delete only their own files
 perm-07-setgid                 make new files inherit a folder's group
 user-01-groups                 list a user's groups
+user-02-passwd                 read a user's entry
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
