@@ -818,6 +818,7 @@ make-14-dollar                 use a shell variable in a recipe
 make-15-order-only             stop a folder from forcing rebuilds
 readelf-05-runpath             read where a program looks for libraries
 readelf-06-build-id            read a binary's build ID
+patchelf-01-rpath              point a binary at its libraries
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
