@@ -433,6 +433,7 @@ git-45-rm-cached               stop tracking a file but keep it
 git-46-ls-files                list the tracked files
 git-47-tag                     tag a release
 git-48-alias                   make a git shortcut
+git-49-bisect                  find the commit that broke a test
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
