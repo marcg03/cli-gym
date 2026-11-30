@@ -655,6 +655,7 @@ yq-02-to-json                  convert YAML to JSON
 yq-03-in-place                 edit a YAML file in place
 yq-04-documents                pick one document from many
 sqlite-01-tables               list the tables
+sqlite-02-schema               see how a table is defined
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
