@@ -1,2 +1,2 @@
-Save only the lines of the sorted `events.txt` that appear more than once, each
-printed once, to `out.txt`.
+`events.txt` is sorted. Save the lines that appear more than once, each once, to
+`out.txt`.

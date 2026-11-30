@@ -1,3 +1,2 @@
-Save the names in `names.txt` in alphabetical order, ignoring upper and lower
-case, to `out.txt`. Sort by byte value, the way `LC_ALL=C sort` does, so the case
-flag is what makes the difference.
+Save the names in `names.txt` in alphabetical order, ignoring case, to
+`out.txt`. Run sort as `LC_ALL=C sort`.

@@ -1,2 +1,1 @@
-Save `shout.txt` to `out.txt` in capitals. Use `tr`, which reads only standard
-input.
+Save `shout.txt` in capitals to `out.txt`, using `tr`.

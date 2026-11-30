@@ -1,2 +1,2 @@
-`notes/` has `.md` files, some with spaces in their names. Save the contents of
-all of them to `out.txt`, using find and xargs. Any order is fine.
+Save the contents of every `.md` file under `notes/` to `out.txt`, using find
+and xargs. Some names have spaces. Any order is fine.
