@@ -886,6 +886,7 @@ jq-27-with-entries             rename every key
 jq-28-tsv-dates                format dates and tab-separated output
 jq-29-all                      test every element of an array
 jq-30-walk                     change values at every depth
+rg-13-fixed                    search for a literal string
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
