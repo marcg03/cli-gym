@@ -26,9 +26,10 @@ let
       ${setup}
       cd /root
       gym task
-      bash --rcfile /etc/bashrc -i
-      rc=$?
-      [ -e /tmp/.gym-restart ] || exit "$rc"
+      # Leaving is always a clean exit: bash would pass on the status of your last
+      # command, and a failed one would stop a loop of nix run commands.
+      bash --rcfile /etc/bashrc -i || true
+      [ -e /tmp/.gym-restart ] || exit 0
       echo
       echo "Starting the challenge over."
       echo
