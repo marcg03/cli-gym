@@ -774,6 +774,7 @@ gpg-01-genkey                  create a GPG key
 gpg-02-symmetric               encrypt a file with a passphrase
 gpg-03-decrypt                 decrypt a file
 gpg-04-import                  import someone's public key
+gpg-05-verify                  find the file with a good signature
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
