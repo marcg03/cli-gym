@@ -574,6 +574,7 @@ nixos-02-unfree                allow only some unfree packages
 facter-01-report               use a hardware report
 facter-02-detected             turn off one thing facter detects
 nix-01-eval-file               evaluate a Nix file
+nix-02-eval-json               print a value as JSON
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
