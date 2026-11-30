@@ -199,6 +199,7 @@ script-01-run                  run a script file
 script-02-arguments            give arguments to a script
 script-03-trace                trace what a script runs
 env-01-export                  pass a variable to programs
+env-02-one-command             set a variable for one command
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
