@@ -768,6 +768,10 @@ written. They get Nix with `tools = p: [ (import ../../lib/nix.nix p) ];`, which
 works offline in the sandbox: flakes on, `<nixpkgs>` set to the gym's nixpkgs, and
 a throwaway store under `/tmp`.
 
+The sops drills share `lib/sops-check.sh`: the drill lists in `encrypted` the files
+that must end up encrypted, and holds in `keys/` the age key of each host that must
+be able to decrypt them to the same content as the reference solution.
+
 ### The answer
 
 `README.md` is the back of the card, shown by `gym answer`. Give the solution first,
@@ -797,5 +801,6 @@ lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
 lib/nix-check.sh   the check shared by the Nix drills
 lib/nix.nix        Nix for the Nix drills, offline
+lib/sops-check.sh  the check shared by the sops drills
 challenges/<id>/   one folder per challenge
 ```
