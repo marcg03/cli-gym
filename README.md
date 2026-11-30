@@ -480,6 +480,7 @@ readelf-03-interpreter         find a program's loader
 readelf-04-sections            list the sections
 objdump-01-disassemble         disassemble a function
 objdump-02-intel               disassemble in Intel syntax
+objdump-03-section             dump one section's bytes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
