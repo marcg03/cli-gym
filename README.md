@@ -390,6 +390,7 @@ git-02-status-short            see what changed, briefly
 git-03-add-one                 stage one file
 git-04-add-all                 stage everything, deletions too
 git-05-commit                  commit with a message
+git-06-diff                    see unstaged changes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
