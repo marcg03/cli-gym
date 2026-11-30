@@ -539,6 +539,7 @@ git-100-merge-base             find where two branches split
 git-101-for-each-ref           list refs in your own format
 git-102-count                  count commits
 git-103-detach                 look at an old commit without a branch
+git-104-save-detached-work     rescue commits made on a detached HEAD
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
