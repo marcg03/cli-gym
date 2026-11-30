@@ -770,6 +770,7 @@ openssl-07-key-match           find the key for a certificate
 openssl-08-decrypt             decrypt a file with a password
 openssl-09-csr                 create a signing request
 openssl-10-der                 convert a certificate to DER
+gpg-01-genkey                  create a GPG key
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
