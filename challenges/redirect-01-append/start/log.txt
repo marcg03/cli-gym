@@ -1,0 +1,2 @@
+mon: deploy
+tue: rollback
