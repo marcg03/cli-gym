@@ -785,6 +785,7 @@ watch-01-diff                  watch a command's output change
 watch-02-until-change          wait until something changes
 entr-01-rerun                  rerun a build when files change
 entr-02-restart                restart a server when code changes
+cron-01-weekdays               schedule a job on weekdays
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
