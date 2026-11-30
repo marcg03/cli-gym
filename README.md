@@ -457,6 +457,7 @@ make-03-directory              run make in another folder
 make-04-variable               override a Makefile variable
 make-05-jobs                   build in parallel
 make-06-always                 rebuild everything
+make-07-write-rule             write a rule
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
