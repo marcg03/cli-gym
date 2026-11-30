@@ -149,6 +149,7 @@ xargs-03-replace               put each line inside a command
 xargs-04-from-find             act on what find finds
 xargs-05-null                  handle names with spaces
 redirect-01-append             add to the end of a file
+redirect-02-input              read a file as input
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
