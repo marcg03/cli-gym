@@ -462,6 +462,7 @@ make-08-phony                  fix a target that never runs
 make-09-pattern-rule           build any object file with one rule
 make-10-keep-going             keep building after a failure
 gdb-01-backtrace               find where a program crashes
+gdb-02-break-print             stop at a function and print a value
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
