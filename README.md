@@ -237,6 +237,7 @@ bash-19-trap                   clean up when a script exits
 bash-20-getopts                read options in a script
 bash-21-alias                  make a shortcut for a command
 zsh-01-array-index             count array elements from 1
+zsh-02-no-word-splitting       use a variable without quotes
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
