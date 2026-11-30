@@ -16,14 +16,64 @@ let
     lsof psmisc procps file tree gnutar gzip gnupatch zsh
   ];
 
-  # Shell commands that copy a challenge's starting files into the folder dest.
+  # Packages a challenge asks for by name, such as tools = [ "helix" ].
+  extraTools = c: map (name: pkgs.${name}) (c.tools or [ ]);
+
+  # Shell commands that copy a challenge's starting files into the folder dest,
+  # then run its setup script there (to make what a folder can't hold, like a git repo).
   # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
   copyStart = dest: c: "mkdir -p ${dest}\n" + lib.concatMapStrings (f: ''
     cp --no-preserve=mode ${f} ${dest}/${baseNameOf f}
   '') (c.files or [ ])
   + lib.optionalString (c ? start) ''
     cp -r --no-preserve=mode ${c.start}/. ${dest}/
+  ''
+  + lib.optionalString (c ? setup) ''
+    (cd ${dest} && bash ${c.setup})
   '';
+
+  # Key drills (a challenge with open): `gym open` runs the open command, such as
+  # `vim notes.txt`, and records every key you press with util-linux script. The
+  # check then also counts those keys against maxKeys. See count-keys.sh.
+  opener = c: pkgs.writeShellScript "gym-open" ''
+    dir=''${GYM_KEYS:-/tmp/.gym-keys}
+    mkdir -p "$dir"
+    n=$(( $(ls "$dir" | wc -l) / 2 + 1 ))
+    exec ${lib.getExe' pkgs.util-linux "script"} -q -m advanced \
+      -I "$dir/$n.in" -T "$dir/$n.tm" -O /dev/null -c ${lib.escapeShellArg c.open}
+  '';
+
+  countKeys = pkgs.writeShellApplication {
+    name = "count-keys";
+    runtimeInputs = with pkgs; [ coreutils gawk gnugrep ];
+    checkPhase = "";
+    text = builtins.readFile ./count-keys.sh;
+  };
+
+  # The check of a key drill: the challenge's own check on the result, then the keys.
+  keyCheck = c:
+    let
+      # Give the check a /nix/store shebang, so it also runs in the self-test.
+      inner = pkgs.runCommand "check" { } "cp ${c.check} $out; chmod +x $out; patchShebangs $out";
+    in pkgs.writeShellScript "check" (''
+      ${inner}; rc=$?
+      keys=$(${lib.getExe countKeys} "''${GYM_KEYS:-/tmp/.gym-keys}")
+      if [ "$keys" = 0 ]; then
+        echo "failed: no keys recorded yet: make the change in gym open"
+        exit 1
+      fi
+    '' + (if c ? maxKeys then ''
+      echo "keys: $keys (target: ${toString c.maxKeys} or fewer)"
+      if [ "$keys" -gt ${toString c.maxKeys} ]; then
+        echo "failed: too many keys: gym restart and find a shorter way"
+        rc=1
+      fi
+    '' else ''
+      echo "keys: $keys"
+    '') + ''
+      exit "$rc"
+    '');
+  checkOf = c: if c ? open then keyCheck c else c.check;
 
   # Bash writes history only on exit. This saves each command to ~/.bash_history as
   # soon as it runs, so the job control and history drills can check what you typed.
@@ -39,7 +89,8 @@ let
       checkPhase = "";  # skip shellcheck: the variables above are filled in by Nix
       text = ''
         TITLE=${lib.escapeShellArg c.title} LEAVE=${lib.escapeShellArg leave} RESTART=${restart}
-        TASK=${c.task} ANSWER=${c.answer} CHECK=${c.check} CHALLENGE=${challengeDir + "/${id}"}
+        TASK=${c.task} ANSWER=${c.answer} CHECK=${checkOf c} CHALLENGE=${challengeDir + "/${id}"}
+        OPEN=${if c ? open then opener c else ""}
       '' + builtins.readFile ./gym.sh;
     };
 
@@ -58,13 +109,14 @@ let
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
 
-      environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave" vmRestart) ];
+      environment.systemPackages = baseTools ++ extraTools c ++ [ (gym id "poweroff to leave" vmRestart) ];
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
         wantedBy = [ "multi-user.target" ];
         before = [ "getty.target" ];
         serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
+        path = baseTools ++ extraTools c;
         script = copyStart "/root" c;
       };
     };
@@ -123,7 +175,7 @@ let
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
-    tools = baseTools ++ [ (gym id "exit to leave" sandboxRestart) ];
+    tools = baseTools ++ extraTools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
     setup = copyStart "/root" (load id);
   };
 
@@ -131,7 +183,7 @@ let
   # self-test, as a plain build step that takes seconds.
   quickTest = id:
     let c = load id;
-    in pkgs.runCommand "test-${id}" { nativeBuildInputs = baseTools; } ''
+    in pkgs.runCommand "test-${id}" { nativeBuildInputs = baseTools ++ extraTools c; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check
@@ -141,6 +193,32 @@ let
       if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
       bash ${c.solution}
       ../check
+      touch $out
+    '';
+
+  # `nix flake check` for a key drill: the check fails on the untouched drill, and
+  # passes after the drill's keys are typed into gym open, running in tmux.
+  keyTest = id:
+    let c = load id;
+    in pkgs.runCommand "test-${id}" {
+      nativeBuildInputs = baseTools ++ extraTools c ++ [ pkgs.tmux ];
+    } ''
+      export CHALLENGE=${challengeDir + "/${id}"} GYM_KEYS=$PWD/keys HOME=$PWD/home
+      export TMUX_TMPDIR=$PWD TERMINFO_DIRS=${pkgs.ncurses}/share/terminfo LANG=C.UTF-8
+      mkdir home
+      ${copyStart "root" c}
+      cd root
+      if ${keyCheck c}; then echo "the check passes on the untouched challenge"; exit 1; fi
+      tmux new-session -d -x 80 -y 24 ${opener c}
+      # Wait until the program has drawn its screen, then type one key group at a time.
+      for _ in $(seq 100); do tmux capture-pane -p | grep -q . && break; sleep 0.1; done
+      sleep 1
+      for k in ${lib.escapeShellArgs c.keys}; do tmux send-keys -- "$k"; sleep 0.3; done
+      for _ in $(seq 100); do tmux has-session 2>/dev/null || break; sleep 0.1; done
+      if tmux has-session 2>/dev/null; then
+        echo "still open after the keys:"; tmux capture-pane -p; exit 1
+      fi
+      ${keyCheck c}
       touch $out
     '';
 
@@ -160,6 +238,7 @@ in
 {
   players = lib.genAttrs ids (id: if needsVm id then vm id else sandbox id);
   vms = lib.genAttrs ids vm;
-  tests = lib.genAttrs ids (id: if needsVm id then test id else quickTest id);
+  tests = lib.genAttrs ids (id:
+    if needsVm id then test id else if (load id) ? open then keyTest id else quickTest id);
   shell = pkgs.mkShell { packages = [ pkgs.bashInteractive ]; };
 }

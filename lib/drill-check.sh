@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 # The check shared by the drills. It runs the drill's solution.sh on a fresh copy
-# of its start/ folder (if it has one), then compares every file there with the
-# file of the same name in the current folder (/root when you play). A file of
-# start/ that the solution deletes must be gone too. With a file named unordered in
+# of its start/ folder (if it has one), or takes the drill's want/ folder of
+# expected files, then compares every file there with the file of the same name in
+# the current folder (/root when you play). A file of start/ that is missing there
+# must be gone too. With a file named unordered in
 # the drill, line order doesn't count.
 # Exit 0 = solved.
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-[ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
-(cd "$work" && bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
+if [ -d "$CHALLENGE/want" ]; then
+  # Key drills have no solution.sh to run: want/ holds the expected files.
+  cp -r --no-preserve=mode "$CHALLENGE/want/." "$work/"
+else
+  [ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
+  (cd "$work" && bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
+fi
 
 # Print the first line where the expected file $1 and the player's file $2 differ.
 first_difference() {

@@ -283,10 +283,21 @@ diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
 ```
 
+Key drills train the keys of a program: an editor, lazygit. `gym open` starts the
+program and records every key you press, and `gym check` checks the result and
+counts the keys. A prototype for now:
+
+```
+vim-01-change-inside           change the text inside quotes
+helix-01-select-matches        change every match at once
+lazygit-01-commit-one          commit one file
+```
+
 Either way you are root in `/root`, and the task is shown when you arrive:
 
 ```
 gym task     # show the task again
+gym open     # key drills: open the program, recording your keys
 gym check    # run the challenge's check
 gym answer   # flip the card: the explained solution
 gym restart  # start over from a fresh copy, in a new shell (the VM reboots)
@@ -360,6 +371,37 @@ Drills, which ask for an exact output, can share `lib/drill-check.sh` as their c
 `/root`. A file of `start/` that the solution deletes must be gone too. If the drill
 folder has a file named `unordered`, lines are compared in any order.
 
+### Key drills
+
+A drill about a program's keys, such as vim's, names the program and the keys of
+its solution:
+
+```nix
+{
+  title = "Change inside quotes";
+  difficulty = "easy";
+  task = ./task.md;
+  answer = ./README.md;
+  check = ../../lib/drill-check.sh;
+  start = ./start;                # app.conf as it starts
+  open = "vim app.conf";          # what gym open runs, in /root
+  keys = [ "ci\"" "prod" "Escape" ":wq" "Enter" ];  # the solution, as tmux send-keys words
+  maxKeys = 12;                   # optional: the most keys a solution may take
+  tools = [ "helix" ];            # optional: extra packages, by name
+  setup = ./setup.sh;             # optional: run in /root after start, e.g. to make a git repo
+}
+```
+
+`gym open` runs `open` under util-linux `script`, which logs the bytes you type.
+`gym check` runs `check` on the result, then counts the keys (`lib/count-keys.sh`:
+an arrow or Alt-x counts once, the terminal's own answers count zero) and fails if
+there are more than `maxKeys`, or none at all. Keys add up over every `gym open`
+until `gym restart`. A drill with `lib/drill-check.sh` puts the expected files in
+`want/`, since it has no `solution.sh`.
+
+The self-test runs `open` in a detached tmux, types `keys` into it one word at a
+time, waits for the program to quit, and runs the check.
+
 ### The answer
 
 `README.md` is the back of the card, shown by `gym answer`. Give the solution first,
@@ -387,5 +429,6 @@ lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
+lib/count-keys.sh  counts the keys typed in gym open
 challenges/<id>/   one folder per challenge
 ```
