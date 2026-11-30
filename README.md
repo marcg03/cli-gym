@@ -234,6 +234,7 @@ bash-16-subshell               change folder only for a moment
 bash-17-pipefail               notice a failure inside a pipe
 bash-18-set-e                  stop a script at the first error
 bash-19-trap                   clean up when a script exits
+bash-20-getopts                read options in a script
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
