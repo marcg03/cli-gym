@@ -1,0 +1,11 @@
+# Answer: Find leaked memory
+
+```sh
+valgrind --leak-check=full ./names
+```
+
+- valgrind runs the program on a simulated CPU and tracks every allocation.
+  `--leak-check=full` lists each leak with the call stack that allocated it
+  (build with `-g` for line numbers).
+
+**Remember:** `valgrind --leak-check=full ./prog`.

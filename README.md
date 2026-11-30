@@ -468,6 +468,7 @@ strace-01-trace-open           see which files a program opens
 strace-02-follow               trace child processes too
 strace-03-summary              count system calls
 ltrace-01-library-calls        watch a program's library calls
+valgrind-01-leak               find leaked memory
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
