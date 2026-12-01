@@ -1,6 +1,6 @@
 {
   title = "Catch an evaluation error";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "List sessions in a script-friendly way";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

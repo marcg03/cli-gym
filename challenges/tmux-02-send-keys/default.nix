@@ -1,6 +1,6 @@
 {
   title = "Type into a session from a script";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

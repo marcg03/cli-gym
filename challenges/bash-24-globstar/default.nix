@@ -1,6 +1,6 @@
 {
   title = "Match files at any depth with a glob";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

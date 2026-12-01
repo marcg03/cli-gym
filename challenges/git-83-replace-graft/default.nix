@@ -1,6 +1,6 @@
 {
   title = "Cut old history off";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

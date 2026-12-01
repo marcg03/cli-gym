@@ -1,6 +1,6 @@
 {
   title = "Find a broken flake output";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

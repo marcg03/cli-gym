@@ -1,6 +1,6 @@
 {
   title = "Type into every pane at once";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

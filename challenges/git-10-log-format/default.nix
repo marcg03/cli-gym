@@ -1,6 +1,6 @@
 {
   title = "Print commits your way";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

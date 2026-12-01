@@ -1,6 +1,6 @@
 {
   title = "Change a value in place";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

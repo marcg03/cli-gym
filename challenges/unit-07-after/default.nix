@@ -1,6 +1,7 @@
 {
   title = "Start one service after another";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

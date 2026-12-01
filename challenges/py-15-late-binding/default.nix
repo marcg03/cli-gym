@@ -1,6 +1,7 @@
 {
   title = "Fix closures made in a loop";
-  difficulty = "easy";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

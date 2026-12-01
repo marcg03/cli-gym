@@ -1,6 +1,7 @@
 {
   title = "See a whole string strace cuts short";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

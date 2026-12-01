@@ -1,6 +1,6 @@
 {
   title = "Fold a fix into an older commit";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

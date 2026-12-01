@@ -1,6 +1,6 @@
 {
   title = "Find which mount holds a path";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Search hidden and ignored files too";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

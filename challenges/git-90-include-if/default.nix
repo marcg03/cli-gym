@@ -1,6 +1,6 @@
 {
   title = "Use another identity for some folders";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

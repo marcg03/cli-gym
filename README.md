@@ -926,6 +926,7 @@ challenges/<id>/
 {
   title = "Moving day for the database";
   difficulty = "easy";            # easy, medium or hard
+  kind = "react";                 # optional: remember (default, one flag or option) or react (a gotcha or symptom)
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

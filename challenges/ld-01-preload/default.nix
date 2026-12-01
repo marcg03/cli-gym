@@ -1,6 +1,6 @@
 {
   title = "Override a library function";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

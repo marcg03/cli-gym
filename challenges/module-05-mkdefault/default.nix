@@ -1,6 +1,6 @@
 {
   title = "Make a value a default";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

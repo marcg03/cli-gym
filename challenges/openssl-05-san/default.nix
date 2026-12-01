@@ -1,6 +1,6 @@
 {
   title = "Read a certificate's names";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

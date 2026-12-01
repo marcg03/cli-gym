@@ -1,6 +1,6 @@
 {
   title = "Decrypt as the host, with its SSH key";
-  difficulty = "medium";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

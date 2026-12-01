@@ -1,6 +1,6 @@
 {
   title = "Declare an option per name";
-  difficulty = "medium";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

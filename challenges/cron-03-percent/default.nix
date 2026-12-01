@@ -1,6 +1,7 @@
 {
   title = "Fix a crontab line that breaks on %";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

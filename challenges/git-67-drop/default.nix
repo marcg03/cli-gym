@@ -1,6 +1,6 @@
 {
   title = "Remove a commit from the middle";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

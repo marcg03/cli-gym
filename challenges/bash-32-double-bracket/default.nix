@@ -1,6 +1,7 @@
 {
   title = "Test a pattern on a name with spaces";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

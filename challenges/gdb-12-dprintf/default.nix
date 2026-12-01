@@ -1,6 +1,6 @@
 {
   title = "Log every call without stopping";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

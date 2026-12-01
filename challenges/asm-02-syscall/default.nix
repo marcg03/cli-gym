@@ -1,6 +1,6 @@
 {
   title = "Change a system call";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

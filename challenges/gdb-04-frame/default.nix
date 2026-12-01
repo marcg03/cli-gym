@@ -1,6 +1,6 @@
 {
   title = "Inspect a caller's variables";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

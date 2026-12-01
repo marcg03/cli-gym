@@ -1,6 +1,6 @@
 {
   title = "Clone only the latest commit";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

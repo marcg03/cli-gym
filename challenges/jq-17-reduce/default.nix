@@ -1,6 +1,6 @@
 {
   title = "Fold values into one";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

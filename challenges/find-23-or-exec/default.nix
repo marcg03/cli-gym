@@ -1,6 +1,7 @@
 {
   title = "Combine OR with an action";
-  difficulty = "easy";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

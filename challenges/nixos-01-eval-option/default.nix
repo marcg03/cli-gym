@@ -1,6 +1,6 @@
 {
   title = "Read a NixOS option's final value";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

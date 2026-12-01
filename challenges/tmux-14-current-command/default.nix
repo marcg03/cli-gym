@@ -1,6 +1,6 @@
 {
   title = "See what runs in each window";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

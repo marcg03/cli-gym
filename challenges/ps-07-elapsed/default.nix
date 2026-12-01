@@ -1,6 +1,6 @@
 {
   title = "See how long a process has run";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

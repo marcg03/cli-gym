@@ -1,6 +1,7 @@
 {
   title = "Run a binary built for another distribution";
-  difficulty = "easy";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

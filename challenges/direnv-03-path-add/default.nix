@@ -1,6 +1,6 @@
 {
   title = "Put a project's scripts on PATH";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

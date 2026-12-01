@@ -1,6 +1,7 @@
 {
   title = "Pass a number into jq";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

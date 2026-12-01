@@ -1,6 +1,6 @@
 {
   title = "Find where two branches split";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

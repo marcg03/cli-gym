@@ -1,9 +1,7 @@
-# Anki deck: design proposal
+# Anki deck
 
-The deck turns every drill into one Anki card, so the gym and Anki reinforce
-each other: Anki says *when* to review a drill, the gym is where you actually
-type it. This folder holds a working prototype; the open questions at the end
-need Marc's answer before the full version.
+Every drill is one Anki card, so the gym and Anki reinforce each other: Anki
+says *when* to review a drill, the gym is where you type it for real.
 
 ## Build
 
@@ -11,75 +9,107 @@ need Marc's answer before the full version.
 nix build .#anki-deck        # result/cli-gym.apkg, every drill on the branch
 ```
 
-`anki/gen.py` reads `challenges/` and writes the package with genanki (from
-nixpkgs, with python-markdown for formatting). It runs as a plain derivation,
-so the deck is reproducible from a git revision. `python3 anki/gen.py
-challenges out.apkg git- jq-` builds a partial deck by id prefix.
+`anki/gen.py` reads `challenges/` and writes the package with genanki.
+`python3 anki/gen.py challenges out.apkg git- jq-` builds a partial deck by id
+prefix.
 
-## One card per drill
+## The card
 
 | Side  | Content |
 |-------|---------|
 | Front | title, `task.md`, the drill id |
-| Back  | `README.md` (the command and short explanation), the **Remember** line highlighted, and `nix run .#<id>` |
+| Back  | `README.md`, the **Remember** line highlighted, `nix run .#<id>`, kind and difficulty |
 
-One note type, `cli-gym drill`, with the fields Id, Title, Task, Answer,
-Remember, Run. The card is graded on whether you can produce the command (or
-the idea, for react drills) before turning it over; the Run line is there to go
-and do it for real when a card keeps failing.
+Grade yourself on whether you could produce the command (or the idea, for a
+react drill) before turning the card over.
 
-## Stable identity
+Note type `cli-gym drill`, fields: Order, Id, Title, Task, Answer, Remember,
+Run, Tool, Kind, Difficulty, Extra (unused for now, kept so a later addition
+doesn't change the field list).
 
-- Note GUID = `guid_for("cli-gym", drill id)`. Regenerating the deck and
-  importing it again matches the same notes, updates their text, and keeps the
-  review history. New drills arrive as new cards.
-- The note type id and deck ids are fixed numbers derived from names, so they
-  never change between builds.
-- Consequence: **a drill id must never be renamed once it is in the deck.**
-  Renaming creates a new card and the old one keeps its history alone.
+## One deck, with a progression
 
-## Decks and tags
+Everything is in one deck, `cli-gym`. The order of new cards is the
+progression, set by the generator:
 
-`cli-gym::<area>::<tool>`, for example `cli-gym::Text::grep`,
-`cli-gym::Debug::gdb`. Areas: Shell, Text, Files, Search and data, Git, Nix,
-Secrets, System, Remote and sessions, Build, Debug, Binaries, Python,
-Automation. The scenario challenges (borked-nginx, dns-broken...) go in
-`cli-gym::Challenges`. Studying a parent deck includes its children, so you can
-grind one tool, one area, or everything.
+1. remember, easy
+2. remember, medium + react, easy
+3. remember, hard + react, medium
+4. react, hard
 
-Tags on each note: the tool, the area, and `remember` or `react`, so a filtered
-deck such as `tag:react` mixes all the "notice the gotcha" cards.
+Each drill says its kind and difficulty in `default.nix`: `difficulty = "easy"`
+(easy, medium or hard) and `kind = "react"` for a gotcha or symptom drill
+(default `remember`, one flag or option).
 
-## Remember vs react
+Within a stage, about 70% of the cards come from foundational tools (shell
+suites, bash, zsh, the text tools, find, xargs, perm, user, proc, git, ssh,
+systemd) and 30% from the others. Each tool's drills are spread evenly over the
+stage, in id order, and the same tool never comes twice in a row. When a stage
+runs out of foundational drills, the rest of it is other tools. The list and
+the share are at the top of `gen.py`.
 
-The drills don't record their kind yet; the prototype guesses from the task
-text (words like *fails*, *but*, *should*, *fix*), giving 769 remember and 89
-react. The guess misses obvious gotchas such as ssh-06 (first match wins).
-Proposal: add an optional `kind = "react";` to the challenge contract
-(default remember), set it once for all existing drills, and have new drills
-set it when written. The generator then reads the field instead of guessing.
+Tags: `tool::<tool>`, `area::<area>`, `kind::<kind>`, `difficulty::<level>`,
+and `foundational` or `other`, for filtered decks such as `tag:kind::react`.
 
-## Adding drills over time
+## What Anki keeps on reimport
 
-1. New drills land on claude/main as today.
-2. `nix build .#anki-deck`, then File > Import the `.apkg` in Anki.
-3. Anki matches existing notes by GUID: updated text replaces the old (cards
-   keep their schedule), new drills appear as new cards in their deck.
+Tested with Anki 26.09's importer (the one the desktop app uses), importing a
+new build over a collection with studied cards:
 
-Anki's import never deletes, so a removed drill stays in the collection; the
-generator could keep a list of retired ids and tag them `retired` for a quick
-search-and-delete. Cards moved to another deck by the generator stay where they
-were in Anki (decks are only applied to new cards).
+| Kept | Replaced by the new build |
+|------|---------------------------|
+| review history, intervals, due dates | card text (all fields) |
+| suspended and buried cards | the card templates and CSS |
+| flags | tags (your own tags are dropped) |
+| the deck's options | |
 
-## Open questions for Marc
+So:
 
-1. `kind` field: add it to the contract and classify all 858 drills, or keep
-   the text guess?
-2. Run line: `nix run .#<id>` (needs the repo checked out) or
+- **Mark cards with flags, not tags.** Anki's own `leech` tag is dropped too,
+  but the leech stays suspended.
+- **Fix a card in the repo, not in Anki.** An edit made in Anki is overwritten
+  by the next build.
+- Anki recognizes a note by its GUID, made from the drill id. **A drill id must
+  never be renamed**: a renamed drill is a new card, and the old one keeps the
+  history alone.
+- The note type's id, name and field list are fixed in `gen.py`. **Never
+  change the fields**: Anki then reports the notes as conflicting, doesn't
+  update them, and makes a copy of the note type. Templates and CSS can change.
+- The deck id is fixed too. New cards always land in `cli-gym`. Existing cards
+  stay in whatever deck you moved them to.
+
+## Updating the deck
+
+On Marc's side, each time:
+
+1. `git pull`, then `nix build .#anki-deck`.
+2. In Anki: File > Create Backup (Anki keeps automatic backups too).
+3. File > Import `result/cli-gym.apkg`. Keep the defaults: Merge note types
+   off, Update notes *if newer*, Update note types *if newer*.
+4. The import log should say *N new, M updated*, and nothing conflicting.
+5. If the log lists retired notes: Browse, search `tag:retired`, select all,
+   delete.
+6. Optional, to put new drills where they belong in the progression: Browse,
+   switch to cards, search `deck:cli-gym is:new`, sort by the Sort Field
+   column (Order), select all, Cards > Reposition: start 0, step 1, randomize
+   and shift off. Only new cards move; studied cards are untouched.
+
+New drills arrive already placed by Order; step 6 is only needed because the
+new cards you haven't seen yet keep their old place. The deck options must
+show new cards in deck order (Anki's default: gather order *Deck*, sort order
+*Card type, then order gathered*), not random.
+
+On the repo side:
+
+- A new drill sets `difficulty` and, if it is a gotcha or symptom, `kind`.
+- A removed drill goes in `anki/retired.txt` (one id per line). The next build
+  replaces its card with a "Retired" stub tagged `retired`, so step 5 finds it.
+- Never rename a drill id, never change the note type's fields or the ids in
+  `gen.py`.
+
+## Open questions
+
+1. Run line: `nix run .#<id>` (needs the repo checked out) or
    `nix run github:marcg03/cli-gym/claude/main#<id>` (works from anywhere)?
-3. Should the scenario challenges be in the deck at all?
-4. One card per drill, or also a reverse card for some (Remember line on the
+2. One card per drill, or also a reverse card for some (Remember line on the
    front, command on the back)?
-5. Is the area grouping right, and should the decks follow the order you
-   grind (level one first, then tier 1 tools)?
-6. Never renaming drill ids from now on: OK as a rule?

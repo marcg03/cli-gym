@@ -1,6 +1,6 @@
 {
   title = "Pass an extra argument to every module";
-  difficulty = "medium";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

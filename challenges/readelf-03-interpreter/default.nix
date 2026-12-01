@@ -1,6 +1,6 @@
 {
   title = "Find a program's loader";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

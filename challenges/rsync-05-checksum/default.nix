@@ -1,6 +1,7 @@
 {
   title = "Copy files rsync thinks are unchanged";
-  difficulty = "easy";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

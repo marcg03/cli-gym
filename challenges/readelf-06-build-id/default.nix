@@ -1,6 +1,6 @@
 {
   title = "Read a binary's build ID";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

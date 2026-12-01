@@ -1,6 +1,6 @@
 {
   title = "Create a folder at every boot";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

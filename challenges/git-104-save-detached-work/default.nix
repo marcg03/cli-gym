@@ -1,6 +1,7 @@
 {
   title = "Rescue commits made on a detached HEAD";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

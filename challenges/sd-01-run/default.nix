@@ -1,6 +1,6 @@
 {
   title = "Run a command as a temporary service";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

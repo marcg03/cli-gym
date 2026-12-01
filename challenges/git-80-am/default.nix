@@ -1,6 +1,6 @@
 {
   title = "Apply emailed patches as commits";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

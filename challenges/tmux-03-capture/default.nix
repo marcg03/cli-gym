@@ -1,6 +1,6 @@
 {
   title = "Read what a pane shows";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

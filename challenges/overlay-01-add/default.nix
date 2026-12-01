@@ -1,6 +1,6 @@
 {
   title = "Add a package with an overlay";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

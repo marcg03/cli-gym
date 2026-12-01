@@ -1,6 +1,6 @@
 {
   title = "Find the commit that broke a test";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

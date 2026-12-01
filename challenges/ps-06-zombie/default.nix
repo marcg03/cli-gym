@@ -1,6 +1,7 @@
 {
   title = "Find who leaves a zombie";
-  difficulty = "easy";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

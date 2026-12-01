@@ -1,6 +1,6 @@
 {
   title = "Use jq's answer in a shell test";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

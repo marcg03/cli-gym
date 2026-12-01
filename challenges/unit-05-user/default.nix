@@ -1,6 +1,6 @@
 {
   title = "Run a service as another user";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

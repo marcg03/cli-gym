@@ -1,6 +1,6 @@
 {
   title = "Decrypt a file with a password";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

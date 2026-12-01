@@ -1,6 +1,6 @@
 {
   title = "Run a command on each result";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

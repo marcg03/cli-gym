@@ -1,6 +1,6 @@
 {
   title = "Keep going past bad values";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

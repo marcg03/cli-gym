@@ -1,6 +1,6 @@
 {
   title = "Run a one-time job as a service";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

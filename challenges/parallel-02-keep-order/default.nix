@@ -1,6 +1,6 @@
 {
   title = "Keep output in input order";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

@@ -1,6 +1,7 @@
 {
   title = "No matching creation rules";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/sops-check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Split on more than one character";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

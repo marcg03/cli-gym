@@ -1,6 +1,6 @@
 {
   title = "Sort by several keys";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

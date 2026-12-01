@@ -1,6 +1,6 @@
 {
   title = "Work out a date from today";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

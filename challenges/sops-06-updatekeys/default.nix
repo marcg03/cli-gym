@@ -1,6 +1,7 @@
 {
   title = "Let a new host decrypt old secrets";
-  difficulty = "medium";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/sops-check.sh;

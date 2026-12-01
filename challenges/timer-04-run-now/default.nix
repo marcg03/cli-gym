@@ -1,6 +1,7 @@
 {
   title = "Run a timer's job now";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

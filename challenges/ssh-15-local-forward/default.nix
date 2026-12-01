@@ -1,6 +1,6 @@
 {
   title = "Reach a server-only port through a tunnel";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

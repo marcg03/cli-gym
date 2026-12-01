@@ -1,6 +1,6 @@
 {
   title = "Set a value only on some hosts";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

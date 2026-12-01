@@ -1,6 +1,6 @@
 {
   title = "Find commits whose changes match a pattern";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

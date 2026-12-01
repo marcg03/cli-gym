@@ -1,6 +1,6 @@
 {
   title = "Catch memory errors at run time";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

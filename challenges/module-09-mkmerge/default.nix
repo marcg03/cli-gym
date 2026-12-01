@@ -1,6 +1,6 @@
 {
   title = "Merge a fixed and a conditional part";
-  difficulty = "medium";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

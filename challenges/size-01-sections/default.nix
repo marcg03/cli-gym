@@ -1,6 +1,6 @@
 {
   title = "Read a program's section sizes";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

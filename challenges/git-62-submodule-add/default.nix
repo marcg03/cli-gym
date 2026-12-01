@@ -1,6 +1,6 @@
 {
   title = "Add another repository as a submodule";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

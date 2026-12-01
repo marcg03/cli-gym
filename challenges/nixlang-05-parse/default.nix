@@ -1,6 +1,7 @@
 {
   title = "Find a syntax error";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

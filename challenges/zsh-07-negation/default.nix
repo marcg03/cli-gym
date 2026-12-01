@@ -1,6 +1,6 @@
 {
   title = "Match everything except a pattern";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

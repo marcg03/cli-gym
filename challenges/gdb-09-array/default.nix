@@ -1,6 +1,6 @@
 {
   title = "Print a heap array";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

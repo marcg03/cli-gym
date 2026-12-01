@@ -1,6 +1,7 @@
 {
   title = "Write a rule";
   difficulty = "easy";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

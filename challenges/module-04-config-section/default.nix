@@ -1,6 +1,7 @@
 {
   title = "Options and config in one module";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

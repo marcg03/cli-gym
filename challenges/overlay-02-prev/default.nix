@@ -1,6 +1,7 @@
 {
   title = "Infinite recursion in an overlay";
-  difficulty = "medium";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

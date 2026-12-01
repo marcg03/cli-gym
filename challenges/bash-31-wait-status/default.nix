@@ -1,6 +1,6 @@
 {
   title = "Collect background jobs' statuses";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

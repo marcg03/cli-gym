@@ -1,6 +1,6 @@
 {
   title = "Attach a note to a commit";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

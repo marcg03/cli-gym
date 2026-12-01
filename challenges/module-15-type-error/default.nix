@@ -1,6 +1,7 @@
 {
   title = "A value of the wrong type";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

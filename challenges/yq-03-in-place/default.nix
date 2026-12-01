@@ -1,6 +1,6 @@
 {
   title = "Edit a YAML file in place";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

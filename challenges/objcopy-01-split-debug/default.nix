@@ -1,6 +1,6 @@
 {
   title = "Ship a binary without its debug info";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

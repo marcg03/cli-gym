@@ -1,6 +1,7 @@
 {
   title = "An attribute that is not there";
   difficulty = "easy";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

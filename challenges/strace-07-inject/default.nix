@@ -1,6 +1,6 @@
 {
   title = "Test how a program handles a full disk";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

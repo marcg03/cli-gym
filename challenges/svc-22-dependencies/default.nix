@@ -1,6 +1,6 @@
 {
   title = "List what a unit pulls in";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

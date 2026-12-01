@@ -1,6 +1,6 @@
 {
   title = "Import a module with an argument";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Follow a file through a rename";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

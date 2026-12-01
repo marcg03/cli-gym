@@ -1,6 +1,6 @@
 {
   title = "Restrict an authorized key";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

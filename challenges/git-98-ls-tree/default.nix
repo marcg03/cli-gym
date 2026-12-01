@@ -1,6 +1,6 @@
 {
   title = "List a commit's files with their hashes";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

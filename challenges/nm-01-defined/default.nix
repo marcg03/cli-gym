@@ -1,6 +1,6 @@
 {
   title = "List the functions an object file defines";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

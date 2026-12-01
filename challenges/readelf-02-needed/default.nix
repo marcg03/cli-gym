@@ -1,6 +1,6 @@
 {
   title = "List the libraries a program needs";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Restart a pane's command";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

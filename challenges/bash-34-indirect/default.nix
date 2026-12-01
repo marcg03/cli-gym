@@ -1,6 +1,6 @@
 {
   title = "Read a variable whose name is in another";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

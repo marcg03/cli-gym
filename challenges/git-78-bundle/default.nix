@@ -1,6 +1,6 @@
 {
   title = "Pack a repository into one file";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

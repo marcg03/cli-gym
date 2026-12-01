@@ -1,6 +1,6 @@
 {
   title = "Tile a window's panes";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

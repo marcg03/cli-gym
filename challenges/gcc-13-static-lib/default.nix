@@ -1,6 +1,6 @@
 {
   title = "Build and use a static library";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

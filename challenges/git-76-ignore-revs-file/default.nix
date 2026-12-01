@@ -1,6 +1,6 @@
 {
   title = "Always skip formatting commits in blame";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

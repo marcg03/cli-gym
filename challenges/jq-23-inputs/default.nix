@@ -1,6 +1,6 @@
 {
   title = "Sum over a stream of JSON lines";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

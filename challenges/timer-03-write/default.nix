@@ -1,6 +1,6 @@
 {
   title = "Schedule a job with a timer";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

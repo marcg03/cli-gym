@@ -1,6 +1,6 @@
 {
   title = "Transform a value on the command line";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

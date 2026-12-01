@@ -1,6 +1,7 @@
 {
   title = "Find which config value wins";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

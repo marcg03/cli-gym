@@ -1,6 +1,6 @@
 {
   title = "Assemble and link by hand";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

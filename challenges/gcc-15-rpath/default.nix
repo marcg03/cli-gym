@@ -1,6 +1,6 @@
 {
   title = "Make a program find its library";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

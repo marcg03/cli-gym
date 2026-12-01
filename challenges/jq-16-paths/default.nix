@@ -1,6 +1,6 @@
 {
   title = "Find where a value is";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

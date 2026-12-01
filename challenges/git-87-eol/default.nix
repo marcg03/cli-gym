@@ -1,6 +1,6 @@
 {
   title = "Force line endings for some files";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

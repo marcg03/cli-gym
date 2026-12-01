@@ -1,6 +1,6 @@
 {
   title = "Set a variable by its name";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

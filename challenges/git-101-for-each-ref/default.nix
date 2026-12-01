@@ -1,6 +1,6 @@
 {
   title = "List refs in your own format";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

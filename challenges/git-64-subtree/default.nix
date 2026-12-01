@@ -1,6 +1,6 @@
 {
   title = "Copy another repository into a folder";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

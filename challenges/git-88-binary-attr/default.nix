@@ -1,6 +1,6 @@
 {
   title = "Treat a file type as binary";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Make git remember conflict resolutions";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Change a package's build options";
-  difficulty = "medium";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

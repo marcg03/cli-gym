@@ -1,6 +1,6 @@
 {
   title = "Turn an address into a source line";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

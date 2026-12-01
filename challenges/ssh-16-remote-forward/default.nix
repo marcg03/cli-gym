@@ -1,6 +1,6 @@
 {
   title = "Expose a local port on a server";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

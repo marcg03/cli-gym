@@ -1,6 +1,7 @@
 {
   title = "Spot a killed process in the kernel log";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

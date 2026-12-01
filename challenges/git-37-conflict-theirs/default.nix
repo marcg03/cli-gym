@@ -1,6 +1,6 @@
 {
   title = "Settle a conflict with their side";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

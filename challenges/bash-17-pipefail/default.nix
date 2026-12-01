@@ -1,6 +1,7 @@
 {
   title = "Notice a failure inside a pipe";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

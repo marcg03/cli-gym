@@ -1,6 +1,6 @@
 {
   title = "Stop only when a condition holds";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

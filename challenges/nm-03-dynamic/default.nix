@@ -1,6 +1,6 @@
 {
   title = "List what a shared library exports";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

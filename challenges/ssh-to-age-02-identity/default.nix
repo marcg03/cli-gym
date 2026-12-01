@@ -1,6 +1,6 @@
 {
   title = "Turn an SSH private key into an age identity";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

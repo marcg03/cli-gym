@@ -1,6 +1,6 @@
 {
   title = "Overwrite a remote branch safely";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Reach a host through a bastion";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

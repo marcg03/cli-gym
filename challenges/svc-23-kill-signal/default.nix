@@ -1,6 +1,6 @@
 {
   title = "Send a signal to a service";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

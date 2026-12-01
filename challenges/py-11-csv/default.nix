@@ -1,6 +1,7 @@
 {
   title = "Read CSV with quoted commas";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Stop a folder from forcing rebuilds";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

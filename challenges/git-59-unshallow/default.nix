@@ -1,6 +1,6 @@
 {
   title = "Get the full history of a shallow clone";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

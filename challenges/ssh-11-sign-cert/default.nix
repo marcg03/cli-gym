@@ -1,6 +1,6 @@
 {
   title = "Sign a user certificate";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

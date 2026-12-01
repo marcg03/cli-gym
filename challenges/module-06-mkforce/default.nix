@@ -1,6 +1,6 @@
 {
   title = "Force a value";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Add to a list from another module";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

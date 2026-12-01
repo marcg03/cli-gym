@@ -1,6 +1,6 @@
 {
   title = "Check a unit file for mistakes";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

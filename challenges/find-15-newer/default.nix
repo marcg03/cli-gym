@@ -1,6 +1,6 @@
 {
   title = "Find files changed after another";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

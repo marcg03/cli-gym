@@ -1,6 +1,6 @@
 {
   title = "Disassemble a function";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

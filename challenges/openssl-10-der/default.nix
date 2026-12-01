@@ -1,6 +1,6 @@
 {
   title = "Convert a certificate to DER";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

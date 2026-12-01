@@ -1,6 +1,7 @@
 {
   title = "Infinite recursion in a module";
-  difficulty = "medium";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/nix-check.sh;

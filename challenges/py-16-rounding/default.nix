@@ -1,6 +1,7 @@
 {
   title = "Round money correctly";
-  difficulty = "easy";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

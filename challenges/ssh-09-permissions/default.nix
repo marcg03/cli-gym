@@ -1,6 +1,7 @@
 {
   title = "Fix permissions ssh rejects";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

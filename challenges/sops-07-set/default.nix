@@ -1,6 +1,6 @@
 {
   title = "Change one value without an editor";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/sops-check.sh;

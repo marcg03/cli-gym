@@ -1,6 +1,6 @@
 {
   title = "Build names from each argument";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

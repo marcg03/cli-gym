@@ -1,6 +1,6 @@
 {
   title = "Fetch a branch into a local branch";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

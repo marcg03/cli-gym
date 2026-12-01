@@ -1,6 +1,6 @@
 {
   title = "Format dates and tab-separated output";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

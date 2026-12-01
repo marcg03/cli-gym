@@ -1,6 +1,6 @@
 {
   title = "Clone history without file contents";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

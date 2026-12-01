@@ -1,6 +1,6 @@
 {
   title = "Get a function's return value";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

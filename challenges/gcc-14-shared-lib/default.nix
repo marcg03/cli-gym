@@ -1,6 +1,6 @@
 {
   title = "Build and use a shared library";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

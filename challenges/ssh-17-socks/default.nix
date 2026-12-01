@@ -1,6 +1,6 @@
 {
   title = "Browse through a server with a SOCKS proxy";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

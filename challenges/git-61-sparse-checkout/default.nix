@@ -1,6 +1,6 @@
 {
   title = "Check out only one folder";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

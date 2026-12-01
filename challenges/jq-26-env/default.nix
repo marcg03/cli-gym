@@ -1,6 +1,6 @@
 {
   title = "Read an environment variable in jq";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

@@ -1,6 +1,7 @@
 {
   title = "Stop a command that ignores TERM";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

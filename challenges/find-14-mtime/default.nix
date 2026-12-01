@@ -1,6 +1,6 @@
 {
   title = "Find files older than some days";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

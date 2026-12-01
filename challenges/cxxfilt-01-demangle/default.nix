@@ -1,6 +1,6 @@
 {
   title = "Read C++ symbol names";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

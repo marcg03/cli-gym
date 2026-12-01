@@ -1,6 +1,6 @@
 {
   title = "Measure each folder one level down";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

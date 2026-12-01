@@ -1,6 +1,6 @@
 {
   title = "Make a git shortcut";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

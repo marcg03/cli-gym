@@ -1,6 +1,7 @@
 {
   title = "Copy files over a non-default port";
   difficulty = "easy";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

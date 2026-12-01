@@ -1,6 +1,6 @@
 {
   title = "Turn an SSH host key into an age key";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

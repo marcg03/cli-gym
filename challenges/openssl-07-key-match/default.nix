@@ -1,6 +1,6 @@
 {
   title = "Find the key for a certificate";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

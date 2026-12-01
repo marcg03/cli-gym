@@ -1,6 +1,6 @@
 {
   title = "Log a pane's output to a file";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

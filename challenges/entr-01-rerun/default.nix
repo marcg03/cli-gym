@@ -1,6 +1,6 @@
 {
   title = "Rerun a build when files change";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

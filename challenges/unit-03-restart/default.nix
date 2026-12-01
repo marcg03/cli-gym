@@ -1,6 +1,6 @@
 {
   title = "Restart a service when it crashes";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

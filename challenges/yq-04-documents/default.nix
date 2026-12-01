@@ -1,6 +1,6 @@
 {
   title = "Pick one document from many";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

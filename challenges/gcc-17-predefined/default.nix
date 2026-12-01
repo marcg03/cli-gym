@@ -1,6 +1,6 @@
 {
   title = "List the compiler's built-in macros";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

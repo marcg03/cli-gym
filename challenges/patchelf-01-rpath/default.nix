@@ -1,6 +1,6 @@
 {
   title = "Point a binary at its libraries";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

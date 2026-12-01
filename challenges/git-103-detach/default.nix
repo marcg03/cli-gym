@@ -1,6 +1,6 @@
 {
   title = "Look at an old commit without a branch";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

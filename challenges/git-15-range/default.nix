@@ -1,6 +1,6 @@
 {
   title = "List commits on one branch only";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

@@ -1,6 +1,6 @@
 {
   title = "Read a setting of a service";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

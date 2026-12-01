@@ -1,6 +1,6 @@
 {
   title = "Read a core dump";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

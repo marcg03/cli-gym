@@ -1,6 +1,6 @@
 {
   title = "Rebuild a lost public key";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

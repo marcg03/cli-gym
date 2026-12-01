@@ -1,6 +1,6 @@
 {
   title = "Wait for a command in another session";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

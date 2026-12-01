@@ -1,6 +1,6 @@
 {
   title = "Make a self-signed certificate";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

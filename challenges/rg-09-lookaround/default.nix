@@ -1,6 +1,6 @@
 {
   title = "Match with a lookahead";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

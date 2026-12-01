@@ -1,6 +1,6 @@
 {
   title = "Move a branch to another base";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

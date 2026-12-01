@@ -1,6 +1,6 @@
 {
   title = "Share one connection between sessions";
-  difficulty = "easy";
+  difficulty = "hard";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;
