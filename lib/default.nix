@@ -126,6 +126,7 @@ let
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
+    display = (load id).display or false;
     tools = tools id ++ [ (gym id "exit to leave" sandboxRestart) ];
     setup = copyStart "/root" (load id);
   };

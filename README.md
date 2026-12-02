@@ -290,6 +290,10 @@ shows the frames you name). The clock is fake, so every run is the same: frame n
 is at n / 50 seconds, for `GetTime`, `GetFrameTime` and a shader's `time`. The check
 compares those three frames with the reference solution's, with a small tolerance.
 
+Just for fun, `play ./main` (or `play shader.frag`) runs it for real, in a window
+on your desktop, with the real clock and your keyboard and mouse. The sandbox
+passes your Wayland or X11 display through for these drills; the VM has none.
+
 ```
 raylib-01-rectangle            draw a rectangle
 raylib-02-circle               draw a circle
@@ -349,6 +353,7 @@ challenges/<id>/
   start = ./start;                # optional: a folder copied into /root at boot
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
   tools = pkgs: [ pkgs.jq ];      # optional: extra tools, in the sandbox and the VM
+  display = true;                 # optional: the sandbox gets your desktop, for windows
 }
 ```
 

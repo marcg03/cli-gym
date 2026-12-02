@@ -23,19 +23,29 @@ let
     cc ${./shader-view.c} -lraylib -o $out/bin/shader-view
   '';
 
+  # Software OpenGL: Mesa's llvmpipe, for Xvfb and for the program.
+  glEnv = {
+    LIBGL_ALWAYS_SOFTWARE = "1";
+    LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
+    __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";
+    GYM_GL_LIBS = "${pkgs.mesa}/lib";
+  };
+
   render = pkgs.writeShellApplication {
     name = "render";
     runtimeInputs = with pkgs; [ coreutils gnugrep gawk xorg-server imagemagick chafa glslang shaderView ];
     checkPhase = "";
-    runtimeEnv = {
-      # Software OpenGL: Mesa's llvmpipe, for Xvfb and for the program.
-      LIBGL_ALWAYS_SOFTWARE = "1";
-      LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
-      __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";
-      GYM_GL_LIBS = "${pkgs.mesa}/lib";
-      GYM_CLOCK = "${clock}/lib/clock.so";
-    };
+    runtimeEnv = glEnv // { GYM_CLOCK = "${clock}/lib/clock.so"; };
     text = builtins.readFile ./render.sh;
   };
+
+  # The real thing, in a window on your desktop. See play.sh.
+  play = pkgs.writeShellApplication {
+    name = "play";
+    runtimeInputs = [ pkgs.coreutils shaderView ];
+    checkPhase = "";
+    runtimeEnv = glEnv;
+    text = builtins.readFile ./play.sh;
+  };
 in
-with pkgs; [ gcc gnumake pkgConfig glslang chafa imagemagick render ]
+with pkgs; [ gcc gnumake pkgConfig glslang chafa imagemagick render play ]
