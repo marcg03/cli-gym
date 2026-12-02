@@ -22,4 +22,7 @@ case $target in
      program=("./$(basename "$target")") ;;
 esac
 cd "$(dirname "$target")"
-LD_LIBRARY_PATH="$GYM_GL_LIBS" exec "${program[@]}"
+# gym check --play names and places the window through GYM_WINDOW_* (window.c).
+preload=
+[ -n "${GYM_WINDOW_TITLE:-}" ] && preload=$GYM_WINDOW
+LD_PRELOAD=$preload LD_LIBRARY_PATH="$GYM_GL_LIBS" exec "${program[@]}"

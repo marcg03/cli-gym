@@ -18,6 +18,12 @@ let
     cc -shared -fPIC ${./clock.c} -lraylib -o $out/lib/clock.so
   '';
 
+  # Titles and places the two windows of gym check --play. See window.c.
+  window = pkgs.runCommandCC "play-window" { buildInputs = [ pkgs.raylib ]; } ''
+    mkdir -p $out/lib
+    cc -shared -fPIC ${./window.c} -lraylib -o $out/lib/window.so
+  '';
+
   # Draws a fragment shader over a 256x256 window. See shader-view.c.
   shaderView = pkgs.runCommandCC "shader-view" { buildInputs = [ pkgs.raylib ]; } ''
     mkdir -p $out/bin
@@ -73,7 +79,7 @@ let
     name = "play";
     runtimeInputs = [ pkgs.coreutils shaderView ];
     checkPhase = "";
-    runtimeEnv = glEnv;
+    runtimeEnv = glEnv // { GYM_WINDOW = "${window}/lib/window.so"; };
     text = builtins.readFile ./play.sh;
   };
 in

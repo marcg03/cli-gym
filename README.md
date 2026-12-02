@@ -291,8 +291,9 @@ is at n / 50 seconds, for `GetTime`, `GetFrameTime` and a shader's `time`.
 
 Each drill has an official solution: `render --solution` and `play --solution` run
 it, `solution` prints its code. `gym check` builds and runs yours, shows its frames
-next to the official ones in a window, and asks whether yours does the same. (The self-test,
-which has no one to ask, compares the pixels.)
+next to the official ones in a window, one row per frame, and asks whether yours
+does the same. `gym check --play` runs both live instead, in two windows side by
+side. (The self-test, which has no one to ask, compares the pixels.)
 
 Just for fun, `play ./main` (or `play shader.frag`) runs it for real, in a window
 on your desktop, with the real clock and your keyboard and mouse. The sandbox

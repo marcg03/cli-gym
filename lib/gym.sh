@@ -10,7 +10,7 @@ case "${1:-task}" in
     ;;
   check)
     # The check prints its own feedback; the runner only adds the verdict.
-    (cd /root && CHALLENGE=$CHALLENGE "$CHECK")
+    (cd /root && CHALLENGE=$CHALLENGE "$CHECK" "${@:2}")
     rc=$?
     echo
     if [ "$rc" -eq 0 ]; then echo "PASS"; else echo "FAIL (check exited $rc)"; fi
