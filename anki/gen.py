@@ -25,7 +25,7 @@ RETIRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "retired.txt"
 FOUNDATIONAL = set("""
     shell redirect pipe expand quote flow script env job hist rl bash zsh
     grep sed awk cut sort uniq tr head tail wc find xargs perm user proc git ssh
-    svc unit timer journal sd""".split())
+    svc unit timer journal sd store gen registry rebuild""".split())
 SHARE = 0.7
 
 # Progression: stages of (kind, difficulty), played in this order.
@@ -42,7 +42,7 @@ AREAS = {
     "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip perm",
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
     "Git": "git",
-    "Nix": "nix nixlang module flake overlay nixos facter direnv",
+    "Nix": "nix nixlang module flake overlay nixos facter direnv store gen registry rebuild",
     "Secrets": "gpg age sops ssh-to-age pass openssl",
     "System": "user proc ps kill svc unit timer journal sd ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
