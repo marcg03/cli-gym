@@ -284,8 +284,11 @@ diff-04-patch                  apply a patch
 ```
 
 Key drills train the keys of a program: an editor, lazygit. `gym open` starts the
-program and records every key you press, and `gym check` checks the result and
-counts the keys. A prototype for now:
+program and logs the keys you press. `gym check` grades only the result, then shows
+how many keys you used next to the intended solution's count, for you to compare.
+To read the task again, suspend the program with Ctrl-Z, run `gym task`, and
+resume it with `fg`. A shell that `gym open` starts has a red `(open)` prompt.
+A prototype for now:
 
 ```
 vim-01-change-inside           change the text inside quotes
@@ -304,7 +307,7 @@ Either way you are root in `/root`, and the task is shown when you arrive:
 
 ```
 gym task     # show the task again
-gym open     # key drills: open the program, recording your keys
+gym open     # key drills: open the program (Ctrl-Z to step out, fg to go back)
 gym check    # run the challenge's check
 gym answer   # flip the card: the explained solution
 gym restart  # start over from a fresh copy, in a new shell (the VM reboots)
@@ -393,21 +396,23 @@ its solution:
   start = ./start;                # app.conf as it starts
   open = "vim app.conf";          # what gym open runs, in /root
   keys = [ "ci\"" "prod" "Escape" ":wq" "Enter" ];  # the solution, as tmux send-keys words
-  maxKeys = 12;                   # optional: the most keys a solution may take
   tools = [ "helix" ];            # optional: extra packages, by name
   setup = ./setup.sh;             # optional: run in /root after start, e.g. to make a git repo
 }
 ```
 
-`gym open` runs `open` under util-linux `script`, which logs the bytes you type.
-`gym check` runs `check` on the result, then counts the keys (`lib/count-keys.sh`:
-an arrow or Alt-x counts once, the terminal's own answers count zero) and fails if
-there are more than `maxKeys`, or none at all. Keys add up over every `gym open`
+`gym open` runs `open` in `/root` through `lib/keylog.py`, which passes your keys
+to the program and logs them; Ctrl-Z suspends it like any program. `gym check` runs
+`check` on the result, then counts the keys (`lib/count-keys.py`: an arrow or Alt-x
+counts once, the terminal's own answers count zero) and shows them next to the
+count of `keys`. The count never fails a drill. Keys add up over every `gym open`
 until `gym restart`. A drill with `lib/drill-check.sh` puts the expected files in
-`want/`, since it has no `solution.sh`.
+`want/`, since it has no `solution.sh`. A drill that opens a shell can give it
+`--rcfile ${../../lib/open.bashrc}` for the red `(open)` prompt.
 
-The self-test runs `open` in a detached tmux, types `keys` into it one word at a
-time, waits for the program to quit, and runs the check.
+The self-test runs `gym open` in a detached tmux, types `keys` into it one word at
+a time, waits for the program to quit, runs the check, and makes sure the keys
+were counted right.
 
 ### The answer
 
@@ -436,6 +441,8 @@ lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
-lib/count-keys.sh  counts the keys typed in gym open
+lib/keylog.py      gym open for key drills: logs your keys
+lib/count-keys.py  counts them
+lib/open.bashrc    the red (open) prompt
 challenges/<id>/   one folder per challenge
 ```

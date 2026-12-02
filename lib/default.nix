@@ -33,46 +33,34 @@ let
   '';
 
   # Key drills (a challenge with open): `gym open` runs the open command, such as
-  # `vim notes.txt`, and records every key you press with util-linux script. The
-  # check then also counts those keys against maxKeys. See count-keys.sh.
+  # `vim notes.txt`, through keylog.py, which logs the keys you press. Ctrl-Z
+  # suspends it as usual. gym check grades the result only, then shows your key
+  # count next to the intended solution's, for you to compare.
   opener = c: pkgs.writeShellScript "gym-open" ''
-    dir=''${GYM_KEYS:-/tmp/.gym-keys}
-    mkdir -p "$dir"
-    n=$(( $(ls "$dir" | wc -l) / 2 + 1 ))
-    exec ${lib.getExe' pkgs.util-linux "script"} -q -m advanced \
-      -I "$dir/$n.in" -T "$dir/$n.tm" -O /dev/null -c ${lib.escapeShellArg c.open}
+    exec ${pkgs.python3}/bin/python3 ${./keylog.py} "''${GYM_KEYS:-/tmp/.gym-keys}" \
+      ${pkgs.bashInteractive}/bin/bash ${lib.escapeShellArg c.open}
   '';
 
-  countKeys = pkgs.writeShellApplication {
-    name = "count-keys";
-    runtimeInputs = with pkgs; [ coreutils gawk gnugrep ];
-    checkPhase = "";
-    text = builtins.readFile ./count-keys.sh;
-  };
+  # How many keys the drill's keys take: a tmux key name such as Enter or C-r is
+  # one, any other word is typed letter by letter.
+  intendedKeys = c: lib.foldl' (n: w: n +
+    (if builtins.elem w [ "Enter" "Escape" "Space" "Tab" "BSpace" "Up" "Down" "Left" "Right"
+                          "Home" "End" "PageUp" "PageDown" "DC" "IC" ]
+        || builtins.match "[CM]-.+" w != null
+     then 1 else lib.stringLength w)) 0 c.keys;
 
-  # The check of a key drill: the challenge's own check on the result, then the keys.
+  # The check of a key drill: the drill's own check, then the key count, which
+  # never fails the drill.
   keyCheck = c:
     let
       # Give the check a /nix/store shebang, so it also runs in the self-test.
       inner = pkgs.runCommand "check" { } "cp ${c.check} $out; chmod +x $out; patchShebangs $out";
-    in pkgs.writeShellScript "check" (''
+    in pkgs.writeShellScript "check" ''
       ${inner}; rc=$?
-      keys=$(${lib.getExe countKeys} "''${GYM_KEYS:-/tmp/.gym-keys}")
-      if [ "$keys" = 0 ]; then
-        echo "failed: no keys recorded yet: make the change in gym open"
-        exit 1
-      fi
-    '' + (if c ? maxKeys then ''
-      echo "keys: $keys (target: ${toString c.maxKeys} or fewer)"
-      if [ "$keys" -gt ${toString c.maxKeys} ]; then
-        echo "failed: too many keys: gym restart and find a shorter way"
-        rc=1
-      fi
-    '' else ''
-      echo "keys: $keys"
-    '') + ''
+      keys=$(${pkgs.python3}/bin/python3 ${./count-keys.py} "''${GYM_KEYS:-/tmp/.gym-keys}")
+      echo "keys: $keys (the intended solution takes ${toString (intendedKeys c)})"
       exit "$rc"
-    '');
+    '';
   checkOf = c: if c ? open then keyCheck c else c.check;
 
   # Bash writes history only on exit. This saves each command to ~/.bash_history as
@@ -197,13 +185,13 @@ let
     '';
 
   # `nix flake check` for a key drill: the check fails on the untouched drill, and
-  # passes after the drill's keys are typed into gym open, running in tmux.
+  # passes after the drill's keys are typed into the program, running in tmux.
   keyTest = id:
     let c = load id;
     in pkgs.runCommand "test-${id}" {
       nativeBuildInputs = baseTools ++ extraTools c ++ [ pkgs.tmux ];
     } ''
-      export CHALLENGE=${challengeDir + "/${id}"} GYM_KEYS=$PWD/keys HOME=$PWD/home
+      export CHALLENGE=${challengeDir + "/${id}"} HOME=$PWD/home GYM_KEYS=$PWD/keys
       export TMUX_TMPDIR=$PWD TERMINFO_DIRS=${pkgs.ncurses}/share/terminfo LANG=C.UTF-8
       mkdir home
       ${copyStart "root" c}
@@ -218,7 +206,9 @@ let
       if tmux has-session 2>/dev/null; then
         echo "still open after the keys:"; tmux capture-pane -p; exit 1
       fi
-      ${keyCheck c}
+      ${keyCheck c} > ../result || { cat ../result; exit 1; }
+      cat ../result
+      grep -qx "keys: ${toString (intendedKeys c)} .*" ../result || { echo "the keys were not counted right"; exit 1; }
       touch $out
     '';
 

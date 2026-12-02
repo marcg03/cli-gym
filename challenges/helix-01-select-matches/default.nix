@@ -8,5 +8,4 @@
   tools = [ "helix" ];
   open = "hx cache.conf";
   keys = [ "%" "s" "tmp_" "Enter" "c" "cache_" "Escape" ":wq" "Enter" ];
-  maxKeys = 20;
 }

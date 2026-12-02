@@ -7,5 +7,4 @@
   start = ./start;
   open = "vim app.conf";
   keys = [ "ci\"" "prod" "Escape" ":wq" "Enter" ];
-  maxKeys = 12;
 }

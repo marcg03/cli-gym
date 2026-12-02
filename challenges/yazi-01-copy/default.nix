@@ -8,5 +8,4 @@
   tools = [ "yazi" ];
   open = "yazi";
   keys = [ "j" "j" "y" "k" "k" "l" "p" "q" ];
-  maxKeys = 10;
 }

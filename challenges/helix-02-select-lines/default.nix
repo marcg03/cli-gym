@@ -8,5 +8,4 @@
   tools = [ "helix" ];
   open = "hx server.conf";
   keys = [ "x" "x" "x" "d" ":wq" "Enter" ];
-  maxKeys = 8;
 }

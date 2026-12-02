@@ -8,5 +8,4 @@
   tools = [ "neovim" ];
   open = "nvim cleanup.sh";
   keys = [ "j" "gcc" ":wq" "Enter" ];
-  maxKeys = 8;
 }

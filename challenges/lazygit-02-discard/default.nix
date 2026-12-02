@@ -8,5 +8,4 @@
   tools = [ "git" "lazygit" ];
   open = "lazygit --use-config-file=${./lazygit.yml} --path project";
   keys = [ "j" "d" "Enter" "q" ];
-  maxKeys = 6;
 }

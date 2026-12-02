@@ -7,5 +7,4 @@
   start = ./start;
   open = "vim app.log";
   keys = [ "3dd" ":wq" "Enter" ];
-  maxKeys = 7;
 }

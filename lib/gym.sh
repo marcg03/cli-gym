@@ -1,6 +1,6 @@
 # The `gym` command. lib/default.nix prepends TITLE, LEAVE, TASK, ANSWER, CHECK,
 # CHALLENGE, RESTART (the runner's script that starts the challenge over) and OPEN
-# (for key drills: the script that opens the program and records your keys).
+# (for key drills: the script that opens the program and logs your keys).
 case "${1:-task}" in
   task)
     echo "$TITLE"

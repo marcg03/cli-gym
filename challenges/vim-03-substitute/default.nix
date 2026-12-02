@@ -7,5 +7,4 @@
   start = ./start;
   open = "vim urls.txt";
   keys = [ ":%s/http:/https:/" "Enter" ":wq" "Enter" ];
-  maxKeys = 25;
 }
