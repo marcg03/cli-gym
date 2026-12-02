@@ -50,16 +50,14 @@ pkgs.writeShellApplication {
     if [ -n "$wayland" ] && [ -S "$wayland" ]; then
       desktop+=(--bind "$wayland" /run/gym/wayland-0 --setenv WAYLAND_DISPLAY wayland-0)
     fi
-    # Only your display's socket goes in, so the sandbox's /tmp/.X11-unix stays its
-    # own and render can start its virtual screen there. A lock file held by pid 1
-    # (always alive in the sandbox) keeps it off your display's number.
+    # Only your display's socket goes in, so the sandbox's /tmp/.X11-unix stays
+    # its own (the host's folder would belong to nobody in here).
     n=''${DISPLAY:-}; n=''${n#:}; n=''${n%.*}
     if [ -n "$n" ] && [ -S "/tmp/.X11-unix/X$n" ]; then
       xdir=$(mktemp -d)
       trap 'rm -rf "$xdir"' EXIT
       xauth nlist ":$n" 2>/dev/null | sed 's/^..../ffff/' | xauth -f "$xdir/cookie" nmerge - 2>/dev/null || true
-      printf '%10d\n' 1 > "$xdir/lock"
-      desktop+=(--bind "/tmp/.X11-unix/X$n" "/tmp/.X11-unix/X$n" --ro-bind "$xdir/lock" "/tmp/.X$n-lock"
+      desktop+=(--bind "/tmp/.X11-unix/X$n" "/tmp/.X11-unix/X$n"
                 --ro-bind "$xdir/cookie" /run/gym/Xauthority
                 --setenv DISPLAY ":$n" --setenv XAUTHORITY /run/gym/Xauthority)
     fi

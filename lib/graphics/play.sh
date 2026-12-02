@@ -1,7 +1,6 @@
 # play ./main | play shader.frag | play --solution: runs it (or the official
-# solution) for real, in a window on your
-# desktop, with the real clock and your keyboard and mouse. Just for fun: the
-# checks use render. OpenGL is Mesa's llvmpipe, on the CPU.
+# solution) in a window on your desktop. GYM_WINDOW_TITLE and GYM_WINDOW_SIDE
+# (left or right) name and place the window, for gym check (window.c).
 target=${1:-}
 if [ "$target" = --solution ]; then
   target=$GYM_OFFICIAL/main
@@ -17,12 +16,20 @@ if [ -z "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
   exit 1
 fi
 case $target in
-  *.frag) program=(shader-view "$(realpath "$target")") ;;
-  *) [ -x "$target" ] || { echo "play: $target is not a program (build it first?)" >&2; exit 2; }
-     program=("./$(basename "$target")") ;;
+  *.frag)
+    [ -f "$target" ] || { echo "play: $target does not exist" >&2; exit 2; }
+    # A clear compile error beats a blank window.
+    if ! log=$(glslangValidator "$target"); then
+      echo "play: $target does not compile:" >&2
+      echo "$log" | grep -v '^\S*\.frag$' >&2
+      exit 1
+    fi
+    program=(shader-view "$(realpath "$target")") ;;
+  *)
+    [ -x "$target" ] || { echo "play: $target is not a program (build it first with make)" >&2; exit 2; }
+    program=("./$(basename "$target")") ;;
 esac
-cd "$(dirname "$target")"
-# gym check --play names and places the window through GYM_WINDOW_* (window.c).
+cd "$(dirname "$target")"  # so it finds its files, such as textures
 preload=
 [ -n "${GYM_WINDOW_TITLE:-}" ] && preload=$GYM_WINDOW
 LD_PRELOAD=$preload LD_LIBRARY_PATH="$GYM_GL_LIBS" exec "${program[@]}"

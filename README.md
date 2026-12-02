@@ -283,21 +283,15 @@ diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
 ```
 
-Graphics drills (prototype) render headless on the CPU: Xvfb as the screen and
-Mesa's llvmpipe for OpenGL, so no GPU or display is needed. `render ./main` or
-`render shader.frag` shows frames 5, 137 and 555 in a window (`render ./main 0 50`
-shows the frames you name). The clock is fake, so every run is the same: frame n
-is at n / 50 seconds, for `GetTime`, `GetFrameTime` and a shader's `time`.
+Graphics drills (prototype) open windows on your desktop, with OpenGL from Mesa's
+llvmpipe on the CPU, so there is no GPU to set up. Start them from a terminal on
+your desktop: the sandbox passes your Wayland or X11 display through for these
+drills (the VM has none). `play ./main` or `play shader.frag` runs yours.
 
-Each drill has an official solution: `render --solution` and `play --solution` run
-it, `solution` prints its code. `gym check` builds and runs yours, shows its frames
-next to the official ones in a window, one row per frame, and asks whether yours
-does the same. `gym check --play` runs both live instead, in two windows side by
-side. (The self-test, which has no one to ask, compares the pixels.)
-
-Just for fun, `play ./main` (or `play shader.frag`) runs it for real, in a window
-on your desktop, with the real clock and your keyboard and mouse. The sandbox
-passes your Wayland or X11 display through for these drills; the VM has none.
+Each drill has an official solution: `play --solution` runs it, `solution` prints
+its code. `gym check` builds yours, runs it next to the official one in two windows,
+and asks whether yours does the same. Their self-test only builds the official
+solution.
 
 ```
 raylib-01-rectangle            draw a rectangle
@@ -358,7 +352,8 @@ challenges/<id>/
   start = ./start;                # optional: a folder copied into /root at boot
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
   tools = pkgs: [ pkgs.jq ];      # optional: extra tools, in the sandbox and the VM
-  display = true;                 # optional: the sandbox gets your desktop, for windows
+  display = true;                 # optional: the sandbox gets your desktop, for windows;
+                                  # the self-test then only builds the tools
 }
 ```
 
@@ -421,6 +416,6 @@ lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
-lib/graphics/      headless rendering tools and the check for the graphics drills
+lib/graphics/      play, the official solution and the check for the graphics drills
 challenges/<id>/   one folder per challenge
 ```

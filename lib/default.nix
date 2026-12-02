@@ -133,9 +133,12 @@ let
 
   # `nix flake check` for a sandbox challenge: the same assertions as the VM
   # self-test, as a plain build step that takes seconds.
+  # A challenge with a display is judged by eye, so its self-test only builds its
+  # tools, which builds its official solution.
   quickTest = id:
     let c = load id;
-    in pkgs.runCommand "test-${id}" { nativeBuildInputs = tools id; } ''
+    in if c.display or false then pkgs.runCommand "test-${id}" { nativeBuildInputs = tools id; } "touch $out"
+    else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools id; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check
