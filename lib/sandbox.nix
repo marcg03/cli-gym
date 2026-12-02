@@ -4,11 +4,14 @@
 # and the crontab spool /var/spool/cron start empty, there is no network, and
 # everything is gone on exit.
 #
+# With display = true, the challenge also gets your desktop (its Wayland or X11
+# socket), so a program can open a window on it.
+#
 # With nixStore (the Nix drills), /nix/store is instead a store of its own that
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
 # (read-only, registered and kept alive by a GC root), so what you build there
 # is a real path under /nix/store, and GC never touches your computer's store.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false }:
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, display ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -28,7 +31,7 @@ let
   start = pkgs.writeShellScript "gym-${id}-start" ''
     while :; do
       cd /
-      find /root /tmp /var/spool/cron -mindepth 1 -delete
+      find /root /tmp /var/spool/cron -mindepth 1 ! -path '/tmp/.X*' -delete
       ${lib.optionalString nixStore "${resetStore}"}
       ${setup}
       cd /root
@@ -64,8 +67,31 @@ let
 in
 pkgs.writeShellApplication {
   name = id;
-  runtimeInputs = [ pkgs.bubblewrap ];
-  text = (if nixStore then ''
+  runtimeInputs = [ pkgs.bubblewrap ] ++ lib.optional display pkgs.xauth;
+  text = (if display then ''
+    # Your desktop, if there is one: the Wayland socket, and the X11 socket
+    # with a copy of your X cookie that works under the sandbox's host name.
+    desktop=()
+    wayland=''${WAYLAND_DISPLAY:-}
+    [ -n "$wayland" ] && [ "''${wayland#/}" = "$wayland" ] && wayland=''${XDG_RUNTIME_DIR:-}/$wayland
+    if [ -n "$wayland" ] && [ -S "$wayland" ]; then
+      desktop+=(--bind "$wayland" /run/gym/wayland-0 --setenv WAYLAND_DISPLAY wayland-0)
+    fi
+    # Only your display's socket goes in, so the sandbox's /tmp/.X11-unix stays
+    # its own (the host's folder would belong to nobody in here).
+    n=''${DISPLAY:-}; n=''${n#:}; n=''${n%.*}
+    if [ -n "$n" ] && [ -S "/tmp/.X11-unix/X$n" ]; then
+      xdir=$(mktemp -d)
+      trap 'rm -rf "$xdir"' EXIT
+      xauth nlist ":$n" 2>/dev/null | sed 's/^..../ffff/' | xauth -f "$xdir/cookie" nmerge - 2>/dev/null || true
+      desktop+=(--bind "/tmp/.X11-unix/X$n" "/tmp/.X11-unix/X$n"
+                --ro-bind "$xdir/cookie" /run/gym/Xauthority
+                --setenv DISPLAY ":$n" --setenv XAUTHORITY /run/gym/Xauthority)
+    fi
+    [ ''${#desktop[@]} = 0 ] || desktop=(--dir /run/gym --setenv XDG_RUNTIME_DIR /run/gym "''${desktop[@]}")
+  '' else ''
+    desktop=()
+  '') + (if nixStore then ''
     store=(--tmpfs /nix/store --tmpfs /nix/var)
     while read -r p; do store+=(--ro-bind "$p" "$p"); done < ${closure}/store-paths
     # Outside /nix/store, so GC doesn't see it as a path to delete.
@@ -78,7 +104,8 @@ pkgs.writeShellApplication {
     store=(--ro-bind /nix/store /nix/store)
     vars=()
   '') + ''
-    exec bwrap \
+    # Not exec: the trap above removes the X cookie copy afterwards.
+    bwrap \
       --unshare-all --unshare-user --die-with-parent \
       --uid 0 --gid 0 --hostname gym \
       "''${store[@]}" \
@@ -96,6 +123,7 @@ pkgs.writeShellApplication {
       --setenv TERMINFO_DIRS ${pkgs.ncurses}/share/terminfo \
       --setenv LANG C.UTF-8 \
       "''${vars[@]}" \
+      "''${desktop[@]}" \
       ${start}
   '';
 }

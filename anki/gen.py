@@ -58,6 +58,7 @@ AREAS = {
     "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
     "Network": "net nft",
     "Platform": "dbus polkit pam nss logind sudo",
+    "Graphics": "raylib glsl",
 }
 AREA = {tool: area for area, tools in AREAS.items() for tool in tools.split()}
 

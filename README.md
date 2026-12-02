@@ -1140,6 +1140,57 @@ rl-04-kill-word                delete the word before the cursor
 rl-05-last-argument            reuse the last argument
 ```
 
+Graphics drills open windows on your desktop, with OpenGL from Mesa's
+llvmpipe on the CPU, so there is no GPU to set up. Start them from a terminal on
+your desktop: the sandbox passes your Wayland or X11 display through for these
+drills (the VM has none). `play ./main` or `play shader.frag` runs yours.
+
+The GLSL drills use desktop GLSL 330. The `glsl-*-es-*` drills then cover what
+differs in GLSL ES 1.00, the language of WebGL 1: a shader that starts with
+`#version 100` runs on OpenGL ES 2.0, as in a browser.
+
+Each drill has an official solution: `play --solution` runs it, `solution` prints
+its code. `gym check` builds yours and runs it next to the official one in two
+windows; you judge whether yours does the same. Their self-test only builds the
+official solution.
+
+```
+raylib-01-rectangle            draw a rectangle
+raylib-02-circle               draw a circle
+raylib-03-color                use your own color
+raylib-04-texture              draw a picture
+raylib-05-move                 move at a steady speed
+raylib-06-bounce               bounce off the edges
+raylib-07-text                 write text
+raylib-08-keys                 move with the arrow keys
+raylib-09-mouse                follow the mouse
+raylib-10-click                count clicks
+raylib-11-line                 draw a line
+raylib-12-rotate               turn a rectangle
+raylib-13-alpha                see through a color
+raylib-14-camera               zoom with a camera
+raylib-15-shader               draw through a shader
+glsl-01-solid-color            paint one color
+glsl-02-gradient               fade across the window
+glsl-03-circle                 draw a circle
+glsl-04-time                   animate with time
+glsl-05-vec4                   fix a vector size
+glsl-06-mix                    blend two colors
+glsl-07-orbit                  move a shape in a circle
+glsl-08-swizzle                reorder components
+glsl-09-step                   cut without if
+glsl-10-smoothstep             soften an edge
+glsl-11-fract                  repeat a pattern
+glsl-12-texture                sample a texture
+glsl-13-grayscale              turn a picture gray
+glsl-14-es-precision           WebGL 1: set a precision
+glsl-15-es-fragcolor           WebGL 1: write gl_FragColor
+glsl-16-es-varying             WebGL 1: receive a varying
+glsl-17-es-texture2d           WebGL 1: sample with texture2D
+glsl-18-es-float               WebGL 1: write floats as floats
+glsl-19-es-mod                 WebGL 1: no % operator
+```
+
 Either way you are root in `/root`, and the task is shown when you arrive:
 
 ```
@@ -1188,6 +1239,8 @@ challenges/<id>/
   selfTest = false;               # optional: skip the self-test (only when Nix's build sandbox can't run it)
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
   disks = [ 512 512 ];            # optional: blank disks /dev/vda, /dev/vdb... in MiB
+  display = true;                 # optional: the sandbox gets your desktop, for windows;
+                                  # the self-test then only builds the tools
 }
 ```
 
@@ -1209,7 +1262,8 @@ network, and nothing of your computer but a read-only `/nix/store`.
 folder, so the check can read files such as an `expected.conf`. It can be any
 executable (commit it with the executable bit set).
 
-- Exit 0 means solved, anything else means not yet.
+- Exit 0 means solved, anything else means not yet. Exit 10 means the check only
+  showed you something to judge yourself (the graphics drills); no verdict is added.
 - The check prints its own feedback. The runner only adds `PASS` or `FAIL (check exited N)`.
 - On failure, say what was expected and what was found:
 
@@ -1305,5 +1359,6 @@ lib/sops-check.sh  the check shared by the sops drills
 lib/keylog.py      gym open for key drills: logs your keys
 lib/count-keys.py  counts them
 lib/open.bashrc    the red (open) prompt
+lib/graphics/      play, the official solution and the check for the graphics drills
 challenges/<id>/   one folder per challenge
 ```

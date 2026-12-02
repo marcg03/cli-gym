@@ -203,6 +203,7 @@ let
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
+    display = (load id).display or false;
     tools = tools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
     # The Nix drills get a writable /nix/store of their own.
     nixStore = lib.any (t: t.gymNixStore or false) (tools (load id));
@@ -211,6 +212,8 @@ let
 
   # `nix flake check` for a sandbox challenge: the same assertions as the VM
   # self-test, as a plain build step that takes seconds.
+  # A challenge with a display is judged by eye, so its self-test only builds its
+  # tools, which builds its official solution.
   # A challenge with cronie also needs a writable /var/spool/cron for crontab, as
   # in the gym: the test then runs in a bubblewrap sandbox inside the build.
   quickTest = id:
@@ -227,7 +230,8 @@ let
         ../check
       '';
       script = pkgs.writeText "test-${id}.sh" ("set -eu -o pipefail\n" + body);
-    in pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional cron pkgs.bubblewrap; } ''
+    in if c.display or false then pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c; } "touch $out"
+    else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional cron pkgs.bubblewrap; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check

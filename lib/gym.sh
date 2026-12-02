@@ -18,6 +18,8 @@ case "${1:-task}" in
     # gym runs with errexit, so catch the status before a failure ends it.
     rc=0
     (cd /root && CHALLENGE=$CHALLENGE "$CHECK") || rc=$?
+    # 10: the check showed you the result and leaves the verdict to you.
+    [ "$rc" -eq 10 ] && exit 0
     echo
     if [ "$rc" -eq 0 ]; then echo "PASS"; else echo "FAIL (check exited $rc)"; fi
     exit "$rc"
