@@ -49,6 +49,8 @@ let
       GYM_OFFICIAL = "${official}";
       GYM_WINDOW = "${window}/lib/window.so";
       GYM_GL_LIBS = "${pkgs.mesa}/lib";
+      # Window decorations (on Wayland) look up fonts; give them a config.
+      FONTCONFIG_FILE = "${pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; }}";
       LIBGL_ALWAYS_SOFTWARE = "1";
       LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
       __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";

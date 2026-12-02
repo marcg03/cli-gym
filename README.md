@@ -289,8 +289,8 @@ your desktop: the sandbox passes your Wayland or X11 display through for these
 drills (the VM has none). `play ./main` or `play shader.frag` runs yours.
 
 Each drill has an official solution: `play --solution` runs it, `solution` prints
-its code. `gym check` builds yours, runs it next to the official one in two windows,
-and asks whether yours does the same. Their self-test only builds the official
+its code. `gym check` builds yours and runs it next to the official one in two
+windows; you judge whether yours does the same. Their self-test only builds the official
 solution.
 
 ```
@@ -371,7 +371,8 @@ network, and nothing of your computer but a read-only `/nix/store`.
 folder, so the check can read files such as an `expected.conf`. It can be any
 executable (commit it with the executable bit set).
 
-- Exit 0 means solved, anything else means not yet.
+- Exit 0 means solved, anything else means not yet. Exit 10 means the check only
+  showed you something to judge yourself (the graphics drills); no verdict is added.
 - The check prints its own feedback. The runner only adds `PASS` or `FAIL (check exited N)`.
 - On failure, say what was expected and what was found:
 
