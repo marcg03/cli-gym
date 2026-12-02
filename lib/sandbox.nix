@@ -24,7 +24,7 @@ let
   start = pkgs.writeShellScript "gym-${id}-start" ''
     while :; do
       cd /
-      find /root /tmp -mindepth 1 ! -path '/tmp/.X11-unix*' -delete
+      find /root /tmp -mindepth 1 ! -path '/tmp/.X*' -delete
       ${setup}
       cd /root
       gym task
@@ -42,7 +42,7 @@ pkgs.writeShellApplication {
   name = id;
   runtimeInputs = [ pkgs.bubblewrap ] ++ lib.optional display pkgs.xauth;
   text = lib.optionalString display ''
-    # Your desktop, if there is one: the Wayland socket, and the X11 sockets
+    # Your desktop, if there is one: the Wayland socket, and the X11 socket
     # with a copy of your X cookie that works under the sandbox's host name.
     desktop=()
     wayland=''${WAYLAND_DISPLAY:-}
@@ -50,12 +50,18 @@ pkgs.writeShellApplication {
     if [ -n "$wayland" ] && [ -S "$wayland" ]; then
       desktop+=(--bind "$wayland" /run/gym/wayland-0 --setenv WAYLAND_DISPLAY wayland-0)
     fi
-    if [ -n "''${DISPLAY:-}" ] && [ -d /tmp/.X11-unix ]; then
-      cookie=$(mktemp)
-      trap 'rm -f "$cookie"' EXIT
-      xauth nlist "$DISPLAY" 2>/dev/null | sed 's/^..../ffff/' | xauth -f "$cookie" nmerge - 2>/dev/null || true
-      desktop+=(--ro-bind /tmp/.X11-unix /tmp/.X11-unix --ro-bind "$cookie" /run/gym/Xauthority
-                --setenv DISPLAY "$DISPLAY" --setenv XAUTHORITY /run/gym/Xauthority)
+    # Only your display's socket goes in, so the sandbox's /tmp/.X11-unix stays its
+    # own and render can start its virtual screen there. A lock file held by pid 1
+    # (always alive in the sandbox) keeps it off your display's number.
+    n=''${DISPLAY:-}; n=''${n#:}; n=''${n%.*}
+    if [ -n "$n" ] && [ -S "/tmp/.X11-unix/X$n" ]; then
+      xdir=$(mktemp -d)
+      trap 'rm -rf "$xdir"' EXIT
+      xauth nlist ":$n" 2>/dev/null | sed 's/^..../ffff/' | xauth -f "$xdir/cookie" nmerge - 2>/dev/null || true
+      printf '%10d\n' 1 > "$xdir/lock"
+      desktop+=(--bind "/tmp/.X11-unix/X$n" "/tmp/.X11-unix/X$n" --ro-bind "$xdir/lock" "/tmp/.X$n-lock"
+                --ro-bind "$xdir/cookie" /run/gym/Xauthority
+                --setenv DISPLAY ":$n" --setenv XAUTHORITY /run/gym/Xauthority)
     fi
     [ ''${#desktop[@]} = 0 ] || desktop=(--dir /run/gym --setenv XDG_RUNTIME_DIR /run/gym "''${desktop[@]}")
   '' + ''
