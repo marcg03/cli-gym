@@ -240,6 +240,6 @@ in
     BUILD_DATE = build.date;
   } ''
     mkdir $out
-    python3 ${../anki/gen.py} ${challengeDir} $out/cli-gym.apkg
+    python3 ${../anki}/gen.py ${challengeDir} $out/cli-gym.apkg
   '';
 }

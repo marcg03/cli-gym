@@ -1,6 +1,7 @@
 {
   title = "Unblock a process stuck on a disk";
   difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

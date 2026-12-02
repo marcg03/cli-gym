@@ -1,6 +1,7 @@
 {
   title = "Keep a folder across wiped boots";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

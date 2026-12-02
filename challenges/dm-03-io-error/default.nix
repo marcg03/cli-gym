@@ -1,6 +1,7 @@
 {
   title = "Fix a device that returns I/O errors";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

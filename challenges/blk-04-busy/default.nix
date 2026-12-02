@@ -1,6 +1,7 @@
 {
   title = "Unmount a busy filesystem";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

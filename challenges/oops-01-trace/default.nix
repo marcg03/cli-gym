@@ -1,6 +1,7 @@
 {
   title = "Read a kernel call trace";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

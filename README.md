@@ -889,28 +889,43 @@ jq-30-walk                     change values at every depth
 rg-13-fixed                    search for a literal string
 rg-14-replace                  print a captured group
 rg-15-count-matches            count matches, not lines
-lvm-01-volume                  make a logical volume
-luks-01-open                   encrypt a disk
-part-01-gpt                    partition a disk
-part-02-esp                    make an EFI system partition
+sysctl-01-read                 read a kernel setting
+sysctl-02-write                change a kernel setting
+lsblk-02-size                  find a disk's exact size
+lsblk-03-fstype                see what is on each disk
+part-01-read                   read a partition table
+part-02-gpt                    partition a disk
+part-03-esp                    make an EFI system partition
 fs-01-mkfs                     make a filesystem
 fs-02-mount                    mount a filesystem
-fs-03-fstab                    mount a filesystem at boot
-fs-04-wrong-disk               fix a mount that shows the wrong disk
-lvm-02-extend                  grow a logical volume and its filesystem
-lvm-03-stripe                  stripe a logical volume
-lvm-04-df-too-small            fix a filesystem smaller than its volume
-luks-02-add-key                add a passphrase to LUKS
-luks-03-cipher                 read a LUKS header
-luks-04-discards               open LUKS with TRIM
-swap-01-on                     add swap
-swap-02-resume                 set the hibernation resume device
-swap-03-resume-offset          find a swap file's resume offset
+fs-03-umount                   unmount a filesystem
+fs-04-fstab                    mount a filesystem at boot
+fs-05-wrong-disk               fix a mount that shows the wrong disk
+lvm-01-list                    list the logical volumes
+lvm-02-pv                      make a physical volume
+lvm-03-vg                      make a volume group
+lvm-04-lv                      make a logical volume
+lvm-05-volume                  make a logical volume
+lvm-06-extend                  grow a logical volume and its filesystem
+lvm-07-stripe                  stripe a logical volume
+lvm-08-df-too-small            fix a filesystem smaller than its volume
+luks-01-is-encrypted           tell if a disk is encrypted
+luks-02-open                   open an encrypted disk
+luks-03-close                  lock an encrypted disk
+luks-04-format                 encrypt a disk
+luks-05-add-key                add a passphrase to LUKS
+luks-06-cipher                 read a LUKS header
+luks-07-discards               open LUKS with TRIM
+swap-01-show                   show the swap in use
+swap-02-on                     add swap
+swap-03-resume                 set the hibernation resume device
+swap-04-resume-offset          find a swap file's resume offset
+raid-01-mdstat                 read the RAID status
+raid-02-mirror                 make a RAID 1 mirror
+raid-03-failed                 find the failed disk of an array
+raid-04-replace                replace a failed RAID disk
 imp-01-binds                   list what is bind-mounted
 imp-02-not-persisted           keep a folder across wiped boots
-raid-01-mirror                 make a RAID 1 mirror
-raid-02-failed                 find the failed disk of an array
-raid-03-replace                replace a failed RAID disk
 dm-01-table                    read a device-mapper table
 dm-02-linear                   map part of a disk with device-mapper
 dm-03-io-error                 fix a device that returns I/O errors
@@ -919,110 +934,125 @@ blk-02-read-only               make a disk read-only
 blk-03-stats                   read a disk's I/O counters
 blk-04-busy                    unmount a busy filesystem
 blk-05-wipefs                  erase filesystem signatures
-mod-01-parameter               set a module parameter
-mod-02-load                    load a module
-mod-03-unload                  unload a module
-mod-04-used-by                 find who uses a module
-mod-05-file                    find a module's file
-mod-06-options                 set a module parameter for good
-mod-07-blacklist               blacklist a module
-mod-08-load-at-boot            load a module at boot
-mod-09-wont-load               find why a module won't load
-mod-10-no-wifi                 bring back a missing WiFi interface
-drv-01-block-driver            find a disk's driver
-drv-02-pci-driver              find a PCI device's driver
-drv-03-udev-property           read a device's udev property
-elf-01-interpreter             find a program's loader
-elf-02-ldd                     find which library file a program uses
-elf-03-glibc-version           find the glibc a program needs
-sym-01-not-found               run a program that is not found
-sym-02-missing-library         run a program missing a library
-sym-03-exec-format             recognize a binary for another CPU
-sym-04-noexec                  run a script on a noexec mount
-sym-05-read-only               write to a read-only filesystem
-sym-06-open-files              fix too many open files
-sym-07-zombie                  get rid of a zombie process
+vfs-01-inotifywait             catch a file that only exists briefly
+mod-01-loaded                  check if a module is loaded
+mod-02-describe                read what a module is for
+mod-03-load                    load a module
+mod-04-unload                  unload a module
+mod-05-used-by                 find who uses a module
+mod-06-file                    find a module's file
+mod-07-parameter               set a module parameter
+mod-08-options                 set a module parameter for good
+mod-09-blacklist               blacklist a module
+mod-10-load-at-boot            load a module at boot
+mod-11-wont-load               find why a module won't load
+mod-12-no-wifi                 bring back a missing WiFi interface
+drv-01-lspci                   list the PCI devices
+drv-02-block-driver            find a disk's driver
+drv-03-pci-driver              find a PCI device's driver
+drv-04-udev-property           read a device's udev property
 udev-01-by-uuid                find a filesystem by UUID
 udev-02-symlink                name a device with a udev rule
 udev-03-broken-rule            fix a udev rule that does nothing
-sysctl-01-read                 read a kernel setting
-sysctl-02-write                change a kernel setting
-sysctl-03-persist              keep a kernel setting after reboot
 kern-01-cmdline                read the kernel command line
-kern-02-release                find the kernel version
-kern-03-meminfo                read the memory the kernel sees
-kern-04-dmesg-denied           let users read the kernel log
-kern-05-inotify                fix file watching
-log-01-level                   show only kernel errors
+kern-02-dmesg-denied           let users read the kernel log
+kern-03-inotify                fix file watching
+log-01-read                    read the kernel log
 log-02-time                    show kernel log times as dates
 log-03-write                   write to the kernel log
-oom-01-victim                  find what the OOM killer killed
-oom-02-limit                   fix a service killed for memory
+oom-01-limit                   fix a service killed for memory
 oops-01-trace                  read a kernel call trace
 hang-01-unkillable             unblock a process stuck on a disk
-cg-01-which                    find a process's cgroup
-cg-02-memory-max               read a cgroup limit
-cg-03-cpu-quota                limit a service's CPU
-cg-04-run-limited              run a command with a memory limit
-cg-05-slow-service             find why a service is slow
-ns-01-unshare                  run a program in its own network
-ns-02-lsns                     list namespaces
-ns-03-nsenter                  look inside a namespace
-cap-01-getcap                  read a file's capabilities
-cap-02-setcap                  give a program a capability
-cap-03-port-denied             let a service bind a low port
-net-01-addr                    give an interface an address
-net-02-route                   add a route
-net-03-veth                    connect a namespace with a veth pair
-net-04-bridge                  make a bridge
-net-05-listening               find what port a service listens on
-net-06-unreachable             fix an unreachable network
-nft-01-chain                   create an nftables chain
-nft-02-drop-port               drop traffic to a port
-nft-03-set                     block addresses with a set
-nft-04-masquerade              masquerade outgoing traffic
-nft-05-blocked-port            find a firewall rule that blocks a port
-nft-06-conntrack               read the connection tracking limit
-trace-01-missing-file          find the file a program misses
-trace-02-follow-forks          trace a program's child processes
-trace-03-attach                find what a stuck process waits for
-ltrace-01-getenv               find the variable a program reads
-bpf-01-who-opens               catch who opens a file
-bpf-02-prog-list               list the BPF programs in the kernel
-perf-01-hot-function           find where a program spends its CPU
-ftrace-01-event                turn on a kernel trace event
 fw-01-missing                  fix a driver missing its firmware
 fw-02-path                     find where the kernel looks for firmware
 initrd-01-modules              look inside the initrd
-sched-01-nice                  lower a running process's priority
-sched-02-chrt                  give a process real-time priority
-sched-03-ionice                lower a process's disk priority
+boot-01-blame                  find what slows down boot
+boot-02-dependency             start a service whose dependency fails
+fhs-01-tmpfs                   find what lives in RAM
+tmpfiles-01-create             create a runtime folder at boot
+elf-01-glibc-version           find the glibc a program needs
+sym-01-missing-library         run a program missing a library
+sym-02-exec-format             recognize a binary for another CPU
+sym-03-noexec                  run a script on a noexec mount
+sym-04-read-only               write to a read-only filesystem
+sym-05-open-files              fix too many open files
+sym-06-zombie                  get rid of a zombie process
+cg-01-tree                     see a service's processes
+cg-02-which                    find a process's cgroup
+cg-03-memory-max               read a cgroup limit
+cg-04-cpu-quota                limit a service's CPU
+cg-05-run-limited              run a command with a memory limit
+cg-06-slow-service             find why a service is slow
+ns-01-own                      see which namespaces a process is in
+ns-02-unshare                  run a program in its own network
+ns-03-lsns                     list namespaces
+ns-04-nsenter                  look inside a namespace
+cap-01-process                 read a process's capabilities
+cap-02-getcap                  read a file's capabilities
+cap-03-setcap                  give a program a capability
+cap-04-port-denied             let a service bind a low port
+seccomp-01-mode                check if a process is sandboxed by seccomp
+seccomp-02-sigsys              fix a service killed by its syscall filter
 mem-01-top-rss                 find the process using the most memory
 mem-02-fincore                 see how much of a file is cached
 mem-03-drop-caches             empty the page cache
 mem-04-hugepages               reserve huge pages
-vfs-01-inotifywait             catch a file that only exists briefly
+sched-01-nice                  lower a running process's priority
+sched-02-chrt                  give a process real-time priority
+sched-03-ionice                lower a process's disk priority
 uring-01-denied                fix a program denied io_uring
 kvm-01-module                  find the KVM module a CPU needs
-dbus-01-property               read a D-Bus property
-dbus-02-call                   call a D-Bus method
-polkit-01-pkaction             read a polkit action
-polkit-02-rule                 allow an action with a polkit rule
+trace-01-missing-file          find the file a program misses
+ftrace-01-event                turn on a kernel trace event
+bpf-01-who-opens               catch who opens a file
+bpf-02-prog-list               list the BPF programs in the kernel
+net-01-links                   list the network interfaces
+net-02-addrs                   find an interface's address
+net-03-routes                  read the routing table
+net-04-link-up                 bring an interface up
+net-05-addr                    give an interface an address
+net-06-route                   add a route
+net-07-veth                    connect a namespace with a veth pair
+net-08-bridge                  make a bridge
+net-09-listening               find what port a service listens on
+net-10-unreachable             fix an unreachable network
+nft-01-tables                  list the firewall tables
+nft-02-ruleset                 read the firewall rules
+nft-03-add-table               add a firewall table
+nft-04-delete-table            delete a firewall table
+nft-05-accept-port             allow a port through the firewall
+nft-06-chain                   create an nftables chain
+nft-07-drop-port               drop traffic to a port
+nft-08-set                     block addresses with a set
+nft-09-masquerade              masquerade outgoing traffic
+nft-10-blocked-port            find a firewall rule that blocks a port
+nft-11-conntrack               read the connection tracking limit
+dbus-01-list                   list the services on D-Bus
+dbus-02-property               read a D-Bus property
+dbus-03-call                   call a D-Bus method
+polkit-01-running              check that polkit runs
+polkit-02-actions              list polkit actions
+polkit-03-pkaction             read a polkit action
+polkit-04-rule                 allow an action with a polkit rule
 pam-01-stack                   read a PAM stack
 pam-02-expired                 fix a user who can't log in
 nss-01-getent                  look up a user through NSS
-nss-02-hosts                   fix a name that ignores /etc/hosts
-logind-01-linger               keep a user's services after logout
-sudo-01-rule                   allow one command with sudo
-sudo-02-parse-error            fix a broken sudoers file
-boot-01-default-target         find the default boot target
-boot-02-blame                  find what slows down boot
-boot-03-dependency             start a service whose dependency fails
-fhs-01-tmpfs                   find what lives in RAM
-seccomp-01-mode                check if a process is sandboxed by seccomp
-seccomp-02-sigsys              fix a service killed by its syscall filter
-tmpfiles-01-create             create a runtime folder at boot
+nss-02-lookup-host             look up a host name
+nss-03-nsswitch                read where names are looked up
+nss-04-hosts                   fix a name that ignores /etc/hosts
+logind-01-sessions             list the login sessions
+logind-02-linger               keep a user's services after logout
+sudo-01-list                   see what a user may run with sudo
+sudo-02-as-user                run a command as another user
+sudo-03-wheel                  give a user sudo
+sudo-04-rule                   allow one command with sudo
+sudo-05-parse-error            fix a broken sudoers file
+ltrace-02-getenv               find the variable a program reads
+sysctl-03-persist              keep a kernel setting after reboot
 ```
+
+Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but
+were never booted: their setup or check may still be wrong. Report what breaks.
 
 Either way you are root in `/root`, and the task is shown when you arrive:
 

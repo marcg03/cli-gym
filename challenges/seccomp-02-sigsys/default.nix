@@ -1,6 +1,7 @@
 {
   title = "Fix a service killed by its syscall filter";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

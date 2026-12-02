@@ -1,6 +1,7 @@
 {
   title = "Fix a program denied io_uring";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

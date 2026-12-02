@@ -1,6 +1,7 @@
 {
   title = "Fix a driver missing its firmware";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

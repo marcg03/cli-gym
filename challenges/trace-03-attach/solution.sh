@@ -1,1 +1,0 @@
-echo openat > out.txt

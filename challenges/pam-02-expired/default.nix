@@ -1,6 +1,7 @@
 {
   title = "Fix a user who can't log in";
   difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;
