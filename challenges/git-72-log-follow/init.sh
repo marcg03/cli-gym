@@ -1,0 +1,45 @@
+git init -q -b main
+git config user.name 'Sam Lee'
+git config user.email sam@example.com
+printf '.bash_history\nout.txt\n.gitconfig\n' >> .git/info/exclude
+t=1767600000
+g() { t=$((t + 3600)); GIT_AUTHOR_DATE="@$t +0000" GIT_COMMITTER_DATE="@$t +0000" git "$@"; }
+printf %s '# shop
+' > README.md
+printf %s 'import os
+
+def login(user):
+    return check(user)
+' > app.py
+printf %s '[db]
+host = localhost
+' > config.ini
+git add -A
+g commit -q -m 'Start the project'
+printf %s 'import os
+
+def login(user, timeout=30):
+    return check(user)
+' > app.py
+git add -A
+g commit -q --author='Ana Ruiz <ana@example.com>' -m 'Add a login timeout'
+git mv app.py login.py
+g commit -qm 'Rename app.py to login.py'
+printf %s 'import os
+import time
+
+def login(user, timeout=30):
+    return check(user, timeout)
+' > login.py
+git add -A
+g commit -q --author='Ana Ruiz <ana@example.com>' -m 'Pass the timeout through'
+printf %s 'import os
+import time
+
+def login(user, timeout=30):
+    return check(user, timeout)
+
+# TODO
+' > login.py
+git add -A
+g commit -q -m 'Add a TODO for retries'

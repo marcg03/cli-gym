@@ -1,10 +1,17 @@
 # `nix run .#<id>` for a challenge without a machine: a bubblewrap sandbox that
 # looks like the VM (root in /root, the same tools, the gym command) but starts
-# instantly. Only /nix/store is shared with your computer, read-only. /root and
-# /tmp are empty tmpfs, there is no network, and everything is gone on exit.
+# instantly. Only /nix/store is shared with your computer, read-only. /root, /tmp
+# and the crontab spool /var/spool/cron start empty, there is no network, and
+# everything is gone on exit.
+#
 # With display = true, the challenge also gets your desktop (its Wayland or X11
 # socket), so a program can open a window on it.
-{ pkgs, id, tools, setup, historyNow, display ? false }:
+#
+# With nixStore (the Nix drills), /nix/store is instead a store of its own that
+# Nix can write to: an empty tmpfs that shows only the gym's own store paths
+# (read-only, registered and kept alive by a GC root), so what you build there
+# is a real path under /nix/store, and GC never touches your computer's store.
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, display ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -24,7 +31,8 @@ let
   start = pkgs.writeShellScript "gym-${id}-start" ''
     while :; do
       cd /
-      find /root /tmp -mindepth 1 ! -path '/tmp/.X*' -delete
+      find /root /tmp /var/spool/cron -mindepth 1 ! -path '/tmp/.X*' -delete
+      ${lib.optionalString nixStore "${resetStore}"}
       ${setup}
       cd /root
       gym task
@@ -37,11 +45,30 @@ let
       echo
     done
   '';
+
+  # Empties the Nix drills' store (all but the gym's own paths, bound read-only
+  # by the runner below) and its database, then registers the gym's paths and
+  # roots them so GC keeps them.
+  resetStore = pkgs.writeShellScript "gym-reset-store" ''
+    for p in /nix/store/* /nix/store/.links; do
+      [ -e "$p" ] || [ -L "$p" ] || continue
+      grep -qxF "$p" "$GYM_NIX_CLOSURE/store-paths" && continue
+      chmod -R u+w "$p"; rm -rf "$p"
+    done
+    rm -rf /nix/var/nix
+    nix-store --load-db < "$GYM_NIX_CLOSURE/registration"
+    mkdir -p /nix/var/nix/gcroots
+    for r in $GYM_NIX_ROOTS; do ln -s "$r" "/nix/var/nix/gcroots/gym-''${r#/nix/store/}"; done
+  '';
+
+  # The store paths the sandbox needs, for nixStore.
+  roots = [ start env etc pkgs.bashInteractive pkgs.coreutils pkgs.ncurses ];
+  closure = pkgs.closureInfo { rootPaths = roots; };
 in
 pkgs.writeShellApplication {
   name = id;
   runtimeInputs = [ pkgs.bubblewrap ] ++ lib.optional display pkgs.xauth;
-  text = lib.optionalString display ''
+  text = (if display then ''
     # Your desktop, if there is one: the Wayland socket, and the X11 socket
     # with a copy of your X cookie that works under the sandbox's host name.
     desktop=()
@@ -62,16 +89,32 @@ pkgs.writeShellApplication {
                 --setenv DISPLAY ":$n" --setenv XAUTHORITY /run/gym/Xauthority)
     fi
     [ ''${#desktop[@]} = 0 ] || desktop=(--dir /run/gym --setenv XDG_RUNTIME_DIR /run/gym "''${desktop[@]}")
-  '' + ''
-    ${if display then "" else "desktop=()"}
+  '' else ''
+    desktop=()
+  '') + (if nixStore then ''
+    store=(--tmpfs /nix/store --tmpfs /nix/var)
+    while read -r p; do store+=(--ro-bind "$p" "$p"); done < ${closure}/store-paths
+    # Outside /nix/store, so GC doesn't see it as a path to delete.
+    store+=(--ro-bind ${closure} /nix/var/gym-closure)
+    # After --clearenv, which drops what comes before it.
+    vars=(--setenv GYM_NIX_CLOSURE /nix/var/gym-closure
+      --setenv GYM_NIX_ROOTS ${lib.escapeShellArg (toString roots)}
+      --setenv GYM_NIX_STORE local --setenv GYM_NIX_ROOT /)
+  '' else ''
+    store=(--ro-bind /nix/store /nix/store)
+    vars=()
+  '') + ''
+    # Not exec: the trap above removes the X cookie copy afterwards.
     bwrap \
       --unshare-all --unshare-user --die-with-parent \
       --uid 0 --gid 0 --hostname gym \
-      --ro-bind /nix/store /nix/store \
+      "''${store[@]}" \
       --proc /proc --dev /dev --tmpfs /tmp --tmpfs /root \
+      --dir /var/spool/cron \
       --ro-bind ${etc} /etc \
       --symlink ${pkgs.bashInteractive}/bin/bash /bin/sh \
       --symlink ${pkgs.coreutils}/bin/env /usr/bin/env \
+      --symlink ${pkgs.vim}/bin/vim /usr/bin/vi \
       --chdir /root \
       --clearenv \
       --setenv PATH ${env}/bin \
@@ -79,6 +122,7 @@ pkgs.writeShellApplication {
       --setenv TERM "''${TERM:-xterm}" \
       --setenv TERMINFO_DIRS ${pkgs.ncurses}/share/terminfo \
       --setenv LANG C.UTF-8 \
+      "''${vars[@]}" \
       "''${desktop[@]}" \
       ${start}
   '';

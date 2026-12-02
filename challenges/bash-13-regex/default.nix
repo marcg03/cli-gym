@@ -1,6 +1,6 @@
 {
   title = "Match a pattern and pull out parts";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

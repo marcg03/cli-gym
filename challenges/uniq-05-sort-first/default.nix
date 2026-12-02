@@ -1,6 +1,7 @@
 {
   title = "Sort first, with a pipe";
   difficulty = "easy";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

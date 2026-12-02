@@ -1,6 +1,7 @@
 {
   title = "The disk that will not empty";
-  difficulty = "medium";
+  difficulty = "hard";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

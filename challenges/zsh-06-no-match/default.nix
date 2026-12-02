@@ -1,6 +1,6 @@
 {
   title = "Allow a glob to match nothing";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

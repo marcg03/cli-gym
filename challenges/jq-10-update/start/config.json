@@ -1,0 +1,16 @@
+{
+  "service": {
+    "name": "shop",
+    "port": 8080,
+    "db": {
+      "host": "db.internal",
+      "port": 5432,
+      "user": "app"
+    }
+  },
+  "features": {
+    "search": true,
+    "cart": false
+  },
+  "replicas": 3
+}

@@ -1,7 +1,7 @@
 # Loads every challenges/<id>/ folder and builds, for each one, the playable runner
 # (players), the microVM (vms) and the self-test (tests). See README.md for the
 # challenge format.
-{ lib, pkgs, nixpkgs, microvm, challengeDir }:
+{ lib, pkgs, nixpkgs, microvm, challengeDir, build ? { rev = "unknown"; date = ""; } }:
 let
   ids = lib.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir challengeDir));
   load = id: import (challengeDir + "/${id}");
@@ -16,16 +16,20 @@ let
     lsof psmisc procps file tree gnutar gzip gnupatch zsh
   ];
 
-  # A challenge's own tools on top of the base ones: `tools = pkgs: [ ... ];`.
-  tools = id: baseTools ++ ((load id).tools or (_: [ ])) pkgs;
+  # The tools a challenge adds to the base ones, such as git: tools = p: [ p.git ];
+  tools = c: baseTools ++ (c.tools or (_: [ ])) pkgs;
 
-  # Shell commands that copy a challenge's starting files into the folder dest.
+  # Shell commands that copy a challenge's starting files into the folder dest, then
+  # run its init script there (to build what start can't hold, such as a git repo).
   # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
   copyStart = dest: c: "mkdir -p ${dest}\n" + lib.concatMapStrings (f: ''
     cp --no-preserve=mode ${f} ${dest}/${baseNameOf f}
   '') (c.files or [ ])
   + lib.optionalString (c ? start) ''
     cp -r --no-preserve=mode ${c.start}/. ${dest}/
+  ''
+  + lib.optionalString (c ? init) ''
+    (cd ${dest} && HOME=$PWD bash ${c.init})
   '';
 
   # Bash writes history only on exit. This saves each command to ~/.bash_history as
@@ -61,13 +65,14 @@ let
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
 
-      environment.systemPackages = tools id ++ [ (gym id "poweroff to leave" vmRestart) ];
+      environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ];
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
         wantedBy = [ "multi-user.target" ];
         before = [ "getty.target" ];
         serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
+        path = tools c;
         script = copyStart "/root" c;
       };
     };
@@ -127,7 +132,9 @@ let
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
     display = (load id).display or false;
-    tools = tools id ++ [ (gym id "exit to leave" sandboxRestart) ];
+    tools = tools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
+    # The Nix drills get a writable /nix/store of their own.
+    nixStore = lib.any (t: t.gymNixStore or false) (tools (load id));
     setup = copyStart "/root" (load id);
   };
 
@@ -135,19 +142,32 @@ let
   # self-test, as a plain build step that takes seconds.
   # A challenge with a display is judged by eye, so its self-test only builds its
   # tools, which builds its official solution.
+  # A challenge with cronie also needs a writable /var/spool/cron for crontab, as
+  # in the gym: the test then runs in a bubblewrap sandbox inside the build.
   quickTest = id:
-    let c = load id;
-    in if c.display or false then pkgs.runCommand "test-${id}" { nativeBuildInputs = tools id; } "touch $out"
-    else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools id; } ''
+    let
+      c = load id;
+      cron = lib.any (t: (t.pname or "") == "cronie") (tools c);
+      body = ''
+        export CHALLENGE=${challengeDir + "/${id}"}
+        ${copyStart "root" c}
+        cd root
+        export HOME=$PWD
+        if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
+        bash ${c.solution}
+        ../check
+      '';
+      script = pkgs.writeText "test-${id}.sh" ("set -eu -o pipefail\n" + body);
+    in if c.display or false then pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c; } "touch $out"
+    else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional cron pkgs.bubblewrap; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check
-      export CHALLENGE=${challengeDir + "/${id}"}
-      ${copyStart "root" c}
-      cd root
-      if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
-      bash ${c.solution}
-      ../check
+      ${if cron then ''
+        bwrap --unshare-user --uid 0 --gid 0 --ro-bind /nix /nix --ro-bind /etc /etc \
+          --bind "$PWD" "$PWD" --dev /dev --proc /proc --tmpfs /tmp --dir /var/spool/cron \
+          --chdir "$PWD" -- ${pkgs.bash}/bin/bash ${script}
+      '' else body}
       touch $out
     '';
 
@@ -167,6 +187,18 @@ in
 {
   players = lib.genAttrs ids (id: if needsVm id then vm id else sandbox id);
   vms = lib.genAttrs ids vm;
-  tests = lib.genAttrs ids (id: if needsVm id then test id else quickTest id);
+  # selfTest = false skips a challenge the Nix build sandbox can't run, such as gdb
+  # on a crashing program (it hangs there, but works in the gym's own sandbox).
+  tests = lib.genAttrs (lib.filter (id: (load id).selfTest or true) ids)
+    (id: if needsVm id then test id else quickTest id);
   shell = pkgs.mkShell { packages = [ pkgs.bashInteractive ]; };
+  # nix build .#anki-deck: every drill as an Anki note, in result/cli-gym.apkg.
+  ankiDeck = pkgs.runCommand "cli-gym-anki" {
+    nativeBuildInputs = [ (pkgs.python3.withPackages (p: [ p.genanki p.markdown ])) ];
+    BUILD_REV = build.rev;
+    BUILD_DATE = build.date;
+  } ''
+    mkdir $out
+    python3 ${../anki/gen.py} ${challengeDir} $out/cli-gym.apkg
+  '';
 }

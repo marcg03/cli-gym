@@ -1,6 +1,6 @@
 {
   title = "Go through all keys";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

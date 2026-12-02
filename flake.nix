@@ -13,7 +13,7 @@
     };
   };
 
-  outputs = { nixpkgs, microvm, systems, ... }:
+  outputs = { self, nixpkgs, microvm, systems, ... }:
     let
       forAllSystems = f: nixpkgs.lib.genAttrs (import systems) (system:
         f (import ./lib {
@@ -21,12 +21,19 @@
           inherit nixpkgs microvm;
           pkgs = nixpkgs.legacyPackages.${system};
           challengeDir = ./challenges;
+          # the commit the Anki deck is built from, shown in Anki
+          build = {
+            rev = self.shortRev or self.dirtyShortRev or "unknown";
+            date = with builtins; let d = self.lastModifiedDate or "";
+              in if d == "" then "" else "${substring 0 4 d}-${substring 4 2 d}-${substring 6 2 d}";
+          };
         }));
     in
     {
       # <id>: the sandbox, or the VM if the challenge has a machine. <id>-vm: always the VM.
       packages = forAllSystems (gym:
-        gym.players // nixpkgs.lib.mapAttrs' (id: vm: nixpkgs.lib.nameValuePair "${id}-vm" vm) gym.vms);
+        gym.players // nixpkgs.lib.mapAttrs' (id: vm: nixpkgs.lib.nameValuePair "${id}-vm" vm) gym.vms
+        // { anki-deck = gym.ankiDeck; });
       checks = forAllSystems (gym: gym.tests);
       devShells = forAllSystems (gym: { default = gym.shell; });
     };

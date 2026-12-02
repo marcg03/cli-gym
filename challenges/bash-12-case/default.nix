@@ -1,6 +1,6 @@
 {
   title = "Change the case of a value";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

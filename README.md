@@ -281,17 +281,625 @@ diff-01-lines                  compare two files
 diff-02-unified                compare in unified format
 diff-03-folders                compare two folders
 diff-04-patch                  apply a patch
+ls-01-hidden                   list hidden files too
+ls-02-by-size                  sort by size
+ls-03-reverse                  reverse the order
+ls-04-recursive                list a whole tree
+ls-05-directory                list a folder, not its contents
+ls-06-classify                 mark folders and links
+cp-01-recursive                copy a folder
+cp-02-into-folder              copy several files into a folder
+cp-03-no-clobber               copy without overwriting
+mv-01-into-folder              move files into a folder
+mv-02-no-clobber               move without overwriting
+rm-01-recursive                delete a folder
+rm-02-dash-name                delete a file whose name starts with a dash
+mkdir-01-parents               create nested folders
+touch-01-date                  set a file's time
+truncate-01-empty              empty a file without deleting it
+ln-01-symlink                  make a symbolic link
+ln-02-hard                     make a hard link
+ln-03-readlink                 read where a link points
+ln-04-relative                 make a link that works from its folder
+ln-05-repoint                  point a link somewhere else
+cat-01-number                  number the lines
+cat-02-show-all                show invisible characters
+tac-01-reverse                 print a file backwards
+stat-01-format                 print chosen file details
+file-01-type                   find out what a file is
+du-01-summary                  measure a folder
+du-02-depth                    measure each folder one level down
+df-01-human                    see free disk space
+df-02-type                     find a filesystem's type
+date-01-format                 print the date your way
+date-02-relative               work out a date from today
+date-03-from-epoch             turn a timestamp into a date
+date-04-to-epoch               turn a date into a timestamp
+date-05-many                   convert a list of dates
+path-01-basename               take the file name off a path
+path-02-dirname                take the folder off a path
+path-03-realpath               get a clean absolute path
+seq-01-step                    count in steps
+seq-02-width                   pad numbers to the same width
+seq-03-separator               put numbers on one line
+paste-01-columns               put files side by side
+paste-02-delimiter             join files with a comma
+paste-03-serial                join all lines into one
+comm-01-common                 find the lines two lists share
+comm-02-only-first             find lines only in one list
+echo-01-no-newline             write without a newline
+sum-01-hash                    make checksums
+sum-02-verify                  check files against checksums
+kill-01-signal-names           look up signal names
+sys-01-kernel                  find the kernel version
+sys-02-cpus                    count the CPUs
+sys-03-memory                  see free memory
+svc-06-stop                    stop a service
+svc-07-is-active               ask whether services run
+svc-08-is-enabled              ask whether services start at boot
+svc-09-enable                  start a service at every boot
+svc-10-enable-now              enable and start in one command
+svc-11-disable-now             disable and stop in one command
+svc-12-mask                    forbid a service from starting
+svc-13-unmask                  start a masked service
+svc-14-list-running            list the running services
+svc-15-list-unit-files         list the enabled services
+svc-16-cat                     print a unit file
+svc-17-main-pid                get a service's main PID
+svc-18-daemon-reload           load a changed unit file
+svc-19-drop-in                 change a unit without editing it
+svc-20-reload                  reload a service without restarting it
+svc-21-default-target          find the boot target
+svc-22-dependencies            list what a unit pulls in
+svc-23-kill-signal             send a signal to a service
+svc-24-user-unit               run a service as your own user
+unit-01-write                  write a service unit
+unit-02-install                make a unit enableable
+unit-03-restart                restart a service when it crashes
+unit-04-environment-file       load a service's variables from a file
+unit-05-user                   run a service as another user
+unit-06-oneshot                run a one-time job as a service
+unit-07-after                  start one service after another
+unit-08-verify                 check a unit file for mistakes
+timer-01-list                  list the timers
+timer-02-calendar              read a calendar expression
+timer-03-write                 schedule a job with a timer
+timer-04-run-now               run a timer's job now
+journal-01-messages-only       show only the messages
+journal-02-last-lines          show the last lines
+journal-03-reverse             show the newest first
+journal-04-priority            show only errors
+journal-05-grep                search the messages
+journal-06-kernel              show kernel messages
+journal-07-boots               list the boots
+journal-08-field               filter by a journal field
+journal-09-since               show a time window
+journal-10-follow              follow a log live
+journal-11-disk-usage          see how big the journal is
+journal-12-vacuum              shrink the journal
+sd-01-run                      run a command as a temporary service
+sd-02-run-later                run a command later
+sd-03-blame                    find what slowed the boot
+sd-04-tmpfiles                 create a folder at every boot
+sd-05-hostnamectl              change the hostname
+sd-06-timedatectl              set the time zone
+sd-07-localectl                read the system locale
+sd-08-loginctl                 list login sessions
+git-01-init                    start a repository
+git-02-status-short            see what changed, briefly
+git-03-add-one                 stage one file
+git-04-add-all                 stage everything, deletions too
+git-05-commit                  commit with a message
+git-06-diff                    see unstaged changes
+git-07-diff-staged             see staged changes
+git-08-log-oneline             list commits briefly
+git-09-log-count               show the last few commits
+git-10-log-format              print commits your way
+git-11-log-author              filter commits by author
+git-12-log-grep                search commit messages
+git-13-log-file                list the commits that touched a file
+git-14-log-pickaxe             find when a line appeared
+git-15-range                   list commits on one branch only
+git-16-show-old-file           read a file from an earlier commit
+git-17-show-files              list the files a commit changed
+git-18-blame                   find who last changed a line
+git-19-grep                    search the tracked files
+git-20-rev-parse               get a commit's full hash
+git-21-shortlog                count commits per author
+git-22-restore                 throw away changes to a file
+git-23-unstage                 unstage a file
+git-24-amend                   fix the last commit message
+git-25-reset-soft              undo a commit, keep its changes
+git-26-reset-hard              drop the last commits entirely
+git-27-revert                  undo a pushed commit safely
+git-28-restore-old             bring back an older version of a file
+git-29-reflog                  recover a lost commit
+git-30-clean                   delete untracked files
+git-31-branch-create           create a branch and switch to it
+git-32-branch-list             list the branches
+git-33-branch-merged           list branches already merged
+git-34-branch-delete           delete a merged branch
+git-35-merge                   merge a branch
+git-36-merge-no-ff             always make a merge commit
+git-37-conflict-theirs         settle a conflict with their side
+git-38-rebase                  replay a branch on top of main
+git-39-cherry-pick             copy one commit to this branch
+git-40-stash                   put changes aside
+git-41-stash-untracked         put aside new files too
+git-42-stash-pop               bring changes back
+git-43-ignore                  ignore a kind of file
+git-44-check-ignore            find why a file is ignored
+git-45-rm-cached               stop tracking a file but keep it
+git-46-ls-files                list the tracked files
+git-47-tag                     tag a release
+git-48-alias                   make a git shortcut
+git-49-bisect                  find the commit that broke a test
+git-50-clone                   copy a repository
+git-51-remote-add              connect a remote
+git-52-push-upstream           push a new branch
+git-53-fetch                   see what's new on the server
+git-54-pull-rebase             pull without a merge commit
+gcc-01-output                  compile a program
+gcc-02-compile-only            compile without linking
+gcc-03-several-files           build from several files
+gcc-04-include-path            point gcc at a header folder
+gcc-05-link-library            link a library
+gcc-06-define                  set a macro from the command line
+gcc-07-warnings                turn on warnings
+gcc-08-debug-info              build with debug info
+gcc-09-optimize                build an optimized program
+gcc-10-preprocess              see what the preprocessor makes
+gcc-11-assembly                see the assembly
+gcc-12-sanitizer               catch memory errors at run time
+make-01-target                 run one make target
+make-02-dry-run                see what make would run
+make-03-directory              run make in another folder
+make-04-variable               override a Makefile variable
+make-05-jobs                   build in parallel
+make-06-always                 rebuild everything
+make-07-write-rule             write a rule
+make-08-phony                  fix a target that never runs
+make-09-pattern-rule           build any object file with one rule
+make-10-keep-going             keep building after a failure
+gdb-01-backtrace               find where a program crashes
+gdb-02-break-print             stop at a function and print a value
+gdb-03-args                    debug a program that takes arguments
+strace-01-trace-open           see which files a program opens
+strace-02-follow               trace child processes too
+strace-03-summary              count system calls
+ltrace-01-library-calls        watch a program's library calls
+valgrind-01-leak               find leaked memory
+valgrind-02-invalid            find a bad memory access
+strings-01-find-text           find text inside a program
+strings-02-min-length          show only long strings
+nm-01-defined                  list the functions an object file defines
+nm-02-undefined                list what an object file needs
+readelf-01-header              read a program's ELF header
+readelf-02-needed              list the libraries a program needs
+readelf-03-interpreter         find a program's loader
+readelf-04-sections            list the sections
+objdump-01-disassemble         disassemble a function
+objdump-02-intel               disassemble in Intel syntax
+objdump-03-section             dump one section's bytes
+ldd-01-libraries               see which libraries a program loads
+xxd-01-dump                    look at a file's bytes
+xxd-02-length                  dump only the first bytes
+xxd-03-plain                   get plain hex
+xxd-04-reverse                 turn hex back into bytes
+hexdump-01-canonical           dump bytes with hexdump
+od-01-chars                    show characters and escapes
+asm-01-assemble-link           assemble and link by hand
+asm-02-syscall                 change a system call
+git-55-worktree-add            work on two branches at once
+git-56-worktree-remove         remove a worktree
+git-57-worktree-prune          clean up a worktree deleted by hand
+git-58-shallow-clone           clone only the latest commit
+git-59-unshallow               get the full history of a shallow clone
+git-60-partial-clone           clone history without file contents
+git-61-sparse-checkout         check out only one folder
+git-62-submodule-add           add another repository as a submodule
+git-63-submodule-update        fill in empty submodules
+git-64-subtree                 copy another repository into a folder
+git-65-squash                  squash commits into one
+git-66-reword                  fix an older commit message
+git-67-drop                    remove a commit from the middle
+git-68-fixup-autosquash        fold a fix into an older commit
+git-69-rebase-onto             move a branch to another base
+git-70-range-diff              compare two versions of a branch
+git-71-log-line                follow the history of a function
+git-72-log-follow              follow a file through a rename
+git-73-log-regex               find commits whose changes match a pattern
+git-74-blame-whitespace        blame past a reformat
+git-75-blame-moved             blame code that moved between files
+git-76-ignore-revs-file        always skip formatting commits in blame
+git-77-notes                   attach a note to a commit
+git-78-bundle                  pack a repository into one file
+git-79-format-patch            turn commits into patch files
+git-80-am                      apply emailed patches as commits
+git-81-apply                   apply a diff without committing
+git-82-filter-branch           remove a file from all history
+git-83-replace-graft           cut old history off
+git-84-pre-commit-hook         block a commit with a hook
+git-85-commit-msg-hook         require a ticket in every message
+git-86-hooks-path              use the team's shared hooks
+git-87-eol                     force line endings for some files
+git-88-binary-attr             treat a file type as binary
+git-89-config-origin           find where a setting comes from
+git-90-include-if              use another identity for some folders
+git-91-force-with-lease        overwrite a remote branch safely
+git-92-delete-remote-branch    delete a branch on the server
+git-93-fetch-refspec           fetch a branch into a local branch
+git-94-gc                      pack loose objects
+git-95-fsck-lost               find a dropped stash
+git-96-cat-file                read a raw commit object
+git-97-hash-object             compute a file's object hash
+git-98-ls-tree                 list a commit's files with their hashes
+git-99-update-ref              move a branch with plumbing
+git-100-merge-base             find where two branches split
+git-101-for-each-ref           list refs in your own format
+git-102-count                  count commits
+git-103-detach                 look at an old commit without a branch
+git-104-save-detached-work     rescue commits made on a detached HEAD
+git-105-rerere                 make git remember conflict resolutions
+module-01-declare-option       declare an option
+module-02-default              give an option a default
+module-03-list-merge           add to a list from another module
+module-04-config-section       options and config in one module
+module-05-mkdefault            make a value a default
+module-06-mkforce              force a value
+module-07-mkif                 set a value only on some hosts
+module-08-infinite-recursion   infinite recursion in a module
+module-09-mkmerge              merge a fixed and a conditional part
+module-10-mkbefore             put a list entry first
+module-11-specialargs          pass an extra argument to every module
+module-12-curried              import a module with an argument
+module-13-submodule            declare an option per name
+module-14-enable-option        declare an enable switch
+module-15-type-error           a value of the wrong type
+module-16-missing-import       an import that does not exist
+nixlang-01-or-default          fall back when an attribute is missing
+nixlang-02-inherit-from        take several attributes from a set
+nixlang-03-missing-attribute   an attribute that is not there
+nixlang-04-dynamic-attr        use a variable as an attribute name
+nixlang-05-parse               find a syntax error
+nixlang-06-optionals           add list entries only if
+flake-01-follows               make an input use your nixpkgs
+flake-02-drop-input            drop an input you don't need
+flake-03-eval-attr             read one value from a flake
+overlay-01-add                 add a package with an overlay
+overlay-02-prev                infinite recursion in an overlay
+overlay-03-override            change a package's build options
+nixos-01-eval-option           read a NixOS option's final value
+nixos-02-unfree                allow only some unfree packages
+facter-01-report               use a hardware report
+facter-02-detected             turn off one thing facter detects
+nix-01-eval-file               evaluate a Nix file
+nix-02-eval-json               print a value as JSON
+nix-03-eval-raw                print a string without quotes
+nix-04-apply                   transform a value on the command line
+nix-05-strict                  force a whole value with nix-instantiate
+nix-06-impure-env              read an environment variable
+nix-07-nixpkgs-attr            look up a package attribute
+nix-08-meta                    read a package's description
+nix-09-flake-show              list a flake's outputs
+nix-10-flake-function          call a function from a flake
+nix-11-drv-path                find a package's derivation
+nix-12-derivation-show         read a build recipe
+nix-13-flake-check             find a broken flake output
+nix-14-flake-lock              pin a flake's inputs
+nix-15-flake-update-input      update one input
+nixlang-07-has-attr            test whether an attribute exists
+nixlang-08-update              merge two sets
+nixlang-09-update-shallow      merge nested sets deeply
+nixlang-10-rec                 refer to other attributes of the same set
+nixlang-11-tostring            put a number into a string
+nixlang-12-multiline           write a multi-line string
+nixlang-13-map                 transform each element of a list
+nixlang-14-filter              keep matching elements
+nixlang-15-fold                sum a list
+nixlang-16-attr-names          list a set's keys
+nixlang-17-map-attrs           transform each value of a set
+nixlang-18-list-to-attrs       build a set from a list
+nixlang-19-set-pattern         take named arguments with defaults
+nixlang-20-ellipsis            accept extra arguments
+nixlang-21-with-scope          know which name wins
+nixlang-22-lazy                use a list with a broken element
+nixlang-23-try-eval            catch an evaluation error
+nixlang-24-json                read JSON
+nixlang-25-string-functions    split and join strings
+nixlang-26-filter-attrs        keep only some attributes
+rg-01-search                   search a tree
+rg-02-everything               search hidden and ignored files too
+rg-03-smart-case               ignore case only when the pattern is lowercase
+rg-04-files-with-matches       list only the files that match
+rg-05-type                     search only one language
+rg-06-glob                     search only some paths
+rg-07-only-matching            print only the matched part
+rg-08-context                  show lines around each match
+rg-09-lookaround               match with a lookahead
+rg-10-multiline                match across lines
+rg-11-files                    list the files rg would search
+rg-12-dash-pattern             search for text that starts with a dash
+fd-01-find                     find files by name
+fd-02-extension                find files by extension
+fd-03-type                     find only folders
+fd-04-glob                     match a whole name with a glob
+fd-05-exec                     run a command on each result
+fd-06-exclude                  leave a folder out
+fzf-01-filter                  fuzzy-filter without the interface
+fzf-02-exact                   match exact words
+fzf-03-nth                     match only some columns
+ast-grep-01-find               search code by structure
+ast-grep-02-rewrite            rewrite code by structure
+ast-grep-03-metavar            match repeated code
+jq-01-field                    read a nested field
+jq-02-raw                      print strings without quotes
+jq-03-iterate                  take each element of an array
+jq-04-select                   keep elements that match
+jq-05-map                      build a new array
+jq-06-default                  fill in missing values
+jq-07-arg                      pass a shell value into jq
+jq-08-keys-length              count and list keys
+jq-09-construct                build new objects
+jq-10-update                   change a value in place
+jq-11-del                      remove a field
+jq-12-group                    group and count
+jq-13-csv                      export as CSV
+jq-14-slurp                    combine many JSON documents
+jq-15-to-entries               turn an object into key-value pairs
+jq-16-paths                    find where a value is
+jq-17-reduce                   fold values into one
+jq-18-exit-status              use jq's answer in a shell test
+yq-01-read                     read a value from YAML
+yq-02-to-json                  convert YAML to JSON
+yq-03-in-place                 edit a YAML file in place
+yq-04-documents                pick one document from many
+sqlite-01-tables               list the tables
+sqlite-02-schema               see how a table is defined
+sqlite-03-query-csv            run a query and get CSV
+sqlite-04-join                 join two tables
+sqlite-05-import               load a CSV file into a table
+sqlite-06-query-plan           see whether a query uses an index
+age-01-keygen                  make an age key
+age-02-public-key              get the public key back
+age-03-encrypt                 encrypt a file to a public key
+age-04-decrypt                 decrypt with your key
+age-05-armor                   encrypt to text you can paste
+ssh-to-age-01-recipient        turn an SSH host key into an age key
+ssh-to-age-02-identity         turn an SSH private key into an age identity
+sops-01-decrypt                decrypt a sops file
+sops-02-key-file               point sops at a key file
+sops-03-extract                decrypt one value
+sops-04-encrypt                encrypt a new secret
+sops-05-no-matching-rule       no matching creation rules
+sops-06-updatekeys             let a new host decrypt old secrets
+sops-07-set                    change one value without an editor
+sops-08-ssh-host-key           decrypt as the host, with its SSH key
+gpg-01-gen-key                 make a GPG key in one command
+gpg-02-import                  import someone's public key
+gpg-03-fingerprint             get a key's fingerprint for scripts
+gpg-04-encrypt                 encrypt a file for someone
+gpg-05-untrusted               there is no assurance this key belongs to the named user
+gpg-06-decrypt                 decrypt a file sent to you
+gpg-07-sign                    sign a file
+gpg-08-verify                  check which download was tampered with
+gpg-09-export                  export your public key
+gpg-10-symmetric               encrypt with a passphrase only
+pass-01-init                   start a password store
+pass-02-insert                 save a password without a prompt
+pass-03-generate               generate a password
+pass-04-multiline              store a password with extra lines
+pass-05-store-dir              use a store in another folder
+pass-06-grep                   search inside encrypted entries
+pass-07-otp                    keep a 2FA secret in pass
+direnv-01-allow                a blocked .envrc
+direnv-02-export               set a variable for one folder
+direnv-03-path-add             put a project's scripts on PATH
+direnv-04-dotenv               load a .env file
+py-01-one-liner                run Python from the command line
+py-02-json-tool                pretty-print JSON with Python
+py-03-venv                     create a virtual environment
+py-04-syntax-check             check a file's syntax without running it
+py-05-pythonpath               import a module from another folder
+py-06-optimize                 run without assertions
+py-07-unittest                 run the tests
+py-08-profile                  find where a program spends its time
+py-09-main-guard               stop a module from running on import
+py-10-counter                  count the most common items
+py-11-csv                      read CSV with quoted commas
+py-12-argparse                 read command-line options
+py-13-groupby                  group consecutive items
+py-14-mutable-default          fix a shared default list
+py-15-late-binding             fix closures made in a loop
+py-16-rounding                 round money correctly
+py-17-pathlib                  walk files with pathlib
+py-18-subprocess               run a command and use its output
+ps-01-pgrep                    find a process by its command line
+ps-02-pkill-exact              kill processes by exact name
+ps-03-columns                  choose ps columns
+ps-04-sort-mem                 find the process using the most memory
+ps-05-parent                   find a process's parent
+ps-06-zombie                   find who leaves a zombie
+ps-07-elapsed                  see how long a process has run
+ulimit-01-open-files           read the open-file limit
+ulimit-02-hard                 read the hard limit
+ulimit-03-subshell             limit one command only
+sysctl-01-read                 read a kernel setting
+findmnt-01-type                find a mount's filesystem type
+findmnt-02-target              find which mount holds a path
+findmnt-03-options             check whether a mount is read-only
+vmstat-01-sample               watch memory and CPU over time
+top-01-batch                   take a snapshot with top
+dmesg-01-level                 show only kernel warnings and errors
+dmesg-02-oom                   spot a killed process in the kernel log
+sysctl-02-write                change a kernel setting now
+free-01-total                  read total memory
+lsblk-01-disks                 list block devices
+ssh-01-keygen                  create an SSH key
+ssh-02-fingerprint             show a key's fingerprint
+ssh-03-pubkey                  rebuild a lost public key
+ssh-04-passphrase              change a key's passphrase
+ssh-05-known-hosts             forget a changed host key
+ssh-06-first-match             find which config value wins
+ssh-07-host-alias              add a host alias
+ssh-08-proxyjump               reach a host through a bastion
+ssh-09-permissions             fix permissions ssh rejects
+ssh-10-agent                   load a key into an agent
+ssh-11-sign-cert               sign a user certificate
+ssh-12-read-cert               read a certificate
+ssh-13-restrict-key            restrict an authorized key
+rsync-01-trailing-slash        copy a folder's contents
+rsync-02-delete                mirror a folder
+rsync-03-exclude               leave files out of a copy
+rsync-04-only-md               copy only some files
+rsync-05-checksum              copy files rsync thinks are unchanged
+rsync-06-dry-run               preview what rsync would change
+tmux-01-detached               start a session in the background
+tmux-02-send-keys              type into a session from a script
+tmux-03-capture                read what a pane shows
+tmux-04-windows-panes          lay out windows and panes
+tmux-05-format                 list sessions in a script-friendly way
+tmux-06-kill-session           close one session
+tmux-07-option                 change an option on a running server
+openssl-01-digest              hash a file
+openssl-02-genkey              generate a private key
+openssl-03-self-signed         make a self-signed certificate
+openssl-04-expiry              read when a certificate expires
+openssl-05-san                 read a certificate's names
+openssl-06-verify              find the certificate a CA signed
+openssl-07-key-match           find the key for a certificate
+openssl-08-decrypt             decrypt a file with a password
+openssl-09-csr                 create a signing request
+openssl-10-der                 convert a certificate to DER
+timeout-01-status              stop a command that hangs
+timeout-02-kill                stop a command that ignores TERM
+flock-01-nonblock              skip a job that is already running
+parallel-01-basic              run a command on many files at once
+parallel-02-keep-order         keep output in input order
+parallel-03-replace            build names from each argument
+parallel-04-combine            run every combination
+hyperfine-01-compare           compare two commands' speed
+hyperfine-02-runs              set warmup and run counts
+hyperfine-03-scan              benchmark across parameter values
+watch-01-diff                  watch a command's output change
+watch-02-until-change          wait until something changes
+entr-01-rerun                  rerun a build when files change
+entr-02-restart                restart a server when code changes
+cron-01-weekdays               schedule a job on weekdays
+cron-02-step                   run a job every 15 minutes
+cron-03-percent                fix a crontab line that breaks on %
+cron-04-dom-dow                understand day of month plus day of week
+gdb-04-frame                   inspect a caller's variables
+gdb-05-condition               stop only when a condition holds
+gdb-06-watch                   find what changes a variable
+gdb-07-finish                  get a function's return value
+gdb-08-examine                 read a string from memory
+gdb-09-array                   print a heap array
+gdb-10-core                    read a core dump
+gdb-11-attach                  change a running program's variable
+gdb-12-dprintf                 log every call without stopping
+gdb-13-sizeof                  check a struct's real layout
+strace-04-attach               trace a running process
+strace-05-strsize              see a whole string strace cuts short
+strace-06-fd-paths             see which file a write goes to
+strace-07-inject               test how a program handles a full disk
+perf-01-stat                   count events for a command
+perf-02-record                 find the hot function
+perf-03-repeat                 measure run-to-run variation
+gcc-13-static-lib              build and use a static library
+gcc-14-shared-lib              build and use a shared library
+gcc-15-rpath                   make a program find its library
+gcc-16-link-order              fix a link that misses a symbol
+gcc-17-predefined              list the compiler's built-in macros
+make-11-header-deps            rebuild when a header changes
+make-12-simple-var             capture a variable's value now
+make-13-one-shell              fix a recipe that loses its cd
+make-14-dollar                 use a shell variable in a recipe
+make-15-order-only             stop a folder from forcing rebuilds
+readelf-05-runpath             read where a program looks for libraries
+readelf-06-build-id            read a binary's build ID
+patchelf-01-rpath              point a binary at its libraries
+patchelf-02-interpreter        run a binary built for another distribution
+nm-03-dynamic                  list what a shared library exports
+cxxfilt-01-demangle            read C++ symbol names
+addr2line-01-line              turn an address into a source line
+size-01-sections               read a program's section sizes
+objcopy-01-split-debug         ship a binary without its debug info
+ld-01-preload                  override a library function
+objdump-04-function            disassemble one function
+ssh-14-remote-command          run a command on a server
+ssh-15-local-forward           reach a server-only port through a tunnel
+ssh-16-remote-forward          expose a local port on a server
+ssh-17-socks                   browse through a server with a SOCKS proxy
+ssh-18-agent-forward           use your keys from a server
+ssh-19-multiplex               share one connection between sessions
+ssh-20-cert-login              log in with a certificate
+ssh-21-sshd-config             read the server's effective config
+ssh-22-scp-port                copy files over a non-default port
+ssh-23-rsync-port              sync over ssh on another port
+tmux-08-start-dir              start a session in a folder
+tmux-09-pipe-pane              log a pane's output to a file
+tmux-10-wait-for               wait for a command in another session
+tmux-11-layout                 tile a window's panes
+tmux-12-sync-panes             type into every pane at once
+tmux-13-respawn                restart a pane's command
+tmux-14-current-command        see what runs in each window
+tmux-15-attach-or-create       attach to a session, creating it if needed
+bash-22-case                   change a variable's case
+bash-23-nullglob               handle a glob that matches nothing
+bash-24-globstar               match files at any depth with a glob
+bash-25-extglob                delete all files but some
+bash-26-last-line              read a last line without a newline
+bash-27-pipe-subshell          keep a variable set inside a loop
+bash-28-pipestatus             get the status of one command in a pipe
+bash-29-local-status           catch a failure hidden by local
+bash-30-nameref                set a variable by its name
+bash-31-wait-status            collect background jobs' statuses
+bash-32-double-bracket         test a pattern on a name with spaces
+bash-33-bases                  do arithmetic in other bases
+bash-34-indirect               read a variable whose name is in another
+bash-35-exec-redirect          send a whole script's output to a log
+bash-36-xtrace                 find the line where a script fails
+bash-37-shellcheck             lint a script
+bash-38-read-array             split a line into an array
+bash-39-printf-q               quote a string for reuse in a command
+find-14-mtime                  find files older than some days
+find-15-newer                  find files changed after another
+find-16-perm                   find world-writable files
+find-17-prune                  skip folders while searching
+find-18-exec-plus              run a command once for many files
+find-19-broken-links           find broken symlinks
+find-20-samefile               find all hard links to a file
+find-21-regex                  match whole paths with a regex
+find-22-size-round             find files under a size
+find-23-or-exec                combine OR with an action
+find-24-mindepth               list a folder's direct entries
+jq-19-argjson                  pass a number into jq
+jq-20-test                     filter with a regex
+jq-21-capture                  extract named parts of strings
+jq-22-recursive                find a key at any depth
+jq-23-inputs                   sum over a stream of JSON lines
+jq-24-sort-keys                sort by several keys
+jq-25-try                      keep going past bad values
+jq-26-env                      read an environment variable in jq
+jq-27-with-entries             rename every key
+jq-28-tsv-dates                format dates and tab-separated output
+jq-29-all                      test every element of an array
+jq-30-walk                     change values at every depth
+rg-13-fixed                    search for a literal string
+rg-14-replace                  print a captured group
+rg-15-count-matches            count matches, not lines
 ```
 
-Graphics drills (prototype) open windows on your desktop, with OpenGL from Mesa's
+Graphics drills open windows on your desktop, with OpenGL from Mesa's
 llvmpipe on the CPU, so there is no GPU to set up. Start them from a terminal on
 your desktop: the sandbox passes your Wayland or X11 display through for these
 drills (the VM has none). `play ./main` or `play shader.frag` runs yours.
 
 Each drill has an official solution: `play --solution` runs it, `solution` prints
 its code. `gym check` builds yours and runs it next to the official one in two
-windows; you judge whether yours does the same. Their self-test only builds the official
-solution.
+windows; you judge whether yours does the same. Their self-test only builds the
+official solution.
 
 ```
 raylib-01-rectangle            draw a rectangle
@@ -344,14 +952,17 @@ challenges/<id>/
 {
   title = "Moving day for the database";
   difficulty = "easy";            # easy, medium or hard
+  kind = "react";                 # optional: remember (default, one flag or option) or react (a gotcha or symptom)
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;
   solution = ./solution.sh;
   files = [ ./app.conf ];         # optional: copied into /root at boot
   start = ./start;                # optional: a folder copied into /root at boot
+  init = ./init.sh;               # optional: run in /root after the copy, e.g. to build a git repo
+  tools = p: [ p.git ];           # optional: tools added to the base ones
+  selfTest = false;               # optional: skip the self-test (only when Nix's build sandbox can't run it)
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
-  tools = pkgs: [ pkgs.jq ];      # optional: extra tools, in the sandbox and the VM
   display = true;                 # optional: the sandbox gets your desktop, for windows;
                                   # the self-test then only builds the tools
 }
@@ -387,8 +998,20 @@ FAIL (check exited 1)
 Drills, which ask for an exact output, can share `lib/drill-check.sh` as their check
 (`check = ../../lib/drill-check.sh;`). It runs `solution.sh` on a fresh copy of
 `start/` and compares every file there with the player's file of the same name in
-`/root`. A file of `start/` that the solution deletes must be gone too. If the drill
+`/root`. A file of `start/` that the solution deletes must be gone too. Files inside
+`.git` folders are not compared. If the drill
 folder has a file named `unordered`, lines are compared in any order.
+
+The Nix drills share `lib/nix-check.sh` instead. It runs `solution.sh` on a fresh
+copy of `start/`, then evaluates the drill's `probe.nix` (a function of a folder's
+path) on that copy and on `/root`; the same value means solved, however it is
+written. They get Nix with `tools = p: [ (import ../../lib/nix.nix p) ];`, which
+works offline in the sandbox: flakes on, `<nixpkgs>` set to the gym's nixpkgs, and
+a throwaway store under `/tmp`.
+
+The sops drills share `lib/sops-check.sh`: the drill lists in `encrypted` the files
+that must end up encrypted, and holds in `keys/` the age key of each host that must
+be able to decrypt them to the same content as the reference solution.
 
 ### The answer
 
@@ -417,6 +1040,9 @@ lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
 lib/drill-check.sh the check shared by the drills
+lib/nix-check.sh   the check shared by the Nix drills
+lib/nix.nix        Nix for the Nix drills, offline
+lib/sops-check.sh  the check shared by the sops drills
 lib/graphics/      play, the official solution and the check for the graphics drills
 challenges/<id>/   one folder per challenge
 ```

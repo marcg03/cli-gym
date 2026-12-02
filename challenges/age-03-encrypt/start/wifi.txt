@@ -1,0 +1,2 @@
+wifi: home
+psk: correct-horse-battery-staple
