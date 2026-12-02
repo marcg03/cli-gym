@@ -285,21 +285,25 @@ diff-04-patch                  apply a patch
 
 Graphics drills (prototype) render headless on the CPU: Xvfb as the screen and
 Mesa's llvmpipe for OpenGL, so no GPU or display is needed. `render ./main` or
-`render shader.frag` shows the window in the terminal, and the check compares it
-with the reference picture, with a small tolerance. A shader that uses `time` is
-compared at each moment listed in the drill's `times` file.
+`render shader.frag` shows frames 5, 137 and 555 in the terminal (`render ./main 0 60`
+shows the frames you name). The clock is fake, so every run is the same: frame n
+is at n / 50 seconds, for `GetTime`, `GetFrameTime` and a shader's `time`. The check
+compares those three frames with the reference solution's, with a small tolerance.
 
 ```
 raylib-01-rectangle            draw a rectangle
 raylib-02-circle               draw a circle
 raylib-03-color                use your own color
 raylib-04-texture              draw a picture
+raylib-05-move                 move at a steady speed
+raylib-06-bounce               bounce off the edges
 glsl-01-solid-color            paint one color
 glsl-02-gradient               fade across the window
 glsl-03-circle                 draw a circle
 glsl-04-time                   animate with time
 glsl-05-vec4                   fix a vector size
 glsl-06-mix                    blend two colors
+glsl-07-orbit                  move a shape in a circle
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:

@@ -11,8 +11,13 @@ let
     PKG_CONFIG_PATH=${pkgs.raylib}/lib/pkgconfig exec ${pkgs.pkg-config}/bin/pkg-config "$@"
   '';
 
-  # Draws a fragment shader over a 256x256 window. The shader gets the window
-  # size as `uniform vec2 resolution`.
+  # The fake clock loaded into every rendered program. See clock.c.
+  clock = pkgs.runCommandCC "render-clock" { buildInputs = [ pkgs.raylib ]; } ''
+    mkdir -p $out/lib
+    cc -shared -fPIC ${./clock.c} -lraylib -o $out/lib/clock.so
+  '';
+
+  # Draws a fragment shader over a 256x256 window. See shader-view.c.
   shaderView = pkgs.runCommandCC "shader-view" { buildInputs = [ pkgs.raylib ]; } ''
     mkdir -p $out/bin
     cc ${./shader-view.c} -lraylib -o $out/bin/shader-view
@@ -20,7 +25,7 @@ let
 
   render = pkgs.writeShellApplication {
     name = "render";
-    runtimeInputs = with pkgs; [ coreutils gnugrep gawk diffutils xorg-server xwininfo imagemagick chafa glslang shaderView ];
+    runtimeInputs = with pkgs; [ coreutils gnugrep gawk xorg-server imagemagick chafa glslang shaderView ];
     checkPhase = "";
     runtimeEnv = {
       # Software OpenGL: Mesa's llvmpipe, for Xvfb and for the program.
@@ -28,6 +33,7 @@ let
       LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
       __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";
       GYM_GL_LIBS = "${pkgs.mesa}/lib";
+      GYM_CLOCK = "${clock}/lib/clock.so";
     };
     text = builtins.readFile ./render.sh;
   };
