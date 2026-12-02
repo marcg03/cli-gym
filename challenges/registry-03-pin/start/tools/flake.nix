@@ -1,0 +1,6 @@
+{
+  outputs = { self }: {
+    answer = 42;
+    version = "1.0";
+  };
+}
