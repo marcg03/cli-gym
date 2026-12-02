@@ -6,9 +6,21 @@ let
   ids = lib.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir challengeDir));
   load = id: import (challengeDir + "/${id}");
 
-  # A challenge with a machine needs a real system, so it runs in the microVM.
+  # A challenge with a machine or disks needs a real system, so it runs in the microVM.
   # One with only files and start runs in the instant sandbox.
-  needsVm = id: (load id) ? machine;
+  needsVm = id: let c = load id; in c ? machine || c ? disks;
+
+  # Blank disks: `disks = [ 512 512 ];` attaches /dev/vda, /dev/vdb... of that many MiB.
+  # They are new and empty on every boot, so gym restart starts over from blank disks.
+  disks = c: c.disks or [ ];
+  letter = i: builtins.elemAt lib.strings.lowerChars i;
+  # Storage needs more memory: LUKS alone takes a few hundred MiB to open a volume.
+  mem = c: if disks c == [ ] then 512 else 1024;
+
+  # The usual storage tools, for challenges with disks. LVM comes with NixOS.
+  storageTools = with pkgs; [
+    parted gptfdisk cryptsetup mdadm e2fsprogs xfsprogs btrfs-progs dosfstools
+  ];
 
   # Tools you would find on a typical server, so a missing command is never the puzzle.
   baseTools = with pkgs; [
@@ -65,7 +77,14 @@ let
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
 
-      environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ];
+      environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ]
+        ++ lib.optionals (disks c != [ ]) storageTools;
+
+      # mdadm's udev rules create /dev/md* nodes: without them, mdadm --create fails.
+      boot.swraid = lib.mkIf (disks c != [ ]) {
+        enable = true;
+        mdadmConf = "MAILADDR root";
+      };
 
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
@@ -90,6 +109,7 @@ let
   # boots it again, fresh, after gym restart.
   vm = id:
     let
+      c = load id;
       runner = (nixpkgs.lib.nixosSystem {
         system = pkgs.stdenv.hostPlatform.system;
         modules = [
@@ -98,10 +118,17 @@ let
           {
             microvm = {
               hypervisor = "qemu";
-              mem = 512;
+              mem = mem c;
               vcpu = 1;
               interfaces = [ ];
               socket = null;
+              # Images in the launcher's folder, which it fills with blank ones before each boot.
+              volumes = lib.imap0 (i: size: {
+                image = "disk-${letter i}.img";
+                inherit size;
+                autoCreate = false;
+                mountPoint = null;
+              }) (disks c);
               shares = [{ proto = "9p"; tag = "ro-store"; source = "/nix/store"; mountPoint = "/nix/.ro-store"; }];
               qemu.extraArgs = lib.optionals pkgs.stdenv.hostPlatform.isx86
                 [ "-device" "isa-debug-exit,iobase=0xf4,iosize=0x04" ];
@@ -109,10 +136,20 @@ let
           }
         ];
       }).config.microvm.declaredRunner;
+      blankDisks = lib.concatImapStringsSep "\n" (i: size:
+        let img = "disk-${letter (i - 1)}.img";
+        in "  rm -f ${img}; truncate -s ${toString size}M ${img}") (disks c);
     in pkgs.writeShellApplication {
       name = id;
-      text = ''
+      runtimeInputs = [ pkgs.coreutils ];
+      # With disks, qemu runs in a temporary folder that holds their images.
+      text = lib.optionalString (disks c != [ ]) ''
+        dir=$(mktemp -d)
+        trap 'rm -rf "$dir"' EXIT
+        cd "$dir"
+      '' + ''
         while :; do
+        ${blankDisks}
           rc=0
           ${runner}/bin/microvm-run || rc=$?
           [ "$rc" = 3 ] || exit "$rc"
@@ -175,9 +212,17 @@ let
   # and passes after the solution.
   test = id: pkgs.testers.runNixOSTest {
     name = id;
-    nodes.machine.imports = [ (guest id) ];
+    nodes.machine = {
+      imports = [ (guest id) ];
+      virtualisation = lib.optionalAttrs (disks (load id) != [ ]) {
+        # No root disk, so the blank disks are /dev/vda, /dev/vdb... as in the microVM.
+        diskImage = null;
+        emptyDiskImages = disks (load id);
+        memorySize = mem (load id);
+      };
+    };
     testScript = ''
-      machine.wait_for_unit("gym-setup.service")
+      machine.wait_for_unit("multi-user.target")
       print(machine.fail("gym check"))
       machine.succeed("cd /root && bash ${(load id).solution}")
       print(machine.succeed("gym check"))
@@ -199,6 +244,6 @@ in
     BUILD_DATE = build.date;
   } ''
     mkdir $out
-    python3 ${../anki/gen.py} ${challengeDir} $out/cli-gym.apkg
+    python3 ${../anki}/gen.py ${challengeDir} $out/cli-gym.apkg
   '';
 }

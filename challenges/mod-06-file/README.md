@@ -1,0 +1,13 @@
+# Answer: Find a module's file
+
+```sh
+modinfo dummy          # everything: filename, description, depends, parameters
+modinfo -n dummy       # only the file name
+```
+
+- Modules are files under `/lib/modules/$(uname -r)/kernel/`, often compressed
+  (`.ko.xz`).
+- `modinfo -F field` prints one field, such as `depends` or `license`.
+- `modinfo -p` lists the parameters.
+
+**Remember:** `modinfo -n name` gives the file.
