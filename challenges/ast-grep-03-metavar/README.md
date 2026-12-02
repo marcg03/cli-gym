@@ -1,7 +1,7 @@
 # Answer: Match repeated code
 
 ```sh
-ast-grep run -p '$A === $A' -l js checks.js
+ast-grep run -p '$A === $A' -l js checks.js > out.txt
 ```
 
 - A metavariable used twice must match the same code both times: here a

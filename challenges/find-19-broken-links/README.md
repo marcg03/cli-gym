@@ -1,7 +1,7 @@
 # Answer: Find broken symlinks
 
 ```sh
-find deploy -xtype l
+find deploy -xtype l > out.txt
 ```
 
 - `-type l` matches every symlink. `-xtype l` checks the type *after*

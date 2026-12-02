@@ -1,7 +1,7 @@
 # Answer: List only the files that match
 
 ```sh
-rg -l -F console.log
+rg -l -F console.log > out.txt
 ```
 
 - `-l` lists matching files, `--files-without-match` the others, `-c` counts

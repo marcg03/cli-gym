@@ -1,7 +1,7 @@
 # Answer: Search a tree
 
 ```sh
-rg -n TODO
+rg -n TODO > out.txt
 ```
 
 - `rg PATTERN [PATH]` searches recursively by default, with line numbers on a

@@ -1,7 +1,7 @@
 # Answer: Keep going past bad values
 
 ```sh
-jq -r '.[] | try (.raw | fromjson | .v) catch "bad"' batch.json
+jq -r '.[] | try (.raw | fromjson | .v) catch "bad"' batch.json > out.txt
 ```
 
 - An error stops jq for that input. `try EXPR catch VALUE` replaces it;

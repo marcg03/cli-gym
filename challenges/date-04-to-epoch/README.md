@@ -1,6 +1,7 @@
 # Answer: Turn a date into a timestamp
 
 ```sh
+date -d "$(cat when.txt)" +%s > out.txt
 date -d '2031-05-17 08:30 UTC' +%s
 ```
 

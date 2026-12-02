@@ -1,7 +1,7 @@
 # Answer: Find what listens on a port
 
 ```sh
-ss -ltnp
+ss -ltnpH 'sport = :8080' | sed 's/.*(("\([^"]*\)".*/\1/' > out.txt
 ```
 
 - `ss` lists sockets: `-l` listening, `-t` TCP, `-n` numbers instead of names,

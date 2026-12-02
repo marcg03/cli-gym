@@ -1,7 +1,7 @@
 # Answer: Change a variable's case
 
 ```sh
-n=$(cat name.txt); echo "${n^^}"
+n=$(cat name.txt); echo "${n^^}" > out.txt
 ```
 
 - `${v^^}` upper case, `${v,,}` lower case, `${v^}` first letter only. `declare

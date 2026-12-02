@@ -1,6 +1,7 @@
 # Answer: List the libraries a program needs
 
 ```sh
+readelf -d agent | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p' > out.txt
 readelf -d agent | grep NEEDED
 ```
 

@@ -1,7 +1,7 @@
 # Answer: Look up a host name
 
 ```sh
-getent hosts cache.internal     # 10.4.0.9  cache.internal
+getent hosts cache.internal | awk '{ print $1 }' > out.txt
 getent ahosts example.org       # every address, IPv4 and IPv6
 ```
 

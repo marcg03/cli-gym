@@ -2,7 +2,7 @@
 
 ```sh
 udevadm info /dev/vda                                  # all of them, E: lines
-udevadm info -q property --property=ID_PATH --value /dev/vda
+udevadm info -q property --property=ID_PATH --value /dev/vda > out.txt
 ```
 
 - udev attaches properties to every device: its path, serial, filesystem UUID...

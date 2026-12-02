@@ -1,7 +1,7 @@
 # Answer: Count commits
 
 ```sh
-git rev-list --count main..feature
+git rev-list --count main..feature > out.txt
 ```
 
 - `rev-list` prints commit hashes for a range, `--count` just the number. Also

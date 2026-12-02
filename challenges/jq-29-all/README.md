@@ -1,7 +1,7 @@
 # Answer: Test every element of an array
 
 ```sh
-jq -r '.[] | select(all(.checks[]; .ok)) | .id' tickets.json
+jq -r '.[] | select(all(.checks[]; .ok)) | .id' tickets.json > out.txt
 ```
 
 - `all(gen; cond)` and `any(gen; cond)`. Like in logic, `all` of an empty list

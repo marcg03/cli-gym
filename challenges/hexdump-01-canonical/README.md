@@ -1,7 +1,7 @@
 # Answer: Dump bytes with hexdump
 
 ```sh
-hexdump -C blob.bin
+hexdump -C blob.bin > out.txt
 ```
 
 - Without `-C`, hexdump prints 16-bit words in the machine's byte order, which

@@ -1,6 +1,7 @@
 # Answer: Read a polkit action
 
 ```sh
+pkaction --verbose --action-id org.freedesktop.systemd1.manage-units | awk -F': *' '/implicit active/ { print $2 }' > out.txt
 pkaction | grep systemd1
 pkaction --verbose --action-id org.freedesktop.systemd1.manage-units
 #   implicit any:      auth_admin

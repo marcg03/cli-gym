@@ -1,6 +1,7 @@
 # Answer: See how much of a file is cached
 
 ```sh
+fincore -nbo RES /data/big | tr -d ' ' > out.txt
 fincore /data/big           # RES 24M  PAGES 6144  SIZE 64M
 fincore -b /data/big        # in bytes
 ```

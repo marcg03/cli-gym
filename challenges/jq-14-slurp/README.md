@@ -1,7 +1,7 @@
 # Answer: Combine many JSON documents
 
 ```sh
-jq -s 'map(.bytes) | add' events.jsonl
+jq -s 'map(.bytes) | add' events.jsonl > out.txt
 ```
 
 - jq runs the filter once per input document. `-s` (slurp) reads them all into

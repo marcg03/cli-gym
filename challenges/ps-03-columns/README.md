@@ -1,7 +1,7 @@
 # Answer: Choose ps columns
 
 ```sh
-ps -eo pid=,ppid=,comm=
+ps -eo pid=,ppid=,comm= > out.txt
 ```
 
 - `-e` all processes, `-o` picks columns: `pid`, `ppid`, `user`, `comm` (name),

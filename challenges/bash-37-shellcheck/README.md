@@ -1,6 +1,7 @@
 # Answer: Lint a script
 
 ```sh
+shellcheck -f gcc deploy.sh | grep -o 'SC[0-9]*' | sort -u > out.txt
 shellcheck deploy.sh
 shellcheck -f gcc deploy.sh       # one line per warning
 ```

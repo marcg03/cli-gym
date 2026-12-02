@@ -1,7 +1,7 @@
 # Answer: See which files a program opens
 
 ```sh
-strace -e trace=openat ./orbit
+strace -e trace=openat ./orbit 2>&1 | grep -o '"/etc/orbit[^"]*"' | tr -d '"' > out.txt
 ```
 
 - strace prints every system call with its arguments and result: here

@@ -1,7 +1,7 @@
 # Answer: Find a package's derivation
 
 ```sh
-nix eval --raw .#packages.x86_64-linux.default.drvPath
+nix eval --raw .#packages.x86_64-linux.default.drvPath > out.txt
 ```
 
 - A derivation is a build recipe. `drvPath` is the `.drv` file in the store,

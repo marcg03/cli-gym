@@ -1,6 +1,7 @@
 # Answer: List the compiler's built-in macros
 
 ```sh
+gcc -dM -E - < /dev/null | awk '$2 == "__SIZEOF_LONG__" {print $3}' > out.txt
 gcc -dM -E - < /dev/null | sort
 ```
 

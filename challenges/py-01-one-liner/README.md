@@ -1,6 +1,7 @@
 # Answer: Run Python from the command line
 
 ```sh
+python3 -c 'import sys; print(sum(int(l) for l in open("nums.txt")))' > out.txt
 python3 -c 'print(sum(int(l) for l in open("nums.txt")))'
 ```
 

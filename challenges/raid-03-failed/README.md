@@ -1,6 +1,7 @@
 # Answer: Find the failed disk of an array
 
 ```sh
+mdadm --detail /dev/md0 | awk '/faulty/ { print $NF }' > out.txt
 cat /proc/mdstat          # md0 : active raid1 vdb[1](F) vda[0] ... [U_]
 mdadm --detail /dev/md0   # State : clean, degraded ... faulty /dev/vdb
 ```

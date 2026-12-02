@@ -1,7 +1,7 @@
 # Answer: Disassemble a function
 
 ```sh
-objdump -d --disassemble=twice add.o
+objdump -d --disassemble=twice add.o > out.txt
 ```
 
 - `-d` disassembles the code sections; `--disassemble=NAME` only that symbol.

@@ -3,6 +3,7 @@
 ```sh
 bpftrace -e 'tracepoint:syscalls:sys_enter_openat
   /str(args.filename) == "/etc/gym/token"/ { printf("%d %s\n", pid, comm); }'
+echo <PID> > out.txt      # the PID it prints
 ```
 
 - `lsof` only sees files open right now, and this one is open for a moment.

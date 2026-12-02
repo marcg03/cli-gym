@@ -4,6 +4,7 @@
 nix derivation show -f old.nix app > old.json
 nix derivation show -f pkgs.nix app > new.json
 diff old.json new.json      # look at inputDrvs
+echo libpng-1.6 > out.txt
 ```
 
 - A store path is a hash of the whole recipe, inputs included. The diff shows

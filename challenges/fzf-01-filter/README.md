@@ -1,7 +1,7 @@
 # Answer: Fuzzy-filter without the interface
 
 ```sh
-fzf --filter srvjs < files.txt
+fzf --filter srvjs < files.txt > out.txt
 ```
 
 - `--filter` (`-f`) prints the matches, best first, and exits: fzf in scripts.

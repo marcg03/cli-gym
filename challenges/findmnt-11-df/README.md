@@ -1,7 +1,7 @@
 # Answer: See a mount's size, like df
 
 ```sh
-findmnt -D               # like df: SOURCE FSTYPE SIZE USED AVAIL USE% TARGET
+findmnt -D -n -o SIZE /scratch > out.txt
 findmnt -D /scratch
 findmnt -Db -no AVAIL /persist      # bytes, for scripts
 ```

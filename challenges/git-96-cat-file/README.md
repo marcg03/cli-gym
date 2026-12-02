@@ -1,7 +1,7 @@
 # Answer: Read a raw commit object
 
 ```sh
-git cat-file -p HEAD
+git cat-file -p HEAD > out.txt
 ```
 
 - Everything is an object: blob (file), tree (folder), commit, tag. `-t` prints

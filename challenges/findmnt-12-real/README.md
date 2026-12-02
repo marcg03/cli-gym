@@ -1,6 +1,7 @@
 # Answer: Hide the pseudo filesystems
 
 ```sh
+findmnt -rn --real -o TARGET > out.txt
 findmnt --real        # filesystems on a device
 findmnt --pseudo      # proc, sysfs, cgroup2, tmpfs, devpts...: kept in memory
 ```

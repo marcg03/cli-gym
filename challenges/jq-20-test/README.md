@@ -1,7 +1,7 @@
 # Answer: Filter with a regex
 
 ```sh
-jq -r '.[] | select(.email | test("@corp\\.example$"; "i")) | .name' users.json
+jq -r '.[] | select(.email | test("@corp\\.example$"; "i")) | .name' users.json > out.txt
 ```
 
 - `test(re; flags)` is true if the regex matches; `"i"` ignores case, `"x"`

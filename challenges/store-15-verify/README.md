@@ -1,7 +1,7 @@
 # Answer: Find a corrupted store path
 
 ```sh
-nix store verify -r ./result
+nix store verify -r ./result 2>&1 | grep -o "path '[^']*' was modified" | cut -d"'" -f2 > out.txt
 ```
 
 - It hashes each path and compares with the hash recorded when it was added:

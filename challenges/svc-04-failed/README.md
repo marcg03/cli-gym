@@ -1,7 +1,7 @@
 # Answer: List failed services
 
 ```sh
-systemctl --failed
+systemctl --failed --plain --no-legend | awk '{print $1}' > out.txt
 ```
 
 - `systemctl --failed` lists the units that failed. `systemctl list-units`

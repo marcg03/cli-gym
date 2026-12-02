@@ -1,7 +1,7 @@
 # Answer: List the running services
 
 ```sh
-systemctl list-units --type=service --state=running --no-legend --plain | awk '{print $1}'
+systemctl list-units --type=service --state=running --no-legend --plain | awk '{print $1}' > out.txt
 ```
 
 - `list-units` shows loaded units. `--type=service` (or `-t service`) and

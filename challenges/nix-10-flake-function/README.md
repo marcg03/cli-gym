@@ -1,6 +1,7 @@
 # Answer: Call a function from a flake
 
 ```sh
+nix eval --raw .#lib.greet --apply "f: f \"$(cat name.txt)\"" > out.txt
 nix eval --raw .#lib.greet --apply 'f: f "Ana"'
 ```
 

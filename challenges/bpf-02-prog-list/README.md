@@ -1,7 +1,7 @@
 # Answer: List the BPF programs in the kernel
 
 ```sh
-bpftool prog show       # 51: tracepoint  name sched_process_e  tag ...  pids bpftrace(402)
+bpftool prog show | awk -F: '/tracepoint/ && /sched_process_e/ { print $1 }' | head -1 > out.txt
 bpftool map show        # the maps programs keep their data in
 bpftool prog dump xlated id 51   # the program's instructions
 ```

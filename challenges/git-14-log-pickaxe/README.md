@@ -1,7 +1,7 @@
 # Answer: Find when a line appeared
 
 ```sh
-git log -S prod.db --format=%s
+git log -S prod.db --format=%s > out.txt
 ```
 
 - `-S text` (the pickaxe) lists commits where the number of occurrences of the

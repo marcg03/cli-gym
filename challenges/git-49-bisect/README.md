@@ -3,6 +3,7 @@
 ```sh
 git bisect start HEAD <good-commit>
 git bisect run sh test.sh
+git log -1 --format=%s refs/bisect/bad > out.txt
 git bisect reset
 ```
 

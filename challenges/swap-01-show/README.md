@@ -1,7 +1,7 @@
 # Answer: Show the swap in use
 
 ```sh
-swapon --show     # NAME TYPE SIZE USED PRIO
+swapon --show=NAME --noheadings > out.txt
 free -h           # the Swap: line, totals only
 cat /proc/swaps
 ```

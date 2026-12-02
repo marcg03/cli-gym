@@ -2,7 +2,7 @@
 
 ```sh
 gcc -shared -fPIC -o fixed.so fixed.c
-LD_PRELOAD=./fixed.so ./dice
+LD_PRELOAD=./fixed.so ./dice > out.txt
 ```
 
 - Libraries in `LD_PRELOAD` load first, so their symbols win. Used for

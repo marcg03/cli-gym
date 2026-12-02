@@ -1,7 +1,7 @@
 # Answer: Find the variable a program reads
 
 ```sh
-ltrace ./report      # getenv("GYM_REGION_42") = nil
+ltrace ./report 2>&1 | sed -n 's/^getenv("\([^"]*\)").*/\1/p' > out.txt
 GYM_REGION_42=eu ./report
 ```
 

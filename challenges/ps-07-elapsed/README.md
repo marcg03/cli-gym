@@ -1,6 +1,7 @@
 # Answer: See how long a process has run
 
 ```sh
+ps -o etimes= -p "$(pgrep -f 'worker 4242')" | tr -d ' ' > out.txt
 ps -o etimes= -p PID       # etime: [[dd-]hh:]mm:ss
 ```
 

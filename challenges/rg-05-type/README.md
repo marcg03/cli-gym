@@ -1,6 +1,7 @@
 # Answer: Search only one language
 
 ```sh
+rg -n -t js port > out.txt
 rg -t js port
 ```
 

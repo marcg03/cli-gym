@@ -1,6 +1,7 @@
 # Answer: Find a disk's driver
 
 ```sh
+basename "$(readlink /sys/block/vda/device/driver)" > out.txt
 readlink /sys/block/vda/device/driver     # .../drivers/virtio_blk
 udevadm info -a /dev/vda | grep DRIVERS
 ```

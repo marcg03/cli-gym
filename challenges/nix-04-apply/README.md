@@ -1,7 +1,7 @@
 # Answer: Transform a value on the command line
 
 ```sh
-nix eval -f config.nix --apply 'c: builtins.length (builtins.attrNames c)'
+nix eval -f config.nix --apply 'c: builtins.length (builtins.attrNames c)' > out.txt
 ```
 
 - `--apply FUNC` calls the function on the value before printing: quick

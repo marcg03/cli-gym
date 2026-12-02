@@ -1,6 +1,7 @@
 # Answer: Find what lives in RAM
 
 ```sh
+findmnt -rn -t tmpfs -o TARGET > out.txt
 findmnt -t tmpfs
 df -h -t tmpfs
 ```

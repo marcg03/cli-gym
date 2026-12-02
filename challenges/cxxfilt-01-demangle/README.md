@@ -1,7 +1,7 @@
 # Answer: Read C++ symbol names
 
 ```sh
-c++filt < symbols.txt
+c++filt < symbols.txt > out.txt
 nm -C prog          # objdump -C, readelf -C: demangle in place
 ```
 

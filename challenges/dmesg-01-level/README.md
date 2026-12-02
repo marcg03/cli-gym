@@ -1,7 +1,7 @@
 # Answer: Show only kernel warnings and errors
 
 ```sh
-dmesg --level=err,warn       # or: journalctl -k -p warning
+dmesg --level=err,warn > out.txt     # or: journalctl -k -p warning > out.txt
 ```
 
 - `dmesg` prints the kernel ring buffer: hardware, drivers, OOM kills,

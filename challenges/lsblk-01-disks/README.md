@@ -1,7 +1,7 @@
 # Answer: List block devices
 
 ```sh
-lsblk -dn -o NAME
+lsblk -dn -o NAME > out.txt
 ```
 
 - `lsblk` shows disks and their partitions as a tree. `-d` disks only, `-n` no

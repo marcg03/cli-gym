@@ -1,7 +1,7 @@
 # Answer: Stop a command that ignores TERM
 
 ```sh
-timeout -k 1 2 ./stubborn.sh; echo $?      # 137 = 128 + 9 (KILL)
+timeout -k 1 2 ./stubborn.sh; echo $? > out.txt      # 137 = 128 + 9 (KILL)
 ```
 
 - `-k DURATION` sends KILL that long after the first signal if the command is

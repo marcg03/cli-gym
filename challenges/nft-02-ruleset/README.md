@@ -1,7 +1,7 @@
 # Answer: Read the firewall rules
 
 ```sh
-nft list ruleset    # every table, chain and rule
+nft list ruleset | sed -n 's/.*dport \([0-9]*\) drop.*/\1/p' > out.txt
 ```
 
 ```

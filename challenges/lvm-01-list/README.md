@@ -1,6 +1,7 @@
 # Answer: List the logical volumes
 
 ```sh
+lvs --noheadings -o lv_name data | tr -d ' ' > out.txt
 pvs     # physical volumes: the disks given to LVM
 vgs     # volume groups: their pooled space
 lvs     # logical volumes: the parts you use, as /dev/<vg>/<lv>

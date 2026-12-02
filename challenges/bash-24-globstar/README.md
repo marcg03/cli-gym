@@ -2,7 +2,7 @@
 
 ```sh
 shopt -s globstar
-files=(docs/**/*.md); echo "${#files[@]}"
+files=(docs/**/*.md); echo "${#files[@]}" > out.txt
 ```
 
 - With `globstar`, `**` matches any number of folders (including none). Off by

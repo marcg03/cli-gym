@@ -1,7 +1,7 @@
 # Answer: Find only folders
 
 ```sh
-fd -t d
+fd -t d > out.txt
 ```
 
 - `-t f` files, `-t d` folders, `-t l` links, `-t x` executables, `-t e` empty.

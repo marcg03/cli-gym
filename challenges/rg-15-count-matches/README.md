@@ -1,7 +1,7 @@
 # Answer: Count matches, not lines
 
 ```sh
-rg --count-matches TODO src
+rg --count-matches TODO src | sort > out.txt
 ```
 
 - `-c` counts matching *lines*; `--count-matches` counts every match. Files

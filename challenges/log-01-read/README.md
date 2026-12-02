@@ -1,6 +1,7 @@
 # Answer: Read the kernel log
 
 ```sh
+dmesg | sed -n 's/.*ticket //p' > out.txt
 dmesg | grep -i tray
 dmesg | tail          # the latest messages
 ```

@@ -1,7 +1,7 @@
 # Answer: Quote a string for reuse in a command
 
 ```sh
-printf '%q\n' "$(cat name.txt)"
+printf '%q\n' "$(cat name.txt)" > out.txt
 ```
 
 - `%q` escapes a value so the shell reads it back as the same single word:

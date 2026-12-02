@@ -1,7 +1,7 @@
 # Answer: Run a command on a server
 
 ```sh
-ssh ops@localhost 'echo $HOME'      # /home/ops
+ssh ops@localhost 'echo $HOME' > out.txt      # /home/ops
 ssh ops@localhost "echo $HOME"      # /root: expanded by YOUR shell first
 ```
 

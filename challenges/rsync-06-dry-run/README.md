@@ -1,7 +1,7 @@
 # Answer: Preview what rsync would change
 
 ```sh
-rsync -a --delete -n -i site/ backup/
+rsync -a --delete -n -i site/ backup/ > out.txt
 ```
 
 - `-n` (`--dry-run`) changes nothing. `-i` itemizes: `>f+++++++++` new file,

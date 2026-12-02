@@ -2,7 +2,7 @@
 
 ```sh
 dmsetup ls          # every device-mapper device
-dmsetup table data  # 0 131072 linear 253:0 65536
+dmsetup table data > out.txt  # 0 131072 linear 253:0 65536
 dmsetup info data
 ```
 

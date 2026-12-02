@@ -1,7 +1,7 @@
 # Answer: Read an environment variable
 
 ```sh
-. ./env.sh
+. ./env.sh; nix eval --raw --impure --expr 'builtins.getEnv "GREETING"' > out.txt
 nix eval --raw --impure --expr 'builtins.getEnv "GREETING"'
 ```
 

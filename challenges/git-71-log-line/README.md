@@ -1,7 +1,7 @@
 # Answer: Follow the history of a function
 
 ```sh
-git log -L :login:app.py
+git log -L :login:app.py > out.txt
 ```
 
 - `-L :FUNC:file` follows one function through history, `-L 10,20:file` a range

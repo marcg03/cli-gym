@@ -1,6 +1,7 @@
 # Answer: Look inside a namespace
 
 ```sh
+nsenter -t "$(systemctl show -p MainPID --value isolated)" -n ip -o link | awk -F': ' '{ print $2 }' > out.txt
 pid=$(systemctl show -p MainPID --value isolated)
 nsenter -t $pid -n ip link
 ```

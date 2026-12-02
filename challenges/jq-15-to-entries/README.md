@@ -1,7 +1,7 @@
 # Answer: Turn an object into key-value pairs
 
 ```sh
-jq -r '.features | to_entries[] | select(.value) | .key' config.json
+jq -r '.features | to_entries[] | select(.value) | .key' config.json > out.txt
 ```
 
 - `to_entries` turns `{a: 1}` into `[{key: "a", value: 1}]`;

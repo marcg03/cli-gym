@@ -3,7 +3,7 @@
 ```sh
 gcc -shared -fPIC -o libgeo.so geo.c
 gcc -o app main.c -L. -lgeo
-LD_LIBRARY_PATH=. ./app
+LD_LIBRARY_PATH=. ./app > out.txt
 ```
 
 - `-shared -fPIC` makes a library loaded at run time; `-L` only helps the

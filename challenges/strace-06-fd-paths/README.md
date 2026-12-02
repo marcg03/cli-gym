@@ -1,7 +1,7 @@
 # Answer: See which file a write goes to
 
 ```sh
-strace -y -e trace=write ./notify
+strace -y -e trace=write ./notify 2>&1 | sed -n 's/^write([0-9]*<\([^>]*\)>, "ALERT.*/\1/p' > out.txt
 ```
 
 - `-y` prints the path behind each file descriptor: `write(3</tmp/q/c.log>, ...)`.

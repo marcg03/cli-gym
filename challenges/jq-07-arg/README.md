@@ -1,6 +1,7 @@
 # Answer: Pass a shell value into jq
 
 ```sh
+jq -r --arg n "$(cat who.txt)" '.[] | select(.name == $n) | .role' users.json > out.txt
 jq -r --arg n "$name" '.[] | select(.name == $n) | .role' users.json
 ```
 

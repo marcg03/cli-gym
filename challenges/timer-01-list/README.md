@@ -1,6 +1,7 @@
 # Answer: List the timers
 
 ```sh
+systemctl show -p Unit --value nightly.timer > out.txt
 systemctl list-timers
 ```
 

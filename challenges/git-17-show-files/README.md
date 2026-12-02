@@ -1,6 +1,7 @@
 # Answer: List the files a commit changed
 
 ```sh
+git show --name-only --format= $(git log -1 --format=%h -- config.ini) > out.txt
 git show --name-only --format= <commit>
 ```
 

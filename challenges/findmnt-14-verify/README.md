@@ -1,7 +1,7 @@
 # Answer: Find the broken fstab line
 
 ```sh
-findmnt --verify
+findmnt --verify 2>&1 | awk '/^\// { t = $1 } /ext5/ { print t; exit }' > out.txt
 # /media/new
 #    [E] unknown filesystem type 'ext5'
 findmnt --verify --verbose     # every check, also the passing ones

@@ -1,7 +1,7 @@
 # Answer: List the files rg would search
 
 ```sh
-rg --files
+rg --files > out.txt
 ```
 
 - It lists files without searching, with the same ignore rules: a quick way to

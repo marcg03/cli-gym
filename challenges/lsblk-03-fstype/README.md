@@ -1,6 +1,7 @@
 # Answer: See what is on each disk
 
 ```sh
+lsblk -ndo FSTYPE /dev/vdb > out.txt
 lsblk -f        # NAME FSTYPE LABEL UUID MOUNTPOINTS for every disk
 ```
 

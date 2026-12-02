@@ -1,7 +1,7 @@
 # Answer: Skip a job that is already running
 
 ```sh
-flock -n /tmp/job.lock ./job.sh; echo $?     # 1: lock busy, job not run
+flock -n /tmp/job.lock ./job.sh; echo $? > out.txt     # 1: lock busy, job not run
 ```
 
 - flock holds a lock on the file while the command runs. `-n` fails at once if

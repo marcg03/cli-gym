@@ -1,7 +1,7 @@
 # Answer: List polkit actions
 
 ```sh
-pkaction                     # every action ID
+pkaction | grep -c '^org\.freedesktop\.login1\.' > out.txt
 pkaction | grep login1       # reboot, power-off, suspend...
 ```
 

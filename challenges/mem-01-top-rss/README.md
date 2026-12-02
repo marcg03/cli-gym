@@ -1,6 +1,7 @@
 # Answer: Find the process using the most memory
 
 ```sh
+ps -eo pid= --sort=-rss | head -1 | tr -d ' ' > out.txt
 ps -eo pid,rss,cmd --sort=-rss | head
 top          # then M to sort by memory
 ```

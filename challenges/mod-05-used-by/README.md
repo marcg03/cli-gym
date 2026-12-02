@@ -1,6 +1,7 @@
 # Answer: Find who uses a module
 
 ```sh
+lsmod | awk '$1 == "cfg80211" { print $4 }' | tr ',' '\n' > out.txt
 lsmod | grep cfg80211
 ```
 

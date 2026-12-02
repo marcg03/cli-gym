@@ -1,7 +1,7 @@
 # Answer: Dump only the first bytes
 
 ```sh
-xxd -l 8 blob.bin
+xxd -l 8 blob.bin > out.txt
 ```
 
 - `-l N` stops after N bytes, `-s OFFSET` starts later. The first bytes name

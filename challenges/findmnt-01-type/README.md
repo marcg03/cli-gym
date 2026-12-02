@@ -1,7 +1,7 @@
 # Answer: Find a mount's filesystem type
 
 ```sh
-findmnt -n -o FSTYPE /tmp
+findmnt -n -o FSTYPE /tmp > out.txt
 ```
 
 - `findmnt` alone shows the mount tree. `-o` picks columns (`SOURCE`, `TARGET`,

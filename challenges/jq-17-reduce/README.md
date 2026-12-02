@@ -1,7 +1,7 @@
 # Answer: Fold values into one
 
 ```sh
-jq -c 'reduce (.[].teams[]) as $t ({}; .[$t] += 1)' users.json
+jq -c 'reduce (.[].teams[]) as $t ({}; .[$t] += 1)' users.json > out.txt
 ```
 
 - `reduce SOURCE as $x (INIT; UPDATE)` runs UPDATE for each value, with `.` the

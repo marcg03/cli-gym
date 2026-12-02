@@ -1,7 +1,7 @@
 # Answer: Read a mount as shell variables
 
 ```sh
-findmnt -P -o SOURCE,FSTYPE /media/archive
+findmnt -P -o SOURCE,FSTYPE /media/archive > out.txt
 # SOURCE="/dev/vdb" FSTYPE="ext4"
 eval "$(findmnt -P -o SOURCE,FSTYPE /media/archive)"; echo "$SOURCE"
 ```

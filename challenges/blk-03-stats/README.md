@@ -1,6 +1,7 @@
 # Answer: Read a disk's I/O counters
 
 ```sh
+awk '{ print $1 }' /sys/block/vda/stat > out.txt
 cat /sys/block/vda/stat             # reads, merged, sectors, ms, writes...
 grep ' vda ' /proc/diskstats        # the same for all disks
 iostat -x 1                         # (sysstat) rates per second, %util, await

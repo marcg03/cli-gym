@@ -1,6 +1,8 @@
 # Answer: Find the line where a script fails
 
 ```sh
+c=$(bash -x build.sh 2>&1 | grep '^+' | tail -n 1 | sed 's/^+ //')
+grep -nxF "$c" build.sh | cut -d: -f1 > out.txt
 bash -x build.sh          # last + line: grep -q release out/VERSION (line 9)
 ```
 

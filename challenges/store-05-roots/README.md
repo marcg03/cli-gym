@@ -1,7 +1,7 @@
 # Answer: Find what keeps a package alive
 
 ```sh
-nix-store -q --roots "$(nix path-info -f pkgs.nix openssl)"
+nix-store -q --roots "$(nix path-info -f pkgs.nix openssl)" | awk '{print $1}' | tr -d '"' > out.txt
 ```
 
 - It prints each root that reaches the path, here `/root/web/result -> ...-app`:

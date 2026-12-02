@@ -1,7 +1,7 @@
 # Answer: Read a build recipe
 
 ```sh
-nix derivation show .#default
+nix derivation show .#default > out.txt
 ```
 
 - It prints the `.drv` as JSON: builder, args, environment, inputs and outputs.

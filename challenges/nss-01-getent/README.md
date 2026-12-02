@@ -1,7 +1,7 @@
 # Answer: Look up a user through NSS
 
 ```sh
-getent passwd alice       # alice:x:1000:100::/srv/alice:/run/current-system/sw/bin/bash
+getent passwd alice | cut -d: -f6 > out.txt
 getent group wheel
 getent hosts localhost
 ```

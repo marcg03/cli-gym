@@ -1,7 +1,7 @@
 # Answer: Show kernel log times as dates
 
 ```sh
-dmesg -T          # [Mon Nov 30 13:05:12 2026] ...
+dmesg -T > out.txt          # [Mon Nov 30 13:05:12 2026] ...
 dmesg -w          # keep following new messages, like tail -f
 journalctl -k     # the journal's copy, with real timestamps, and -b -1 for the last boot
 ```

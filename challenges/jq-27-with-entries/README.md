@@ -1,7 +1,7 @@
 # Answer: Rename every key
 
 ```sh
-jq -c 'with_entries(.key |= "app_" + .)' settings.json
+jq -c 'with_entries(.key |= "app_" + .)' settings.json > out.txt
 ```
 
 - `with_entries(f)` = `to_entries | map(f) | from_entries`: edit `.key` and

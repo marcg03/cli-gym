@@ -2,7 +2,7 @@
 
 ```sh
 systemctl cat worker
-systemctl show -p Restart --value worker
+systemctl show -p Restart --value worker > out.txt
 ```
 
 - `systemctl cat name` prints the unit file, with the path where it lives.

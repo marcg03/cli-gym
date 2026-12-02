@@ -1,8 +1,9 @@
 # Answer: Find the hot function
 
 ```sh
-perf record -g ./hot            # writes perf.data
-perf report                     # interactive; --stdio for text
+perf record ./hot                # writes perf.data; -g adds call graphs
+perf report                      # interactive; --stdio for text
+perf report --stdio --sort symbol | sed -n 's/^ *[0-9.]*%.*\] \([a-z_]*\).*/\1/p' | head -n 1 > out.txt
 ```
 
 - `record` samples where the CPU is; `report` ranks functions by samples. `-g`

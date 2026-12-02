@@ -1,7 +1,7 @@
 # Answer: Pass a number into jq
 
 ```sh
-jq -r --argjson m "$(cat limit.txt)" '.[] | select(.price > $m) | .name' items.json
+jq -r --argjson m "$(cat limit.txt)" '.[] | select(.price > $m) | .name' items.json > out.txt
 ```
 
 - `--arg` always passes a *string*, and in jq every number sorts below every

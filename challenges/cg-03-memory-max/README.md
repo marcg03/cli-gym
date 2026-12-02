@@ -1,7 +1,7 @@
 # Answer: Read a cgroup limit
 
 ```sh
-cat /sys/fs/cgroup/system.slice/worker.service/memory.max     # 100663296
+cat /sys/fs/cgroup/system.slice/worker.service/memory.max > out.txt     # 100663296
 cat /sys/fs/cgroup/system.slice/worker.service/memory.current # in use now
 ```
 

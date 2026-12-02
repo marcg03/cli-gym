@@ -1,7 +1,7 @@
 # Answer: See which libraries a program loads
 
 ```sh
-ldd agent
+ldd agent | awk '{print $1}' > out.txt
 ```
 
 - ldd shows each library and the file it resolves to, recursively; `not found`

@@ -1,7 +1,7 @@
 # Answer: Show characters and escapes
 
 ```sh
-od -c line.txt
+od -c line.txt > out.txt
 ```
 
 - `od -c` shows each byte as a character or a C escape: tabs, `\r` from Windows

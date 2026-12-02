@@ -1,7 +1,7 @@
 # Answer: Run a command as another user
 
 ```sh
-sudo -u alice cat /home/alice/notes
+sudo -u alice cat /home/alice/notes > out.txt
 sudo -u alice -i        # a login shell as alice
 sudo -i                 # a root shell
 ```

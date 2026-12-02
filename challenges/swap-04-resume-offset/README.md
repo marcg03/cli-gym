@@ -1,6 +1,7 @@
 # Answer: Find a swap file's resume offset
 
 ```sh
+filefrag -v /mnt/swapfile | awk '$1 == "0:" { sub(/\.\./, "", $4); print $4 }' > out.txt
 filefrag -v /mnt/swapfile | head -4
 ```
 

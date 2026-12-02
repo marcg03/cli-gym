@@ -1,7 +1,10 @@
 # Answer: Collect background jobs' statuses
 
 ```sh
-for p in $a $b $c; do wait "$p"; echo $?; done
+# at the end of jobs.sh:
+for p in $a $b $c; do wait "$p"; echo $?; done > out.txt
+
+bash jobs.sh
 ```
 
 - `$!` is the PID of the last background job; `wait PID` waits for it and

@@ -1,7 +1,7 @@
 # Answer: Take a snapshot with top
 
 ```sh
-top -b -n 1
+top -b -n 1 > out.txt
 ```
 
 - `-b` batch mode writes plain text instead of the screen, `-n 1` one

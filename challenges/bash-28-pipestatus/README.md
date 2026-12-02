@@ -2,7 +2,7 @@
 
 ```sh
 grep ERROR app.log | sort | head -n 3
-echo "${PIPESTATUS[0]}"        # 1: grep found nothing
+echo "${PIPESTATUS[0]}" > out.txt        # 1: grep found nothing
 ```
 
 - `$?` is the last command's status. `PIPESTATUS` holds every command's, and

@@ -1,7 +1,7 @@
 # Answer: Find a process by its command line
 
 ```sh
-pgrep -f 'worker 4343'
+pgrep -f 'worker 4343' > out.txt
 ```
 
 - `pgrep NAME` matches the process name; `-f` matches the whole command line,

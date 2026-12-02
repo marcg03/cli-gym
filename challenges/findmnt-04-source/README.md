@@ -2,7 +2,7 @@
 
 ```sh
 findmnt /media/archive                 # TARGET SOURCE FSTYPE OPTIONS
-findmnt -n -o SOURCE /media/archive    # /dev/vdb
+findmnt -n -o SOURCE /media/archive > out.txt    # /dev/vdb
 ```
 
 - `-o` picks the columns, `-n` drops the header line. The usual ones: TARGET

@@ -1,9 +1,9 @@
 # Answer: Join two tables
 
 ```sql
-SELECT c.name, SUM(o.total) AS t
-FROM customers c JOIN orders o ON o.customer_id = c.id
-GROUP BY c.id ORDER BY t DESC;
+sqlite3 shop.db 'SELECT c.name, SUM(o.total) AS t
+  FROM customers c JOIN orders o ON o.customer_id = c.id
+  GROUP BY c.id ORDER BY t DESC;' > out.txt
 ```
 
 - An inner `JOIN` keeps only rows with a match; `LEFT JOIN` keeps every

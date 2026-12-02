@@ -1,6 +1,7 @@
 # Answer: List the network interfaces
 
 ```sh
+ip -br link | awk '{ print $1 }' > out.txt
 ip link          # every interface, its state and MAC address
 ip -br link      # one short line each
 ```

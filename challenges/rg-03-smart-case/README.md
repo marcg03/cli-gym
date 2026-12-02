@@ -1,6 +1,7 @@
 # Answer: Ignore case only when the pattern is lowercase
 
 ```sh
+rg -n -S todo > out.txt
 rg -S todo
 ```
 

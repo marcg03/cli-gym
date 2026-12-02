@@ -1,6 +1,7 @@
 # Answer: Check if a module is loaded
 
 ```sh
+for m in veth bridge; do lsmod | grep -qw "^$m" && echo yes || echo no; done > out.txt
 lsmod                  # every loaded module: name, size, used by
 lsmod | grep veth       # a line: loaded
 lsmod | grep bridge     # nothing: not loaded

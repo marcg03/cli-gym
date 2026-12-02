@@ -1,6 +1,7 @@
 # Answer: Read the connection tracking limit
 
 ```sh
+sysctl -n net.netfilter.nf_conntrack_max > out.txt
 sysctl net.netfilter.nf_conntrack_max      # the limit
 sysctl net.netfilter.nf_conntrack_count    # in use now
 conntrack -L                               # the tracked connections

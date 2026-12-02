@@ -1,7 +1,7 @@
 # Answer: List what is bind-mounted
 
 ```sh
-findmnt                         # SOURCE column: /dev/vda[/srv] = folder /srv of vda
+findmnt -rno TARGET,SOURCE | awk '$2 ~ /^\/dev\/vda\[/ { print $1 }' > out.txt
 findmnt -o TARGET,SOURCE,FSROOT
 ```
 

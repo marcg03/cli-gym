@@ -1,7 +1,7 @@
 # Answer: Match only some columns
 
 ```sh
-fzf --filter ssh --nth 2.. < procs.txt
+fzf --filter ssh --nth 2.. < procs.txt > out.txt
 ```
 
 - `--nth` limits matching to some fields (`1`, `2..`, `-1`), split on spaces or

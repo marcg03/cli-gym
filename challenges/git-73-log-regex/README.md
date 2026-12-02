@@ -1,7 +1,7 @@
 # Answer: Find commits whose changes match a pattern
 
 ```sh
-git log -G 'timeout=[0-9]+' --format=%s
+git log -G 'timeout=[0-9]+' --format=%s > out.txt
 ```
 
 - `-G REGEX` lists commits with a changed line matching. `-S TEXT` only counts

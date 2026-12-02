@@ -1,6 +1,7 @@
 # Answer: Print a captured group
 
 ```sh
+rg --no-filename -o -r '$1' '^version = "([^"]+)"' crates | sort > out.txt
 rg -N --no-filename -o -r '$1' '^version = "([^"]+)"' crates
 ```
 

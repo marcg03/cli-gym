@@ -1,7 +1,7 @@
 # Answer: Find where the kernel looks for firmware
 
 ```sh
-cat /sys/module/firmware_class/parameters/path    # NixOS: /nix/store/...-firmware/lib/firmware
+cat /sys/module/firmware_class/parameters/path > out.txt    # NixOS: /nix/store/...-firmware/lib/firmware
 ```
 
 - It is set with the kernel parameter `firmware_class.path=`, or written to that

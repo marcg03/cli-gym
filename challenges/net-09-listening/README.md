@@ -1,6 +1,7 @@
 # Answer: Find what port a service listens on
 
 ```sh
+ss -Hltnp | grep "pid=$(systemctl show -p MainPID --value web)," | awk '{ print $4 }' | sed 's/.*://' > out.txt
 ss -ltnp       # listening (-l) TCP (-t) sockets, numeric (-n), with processes (-p)
 ```
 

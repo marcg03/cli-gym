@@ -1,6 +1,7 @@
 # Answer: Read where a program looks for libraries
 
 ```sh
+readelf -d app | sed -n 's/.*Library runpath: \[\(.*\)\]/\1/p' > out.txt
 readelf -d app | grep -E 'NEEDED|RUNPATH|RPATH'
 ```
 

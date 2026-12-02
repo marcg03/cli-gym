@@ -1,6 +1,7 @@
 # Answer: Search hidden and ignored files too
 
 ```sh
+rg -n -uu TODO > out.txt
 rg -uu TODO       # -u: ignored files too, -uu: hidden too, -uuu: binary too
 ```
 

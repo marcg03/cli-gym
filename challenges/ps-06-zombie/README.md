@@ -1,6 +1,7 @@
 # Answer: Find who leaves a zombie
 
 ```sh
+ps -eo stat=,ppid= | awk '$1 ~ /^Z/ {print $2; exit}' > out.txt
 ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'
 ```
 

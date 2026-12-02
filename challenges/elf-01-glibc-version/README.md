@@ -2,7 +2,7 @@
 
 ```sh
 objdump -T report | grep GLIBC_            # each function and the version it needs
-objdump -T report | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1
+objdump -T report | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1 > out.txt
 ldd --version                              # the glibc of this system
 ```
 

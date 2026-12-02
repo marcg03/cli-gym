@@ -3,6 +3,7 @@
 ```sh
 git fsck --unreachable | grep commit
 git log -1 <hash>
+echo <hash> > out.txt
 ```
 
 - A dropped stash or reset commit stays in the object store, unreachable, until

@@ -1,7 +1,7 @@
 # Answer: Test how a program handles a full disk
 
 ```sh
-strace -o /dev/null -e inject=write:error=ENOSPC:when=1 ./store
+strace -o /dev/null -e inject=write:error=ENOSPC:when=1 ./store 2> out.txt
 ```
 
 - `-e inject=SYSCALL:error=ERRNO` makes calls fail without running them;

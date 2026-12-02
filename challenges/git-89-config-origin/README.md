@@ -1,7 +1,7 @@
 # Answer: Find where a setting comes from
 
 ```sh
-git config --show-origin --get user.email
+git config --show-origin --get user.email > out.txt
 ```
 
 - Settings stack: system (`/etc/gitconfig`), global (`~/.gitconfig`), local

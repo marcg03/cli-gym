@@ -1,6 +1,7 @@
 # Answer: Search only some paths
 
 ```sh
+rg -n -g 'src/**/*.py' timeout > out.txt
 rg -g 'src/**/*.py' timeout
 ```
 

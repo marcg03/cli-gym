@@ -2,7 +2,7 @@
 
 ```sh
 modinfo dummy          # everything: filename, description, depends, parameters
-modinfo -n dummy       # only the file name
+modinfo -n dummy > out.txt       # only the file name
 ```
 
 - Modules are files under `/lib/modules/$(uname -r)/kernel/`, often compressed

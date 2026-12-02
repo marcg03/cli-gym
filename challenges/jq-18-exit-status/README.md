@@ -1,6 +1,7 @@
 # Answer: Use jq's answer in a shell test
 
 ```sh
+if jq -e '.features.search' config.json >/dev/null; then echo yes; else echo no; fi > out.txt
 if jq -e '.features.search' config.json >/dev/null; then echo yes; fi
 ```
 

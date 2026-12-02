@@ -3,6 +3,7 @@
 ```sh
 file tool        # ELF 64-bit LSB executable, ARM aarch64, ...
 uname -m         # x86_64: this machine
+echo aarch64 > out.txt
 ```
 
 - "Exec format error" means the kernel can't run this kind of file: a binary for

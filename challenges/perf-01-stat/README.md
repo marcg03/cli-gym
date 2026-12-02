@@ -1,6 +1,7 @@
 # Answer: Count events for a command
 
 ```sh
+perf stat -o out.txt ./hot
 perf stat ./hot
 perf stat -e task-clock,context-switches,page-faults ./hot
 ```

@@ -1,7 +1,7 @@
 # Answer: Read the system locale
 
 ```sh
-localectl status
+localectl status > out.txt
 ```
 
 - It shows the `LANG` and other locale variables and the keyboard layout.

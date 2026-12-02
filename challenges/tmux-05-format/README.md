@@ -1,6 +1,7 @@
 # Answer: List sessions in a script-friendly way
 
 ```sh
+tmux list-sessions -F '#{session_name}' | sort > out.txt
 tmux ls -F '#{session_name}'
 ```
 

@@ -3,7 +3,7 @@
 ```sh
 findmnt -o TARGET,SOURCE,FSROOT
 # /srv   /dev/vda[/srv]   /srv
-findmnt -rn -o TARGET,FSROOT | awk '$2 != "/" { print $1 }'
+findmnt -rn -o TARGET,FSROOT | awk '$2 != "/" { print $1 }' > out.txt
 ```
 
 - FSROOT is the folder of the filesystem that is shown at the mount point: `/`

@@ -1,7 +1,7 @@
 # Answer: Find files changed after another
 
 ```sh
-find src -type f -newer deploy.stamp
+find src -type f -newer deploy.stamp > out.txt
 ```
 
 - `-newer FILE` compares modification times with FILE: the classic "what

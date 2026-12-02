@@ -1,6 +1,7 @@
 # Answer: Do arithmetic in other bases
 
 ```sh
+echo $(( 8#$(cat perms.txt) + 16#$(cat mask.txt) )) > out.txt
 echo $(( 8#755 + 16#1f ))
 ```
 

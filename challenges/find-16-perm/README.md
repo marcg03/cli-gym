@@ -1,7 +1,7 @@
 # Answer: Find world-writable files
 
 ```sh
-find site -type f -perm -o+w       # or -perm -002
+find site -type f -perm -o+w > out.txt       # or -perm -002
 ```
 
 - `-perm -MODE`: all these bits set. `-perm /MODE`: any of them. `-perm MODE`:

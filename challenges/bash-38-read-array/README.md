@@ -2,7 +2,7 @@
 
 ```sh
 IFS=, read -ra f < line.txt
-echo "${f[2]}"
+echo "${f[2]}" > out.txt
 ```
 
 - `-a` reads into an array; `IFS=,` before `read` applies to that command only.

@@ -1,7 +1,7 @@
 # Answer: List the enabled services
 
 ```sh
-systemctl list-unit-files --type=service --state=enabled --no-legend
+systemctl list-unit-files --type=service --state=enabled --no-legend | awk '{print $1}' > out.txt
 ```
 
 - `list-unit-files` lists installed unit files and whether they're enabled,

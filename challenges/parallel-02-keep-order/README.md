@@ -1,7 +1,7 @@
 # Answer: Keep output in input order
 
 ```sh
-parallel -k ./ping.sh :::: hosts.txt
+parallel -k ./ping.sh :::: hosts.txt > out.txt
 ```
 
 - Output comes in finishing order by default; `-k` keeps input order. `::::`

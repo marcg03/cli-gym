@@ -1,7 +1,7 @@
 # Answer: Stop a command that hangs
 
 ```sh
-timeout 2 ./fetch.sh; echo $?       # 124 when it timed out
+timeout 2 ./fetch.sh; echo $? > out.txt       # 124 when it timed out
 ```
 
 - `timeout DURATION cmd` sends TERM after the duration (`2`, `30s`, `5m`).

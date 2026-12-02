@@ -1,7 +1,7 @@
 # Answer: Match a whole name with a glob
 
 ```sh
-fd -g README.md
+fd -g README.md > out.txt
 ```
 
 - By default the pattern is a regex that can match anywhere in the name. `-g`

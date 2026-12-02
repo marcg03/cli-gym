@@ -1,7 +1,7 @@
 # Answer: Read a calendar expression
 
 ```sh
-systemd-analyze calendar weekly
+systemd-analyze calendar weekly | sed -n 's/.*Normalized form: //p' > out.txt
 ```
 
 - `OnCalendar=` takes `DayOfWeek Year-Month-Day Hour:Minute:Second`, with `*` for

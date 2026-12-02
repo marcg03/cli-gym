@@ -1,6 +1,7 @@
 # Answer: Find text inside a program
 
 ```sh
+strings agent | grep -o 'https://[^ ]*' > out.txt
 strings agent | grep https
 ```
 

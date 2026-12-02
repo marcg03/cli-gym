@@ -1,6 +1,7 @@
 # Answer: Print only the matched part
 
 ```sh
+rg -o -N --no-filename 'timeout=(\d+)' -r '$1' > out.txt
 rg -oN --no-filename 'timeout=(\d+)' -r '$1'
 ```
 

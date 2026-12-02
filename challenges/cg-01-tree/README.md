@@ -1,6 +1,7 @@
 # Answer: See a service's processes
 
 ```sh
+cat /sys/fs/cgroup/system.slice/worker.service/cgroup.procs > out.txt
 systemd-cgls                   # every slice and service with its processes
 systemd-cgls -u worker.service
 systemctl status worker        # the CGroup: part

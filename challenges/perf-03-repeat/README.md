@@ -1,6 +1,7 @@
 # Answer: Measure run-to-run variation
 
 ```sh
+perf stat -r 5 -o out.txt ./hot
 perf stat -r 5 ./hot
 ```
 

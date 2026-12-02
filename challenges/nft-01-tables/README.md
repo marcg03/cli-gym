@@ -1,7 +1,7 @@
 # Answer: List the firewall tables
 
 ```sh
-nft list tables     # table inet web, table ip legacy...
+nft list tables | awk '{ print $3 }' > out.txt
 ```
 
 - nftables is the Linux firewall. Rules sit in chains, chains in tables; each

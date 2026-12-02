@@ -1,6 +1,7 @@
 # Answer: Read a D-Bus property
 
 ```sh
+busctl get-property org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager Version | sed 's/^s "//; s/"$//' > out.txt
 busctl list                                       # services on the system bus
 busctl tree org.freedesktop.systemd1              # their objects
 busctl introspect org.freedesktop.systemd1 /org/freedesktop/systemd1   # methods, properties

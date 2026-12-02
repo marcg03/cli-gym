@@ -1,7 +1,7 @@
 # Answer: Skip folders while searching
 
 ```sh
-find . -name node_modules -prune -o -name '*.js' -print
+find . -name node_modules -prune -o -name '*.js' -print > out.txt
 ```
 
 - `-prune` stops find from entering a matched folder. Read it as "if

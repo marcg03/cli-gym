@@ -1,7 +1,7 @@
 # Answer: Change values at every depth
 
 ```sh
-jq -c 'walk(if type == "number" then . * 2 else . end)' data.json
+jq -c 'walk(if type == "number" then . * 2 else . end)' data.json > out.txt
 jq -c '(.. | numbers) |= . * 2' data.json
 ```
 

@@ -1,7 +1,7 @@
 # Answer: Look up signal names
 
 ```sh
-kill -l 1 2 9 15
+kill -l 1 2 9 15 > out.txt
 ```
 
 - `kill -l` lists all signals. 1 `HUP` (reload), 2 `INT` (Ctrl-C), 9 `KILL`

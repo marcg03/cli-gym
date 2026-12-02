@@ -1,7 +1,7 @@
 # Answer: Find files by name
 
 ```sh
-fd util
+fd util > out.txt
 ```
 
 - `fd PATTERN [PATH]`: the pattern is a regex matched against the file name,

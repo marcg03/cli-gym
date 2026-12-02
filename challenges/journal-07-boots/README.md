@@ -1,7 +1,7 @@
 # Answer: List the boots
 
 ```sh
-journalctl --list-boots
+journalctl --list-boots > out.txt
 ```
 
 - Each boot has an offset (0 now, -1 the one before) and an ID. `-b` is this

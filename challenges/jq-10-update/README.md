@@ -1,7 +1,7 @@
 # Answer: Change a value in place
 
 ```sh
-jq '.service.port += 1' config.json
+jq '.service.port += 1' config.json > out.txt
 ```
 
 - `|=` updates with a filter (`.x |= . + 1`), `+=`, `-=`, `=` set values, and

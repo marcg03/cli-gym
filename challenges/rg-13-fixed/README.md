@@ -1,7 +1,7 @@
 # Answer: Search for a literal string
 
 ```sh
-rg -F 'price[0]*2' calc.py
+rg -F 'price[0]*2' calc.py > out.txt
 ```
 
 - `-F` treats the pattern as plain text: no escaping `[`, `*`, `.`. Same flag

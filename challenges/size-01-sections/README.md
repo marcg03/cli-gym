@@ -1,7 +1,7 @@
 # Answer: Read a program's section sizes
 
 ```sh
-size app          # text data bss dec hex filename
+size app | awk 'NR == 2 {print $3}' > out.txt
 ```
 
 - `text` code and constants, `data` initialized globals, `bss` zeroed globals,

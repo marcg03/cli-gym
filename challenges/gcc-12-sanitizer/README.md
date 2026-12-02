@@ -2,7 +2,7 @@
 
 ```sh
 gcc -g -fsanitize=address -o fill fill.c
-./fill
+./fill 2>&1 | sed -n 's/.*AddressSanitizer: \([a-z-]*\).*/\1/p' | head -n 1 > out.txt
 ```
 
 - AddressSanitizer stops at the first bad access and prints its kind, the line

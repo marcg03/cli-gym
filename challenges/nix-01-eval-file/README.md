@@ -1,7 +1,7 @@
 # Answer: Evaluate a Nix file
 
 ```sh
-nix eval -f config.nix
+nix eval -f config.nix > out.txt
 ```
 
 - `nix eval` evaluates and prints a value. `-f FILE` (`--file`) evaluates a file,

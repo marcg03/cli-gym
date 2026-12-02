@@ -1,6 +1,7 @@
 # Answer: Catch a file that only exists briefly
 
 ```sh
+inotifywait -q -e create --format %f /srv/drop > out.txt
 inotifywait -m /srv/drop                  # every event, as it happens
 inotifywait -e create --format %f /srv/drop   # the first create, only the name
 ```

@@ -1,6 +1,7 @@
 # Answer: Spot a killed process in the kernel log
 
 ```sh
+dmesg | sed -n 's/.*Killed process [0-9]* (\([^)]*\)).*/\1/p' | tail -n 1 > out.txt
 dmesg | grep -i 'killed process'
 ```
 

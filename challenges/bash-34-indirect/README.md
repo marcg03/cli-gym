@@ -1,7 +1,7 @@
 # Answer: Read a variable whose name is in another
 
 ```sh
-. ./vars.sh; v=$(cat which.txt); echo "${!v}"
+. ./vars.sh; v=$(cat which.txt); echo "${!v}" > out.txt
 ```
 
 - `${!name}` expands the variable named by `name`'s value. `${!PREFIX*}` lists

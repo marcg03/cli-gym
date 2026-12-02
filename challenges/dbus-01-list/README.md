@@ -1,7 +1,7 @@
 # Answer: List the services on D-Bus
 
 ```sh
-busctl list       # every name on the system bus, with its PID and process
+busctl list --no-legend | awk '$1 == "org.freedesktop.login1" { print $2 }' > out.txt
 busctl --user list
 ```
 

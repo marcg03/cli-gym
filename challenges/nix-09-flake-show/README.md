@@ -1,7 +1,7 @@
 # Answer: List a flake's outputs
 
 ```sh
-nix flake show
+nix flake show --json 2>/dev/null > out.txt
 ```
 
 - It lists outputs by type: packages, devShells, apps, nixosConfigurations...

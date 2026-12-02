@@ -1,6 +1,7 @@
 # Answer: List the read-only mounts
 
 ```sh
+findmnt -rn -O ro -o TARGET > out.txt
 findmnt -O ro                     # mounts whose options include ro
 findmnt -O ro,noatime             # both
 findmnt -O nosuid -t tmpfs        # combines with the other filters

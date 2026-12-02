@@ -1,6 +1,7 @@
 # Answer: Check if a process is sandboxed by seccomp
 
 ```sh
+awk '/^Seccomp:/ { print $2 }' /proc/$(systemctl show -p MainPID --value worker)/status > out.txt
 grep Seccomp /proc/$(pidof sleep)/status     # Seccomp: 2   Seccomp_filters: 1
 systemd-analyze security worker               # an exposure score, setting by setting
 ```

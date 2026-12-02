@@ -1,6 +1,7 @@
 # Answer: Find who last changed a line
 
 ```sh
+git blame -L 4,4 --porcelain app.py | sed -n 's/^author //p' > out.txt
 git blame -L 4,4 app.py
 ```
 

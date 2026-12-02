@@ -1,7 +1,7 @@
 # Answer: Group and count
 
 ```sh
-jq -c 'group_by(.role)[] | {role: .[0].role, count: length}' users.json
+jq -c 'group_by(.role)[] | {role: .[0].role, count: length}' users.json > out.txt
 ```
 
 - `group_by(f)` sorts and splits into arrays with the same `f`. Also

@@ -1,7 +1,7 @@
 # Answer: Read the kernel command line
 
 ```sh
-cat /proc/cmdline
+cat /proc/cmdline > out.txt
 ```
 
 - The bootloader passes these parameters: the root filesystem, `quiet`, `console=`,

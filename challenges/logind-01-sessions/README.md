@@ -1,7 +1,7 @@
 # Answer: List the login sessions
 
 ```sh
-loginctl list-sessions     # SESSION UID USER SEAT TTY
+loginctl list-sessions --no-legend | awk 'NR == 1 { print $1 }' > out.txt
 loginctl session-status
 who                        # the classic view
 echo $XDG_SESSION_ID

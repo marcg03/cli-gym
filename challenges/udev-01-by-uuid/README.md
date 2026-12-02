@@ -1,6 +1,7 @@
 # Answer: Find a filesystem by UUID
 
 ```sh
+echo /dev/disk/by-uuid/$(blkid -s UUID -o value /dev/vda) > out.txt
 blkid /dev/vda                 # UUID="..." TYPE="ext4"
 ls -l /dev/disk/by-uuid/       # one link per filesystem, to ../../vda
 lsblk -f

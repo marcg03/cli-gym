@@ -1,7 +1,7 @@
 # Answer: Find files under a size
 
 ```sh
-find files -type f -size -1048576c      # or -size -1024k
+find files -type f -size -1048576c > out.txt      # or -size -1024k
 ```
 
 - `-size` rounds each file *up* to the unit first: with `-size -1M`, a 10 KiB

@@ -1,6 +1,7 @@
 # Answer: Look inside the initrd
 
 ```sh
+zstd -dc /run/booted-system/initrd | cpio -t 2>/dev/null | grep -c '\.ko' > out.txt
 file -L /run/booted-system/initrd      # Zstandard compressed data
 zstd -dc /run/booted-system/initrd | cpio -t | grep '\.ko'
 ```

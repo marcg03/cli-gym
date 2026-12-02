@@ -1,7 +1,7 @@
 # Answer: Pick one document from many
 
 ```sh
-yq '.kind' all.yaml
+yq '.kind' all.yaml | grep -v '^---$' > out.txt
 ```
 
 - yq runs on each document. `select(.kind == "Service")` keeps some,

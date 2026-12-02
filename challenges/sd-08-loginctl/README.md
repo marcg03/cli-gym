@@ -1,7 +1,7 @@
 # Answer: List login sessions
 
 ```sh
-loginctl list-sessions
+loginctl list-sessions > out.txt
 ```
 
 - `loginctl` manages logins: `list-users`, `show-session ID`,

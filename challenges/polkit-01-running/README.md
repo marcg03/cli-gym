@@ -1,6 +1,7 @@
 # Answer: Check that polkit runs
 
 ```sh
+systemctl show -p MainPID --value polkit > out.txt
 systemctl status polkit     # polkit.service, Main PID: ... (polkitd)
 ```
 

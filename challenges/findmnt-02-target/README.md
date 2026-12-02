@@ -1,6 +1,7 @@
 # Answer: Find which mount holds a path
 
 ```sh
+findmnt -n -o TARGET -T notes.txt > out.txt
 findmnt -n -o TARGET -T /root/notes.txt
 ```
 

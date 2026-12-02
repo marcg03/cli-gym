@@ -1,7 +1,7 @@
 # Answer: Sort by several keys
 
 ```sh
-jq -r 'sort_by(.team, -.score) | .[].name' scores.json
+jq -r 'sort_by(.team, -.score) | .[].name' scores.json > out.txt
 ```
 
 - `sort_by(a, b)` sorts by a, then b. Negating a number reverses its order;

@@ -1,7 +1,7 @@
 # Answer: Look up a package attribute
 
 ```sh
-nix eval --raw -f '<nixpkgs>' hello.version
+nix eval --raw -f '<nixpkgs>' hello.version > out.txt
 ```
 
 - `<nixpkgs>` is looked up in the Nix path (`nix-path`, `NIX_PATH`). Any
