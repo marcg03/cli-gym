@@ -18,14 +18,20 @@ prefix.
 | Side  | Content |
 |-------|---------|
 | Front | title, `task.md`, the drill id |
-| Back  | `README.md`, the **Remember** line highlighted, `nix run .#<id>`, kind and difficulty |
+| Back  | `README.md`, the **Remember** line highlighted, two `nix run` commands with a Copy button, kind and difficulty |
 
 Grade yourself on whether you could produce the command (or the idea, for a
 react drill) before turning the card over.
 
 Note type `cli-gym drill`, fields: Order, Id, Title, Task, Answer, Remember,
-Run, Tool, Kind, Difficulty, Extra (unused for now, kept so a later addition
-doesn't change the field list).
+Run, Tool, Kind, Difficulty, Extra. Run and Extra are empty for now, kept so a
+later addition doesn't change the field list.
+
+The two commands come from the template and the Id field: `nix run
+github:marcg03/cli-gym/claude/main#<id>` plays from anywhere, `nix run .#<id>`
+plays from a checkout. Copy uses the clipboard API, or the older
+`execCommand("copy")` where that is missing; tapping a command also selects all
+of it, for copying by hand.
 
 ## One deck, with a progression
 
@@ -118,7 +124,5 @@ On the repo side:
 
 ## Open questions
 
-1. Run line: `nix run .#<id>` (needs the repo checked out) or
-   `nix run github:marcg03/cli-gym/claude/main#<id>` (works from anywhere)?
-2. One card per drill, or also a reverse card for some (Remember line on the
+1. One card per drill, or also a reverse card for some (Remember line on the
    front, command on the back)?

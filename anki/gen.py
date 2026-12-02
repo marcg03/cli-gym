@@ -62,8 +62,35 @@ pre { background: #f2f2f2; padding: 0.6em; overflow-x: auto; }
 .title { font-weight: bold; margin-bottom: 0.6em; }
 .meta { color: #888; font-size: 13px; }
 .remember { border-left: 4px solid #4a8; padding-left: 0.6em; margin: 0.8em 0; }
-.run { color: #888; font-size: 14px; }
+.run { margin-top: 0.8em; font-size: 14px; }
+.cmd { display: flex; align-items: center; gap: 0.5em; margin: 0.3em 0; }
+.cmd .where { color: #888; min-width: 6em; }
+.cmd code { flex: 1; background: #f2f2f2; padding: 0.3em 0.5em; overflow-x: auto; white-space: nowrap; user-select: all; -webkit-user-select: all; }
+.nightMode .cmd code { background: #2a2a2a; }
+.cmd button { font-size: 13px; }
 """
+
+# Where the gym is played from: a copy box for each, built from the drill id.
+REMOTE = "github:marcg03/cli-gym/claude/main"
+RUN = (
+    '<div class="run">'
+    f'<div class="cmd"><span class="where">From GitHub</span><code>nix run {REMOTE}#{{{{Id}}}}</code>'
+    '<button onclick="cliGymCopy(this)">Copy</button></div>'
+    '<div class="cmd"><span class="where">In the repo</span><code>nix run .#{{Id}}</code>'
+    '<button onclick="cliGymCopy(this)">Copy</button></div></div>'
+    """<script>
+function cliGymCopy(b) {
+  var t = b.previousElementSibling.textContent;
+  function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200); }
+  function fallback() {
+    var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
+    try { if (document.execCommand("copy")) done(); } catch (e) {}
+    a.remove();
+  }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
+  else fallback();
+}
+</script>""")
 
 MODEL = genanki.Model(
     MODEL_ID, "cli-gym drill",
@@ -73,7 +100,7 @@ MODEL = genanki.Model(
         "qfmt": '<div class="title">{{Title}}</div>{{Task}}<div class="meta">{{Id}}</div>',
         "afmt": '{{FrontSide}}<hr id="answer">{{Answer}}'
                 '<div class="remember">{{Remember}}</div>{{#Extra}}<div>{{Extra}}</div>{{/Extra}}'
-                '<div class="run">{{Run}}</div><div class="meta">{{Kind}}, {{Difficulty}}</div>',
+                + RUN + '<div class="meta">{{Kind}}, {{Difficulty}}</div>',
     }],
     css=CSS, sort_field_index=0)  # Order: the browser's Sort Field column
 
@@ -146,7 +173,7 @@ def note(d, pos, rev):
         model=MODEL,
         fields=[f"{pos:04d}", d["id"], d["title"], html(d["task"]), html(d["answer"]),
                 html("**Remember:** " + d["remember"]) if d["remember"] else "",
-                f"<code>nix run .#{d['id']}</code>", tool, d["kind"], d["difficulty"], ""],
+                "", tool, d["kind"], d["difficulty"], ""],
         guid=genanki.guid_for(ROOT, d["id"]),
         due=pos,
         tags=[f"tool::{tool}", "area::" + AREA.get(tool, "other").replace(" ", "_").lower(),
