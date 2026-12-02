@@ -6,8 +6,8 @@ mdadm /dev/md0 --add /dev/vdc         # add the new one: it rebuilds onto it
 cat /proc/mdstat                      # recovery = 42.0% ... then [UU]
 ```
 
-- A disk must be marked failed (`--fail`) before `--remove`; here it already is
-  here. `--replace` copies to a new disk while the old one still works.
+- A disk must be marked failed (`--fail`) before `--remove`; here it
+  already is. `--replace` copies to a new disk while the old one still works.
 - During the rebuild the array has no redundancy: the classic moment a second
   disk dies.
 
