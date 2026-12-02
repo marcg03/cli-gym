@@ -17,8 +17,8 @@ prefix.
 
 | Side  | Content |
 |-------|---------|
-| Front | title, `task.md`, the drill id |
-| Back  | `README.md`, the **Remember** line highlighted, two `nix run` commands with a Copy button, kind and difficulty |
+| Front | title, `task.md`, two `nix run` commands with a Copy button, the drill id |
+| Back  | the front, then `README.md`, the **Remember** line highlighted, kind and difficulty |
 
 Grade yourself on whether you could produce the command (or the idea, for a
 react drill) before turning the card over.

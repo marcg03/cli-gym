@@ -97,10 +97,11 @@ MODEL = genanki.Model(
     fields=[{"name": n} for n in FIELDS],
     templates=[{
         "name": "Drill",
-        "qfmt": '<div class="title">{{Title}}</div>{{Task}}<div class="meta">{{Id}}</div>',
+        # the commands are on the front: you run the drill before turning the card
+        "qfmt": '<div class="title">{{Title}}</div>{{Task}}' + RUN + '<div class="meta">{{Id}}</div>',
         "afmt": '{{FrontSide}}<hr id="answer">{{Answer}}'
                 '<div class="remember">{{Remember}}</div>{{#Extra}}<div>{{Extra}}</div>{{/Extra}}'
-                + RUN + '<div class="meta">{{Kind}}, {{Difficulty}}</div>',
+                '<div class="meta">{{Kind}}, {{Difficulty}}</div>',
     }],
     css=CSS, sort_field_index=0)  # Order: the browser's Sort Field column
 
