@@ -132,6 +132,8 @@ let
   sandbox = id: import ./sandbox.nix {
     inherit pkgs id historyNow;
     tools = tools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
+    # A tool that runs its own sandbox (Nix builds) needs capabilities in ours.
+    caps = lib.any (t: t.needsCaps or false) (tools (load id));
     setup = copyStart "/root" (load id);
   };
 

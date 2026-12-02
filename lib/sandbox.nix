@@ -2,7 +2,7 @@
 # looks like the VM (root in /root, the same tools, the gym command) but starts
 # instantly. Only /nix/store is shared with your computer, read-only. /root and
 # /tmp are empty tmpfs, there is no network, and everything is gone on exit.
-{ pkgs, id, tools, setup, historyNow }:
+{ pkgs, id, tools, setup, historyNow, caps ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -19,7 +19,12 @@ let
   '';
 
   # Runs the challenge, and runs it again from scratch after gym restart.
-  start = pkgs.writeShellScript "gym-${id}-start" ''
+  start = pkgs.writeShellScript "gym-${id}-start" (lib.optionalString caps ''
+    # Nix's build sandbox mounts a fresh /proc, which the kernel refuses while
+    # parts of ours are covered (bubblewrap covers some when run as root).
+    ${pkgs.gnugrep}/bin/grep -o ' /proc/[^ ]*' /proc/self/mountinfo | sort -r |
+      while read -r m; do ${pkgs.util-linux}/bin/umount "$m" 2>/dev/null || true; done
+  '' + ''
     while :; do
       cd /
       find /root /tmp -mindepth 1 -delete
@@ -34,7 +39,7 @@ let
       echo "Starting the challenge over."
       echo
     done
-  '';
+  '');
 in
 pkgs.writeShellApplication {
   name = id;
@@ -42,7 +47,7 @@ pkgs.writeShellApplication {
   text = ''
     exec bwrap \
       --unshare-all --unshare-user --die-with-parent \
-      --uid 0 --gid 0 --hostname gym \
+      --uid 0 --gid 0 --hostname gym ${lib.optionalString caps "--cap-add ALL"} \
       --ro-bind /nix/store /nix/store \
       --proc /proc --dev /dev --tmpfs /tmp --tmpfs /root \
       --ro-bind ${etc} /etc \

@@ -1,9 +1,10 @@
 # Nix for the Nix drills, set up to work offline inside the sandbox: flakes on,
 # <nixpkgs> pointing at the gym's own nixpkgs, and a throwaway store under /tmp
 # (the real /nix/store is read-only there). Builds work in that store too: they
-# run in Nix's own sandbox, with no substituters and no global flake registry
-# to wait for. Add it with
-# tools = p: [ (import ../../lib/nix.nix p) ].
+# run in Nix's own build sandbox, with no substituters and no global flake
+# registry to wait for. That build sandbox needs namespaces inside the gym's, so
+# a challenge with this tool gets the capabilities for it (needsCaps, read by
+# lib/default.nix). Add it with tools = p: [ (import ../../lib/nix.nix p) ].
 pkgs:
 let
   wrap = name: pkgs.writeShellScriptBin name ''
@@ -25,4 +26,5 @@ in
 pkgs.symlinkJoin {
   name = "gym-nix";
   paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-store" "nix-env" "nix-collect-garbage" ];
+  passthru.needsCaps = true;
 }
