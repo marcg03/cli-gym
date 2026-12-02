@@ -1,7 +1,7 @@
 # render [--solution] TARGET [FRAME...]: runs a raylib program (./main) or draws a fragment
 # shader (*.frag) on a headless screen, saves the given frames (by default 5,
 # 137 and 555, the ones the checks compare) as frame-<n>.png and shows them in
-# the terminal. The clock is fake: frame n is at n / 50 seconds.
+# a window. The clock is fake: frame n is at n / 50 seconds.
 # -q: save only, show nothing. -o DIR: save in DIR instead of here.
 # --solution: the official solution instead, saved in official/.
 quiet=
@@ -82,9 +82,10 @@ if [ -z "$ok" ]; then
 fi
 
 if [ -z "$quiet" ]; then
+  pics=()
   for n in $frames; do
-    awk -v n="$n" 'BEGIN { printf "frame %d (%.2f s):\n", n, n / 50 }'
-    chafa --size=60x30 "$dir/frame-$n.png"
+    pics+=("$(awk -v n="$n" 'BEGIN { printf "frame %d (%.2f s)", n, n / 50 }')" "$dir/frame-$n.png")
   done
+  gym-show 3 "${pics[@]}"
   echo "saved $(for n in $frames; do printf '%s/frame-%s.png ' "$shown" "$n"; done)"
 fi

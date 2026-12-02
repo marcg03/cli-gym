@@ -32,12 +32,12 @@ if [ ! -t 0 ]; then
   exit 0
 fi
 
+pics=()
 for n in $frames; do
-  echo "frame $n: yours on the left, the official one on the right"
-  magick "$work/frame-$n.png" -size 12x1 xc:gray "$work/official/frame-$n.png" \
-    -background gray -gravity center +append "$work/both.png"
-  chafa --size=80x20 "$work/both.png"
+  pics+=("yours, frame $n" "$work/frame-$n.png" "official, frame $n" "$work/official/frame-$n.png")
 done
+echo "Yours on the left, the official solution on the right:"
+gym-show 2 "${pics[@]}"
 echo "gym answer explains it, solution shows the official code, play --solution runs it."
 read -r -p "Does yours do the same? [y/N] " yes
 [ "$yes" = y ] || [ "$yes" = Y ] || { echo "not yet"; exit 1; }

@@ -53,10 +53,19 @@ let
 
   render = pkgs.writeShellApplication {
     name = "render";
-    runtimeInputs = with pkgs; [ coreutils gnugrep gawk xorg-server imagemagick chafa glslang shaderView ];
+    runtimeInputs = with pkgs; [ coreutils gnugrep gawk xorg-server imagemagick glslang shaderView show ];
     checkPhase = "";
     runtimeEnv = glEnv // { GYM_CLOCK = "${clock}/lib/clock.so"; };
     text = builtins.readFile ./render.sh;
+  };
+
+  # Shows pictures side by side, in a window. See show.sh.
+  show = pkgs.writeShellApplication {
+    name = "gym-show";
+    runtimeInputs = with pkgs; [ coreutils procps imagemagick feh ];
+    checkPhase = "";
+    runtimeEnv.GYM_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf";
+    text = builtins.readFile ./show.sh;
   };
 
   # The real thing, in a window on your desktop. See play.sh.
@@ -68,4 +77,4 @@ let
     text = builtins.readFile ./play.sh;
   };
 in
-with pkgs; [ gcc gnumake pkgConfig glslang chafa imagemagick render play solution ]
+with pkgs; [ gcc gnumake pkgConfig glslang imagemagick render play solution show ]
