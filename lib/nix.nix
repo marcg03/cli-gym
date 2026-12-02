@@ -1,7 +1,8 @@
 # Nix for the Nix drills, set up to work offline inside the sandbox: flakes on,
 # <nixpkgs> pointing at the gym's own nixpkgs, and a throwaway store under /tmp
 # (the real /nix/store is read-only there). Builds work in that store too: they
-# run in Nix's own sandbox, with no substituters to wait for. Add it with
+# run in Nix's own sandbox, with no substituters and no global flake registry
+# to wait for. Add it with
 # tools = p: [ (import ../../lib/nix.nix p) ].
 pkgs:
 let
@@ -14,6 +15,7 @@ let
     require-drop-supplementary-groups = false
     substituters =
     auto-optimise-store = false
+    flake-registry =
     warn-dirty = false
     ''${NIX_CONFIG:-}"
     # No network in the gym, and Nix would say so on every flake command.
