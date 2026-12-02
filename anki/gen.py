@@ -140,7 +140,7 @@ def order(drills):
         sys.exit("unknown kind or difficulty: " + ", ".join(d["id"] for d in left))
     return out
 
-def note(d, pos):
+def note(d, pos, rev):
     tool = d["tool"]
     return genanki.Note(
         model=MODEL,
@@ -151,15 +151,15 @@ def note(d, pos):
         due=pos,
         tags=[f"tool::{tool}", "area::" + AREA.get(tool, "other").replace(" ", "_").lower(),
               f"kind::{d['kind']}", f"difficulty::{d['difficulty']}",
-              "foundational" if tool in FOUNDATIONAL else "other"])
+              "foundational" if tool in FOUNDATIONAL else "other", f"build::{rev}"])
 
-def retired_note(id, pos):
+def retired_note(id, pos, rev):
     return genanki.Note(
         model=MODEL,
         fields=[f"{pos:04d}", id, f"Retired: {id}",
                 "<p>This drill was removed from the gym. Delete this note.</p>",
                 "", "", "", tool_of(id), "", "", ""],
-        guid=genanki.guid_for(ROOT, id), due=pos, tags=["retired"])
+        guid=genanki.guid_for(ROOT, id), due=pos, tags=["retired", f"build::{rev}"])
 
 def main():
     src, out, *prefixes = sys.argv[1:]
@@ -167,15 +167,18 @@ def main():
            if os.path.isfile(f"{src}/{id}/task.md")
            and (not prefixes or id.startswith(tuple(prefixes)))]
     drills = order([load(f"{src}/{id}", id) for id in ids])
-    deck = genanki.Deck(DECK_ID, ROOT)
+    rev = os.environ.get("BUILD_REV", "unknown")
+    date = os.environ.get("BUILD_DATE", "")
+    deck = genanki.Deck(DECK_ID, ROOT, description=
+        f"Built from cli-gym commit {rev}" + (f", {date}" if date else "") + ".")
     for pos, d in enumerate(drills, 1):
-        deck.add_note(note(d, pos))
+        deck.add_note(note(d, pos, rev))
     retired = [l.split("#")[0].strip() for l in open(RETIRED)] if os.path.exists(RETIRED) else []
     retired = [id for id in retired if id and id not in ids
                and (not prefixes or id.startswith(tuple(prefixes)))]
     for pos, id in enumerate(retired, len(drills) + 1):
-        deck.add_note(retired_note(id, pos))
+        deck.add_note(retired_note(id, pos, rev))
     genanki.Package(deck).write_to_file(out)
-    print(f"{len(drills)} drills and {len(retired)} retired notes -> {out}")
+    print(f"{len(drills)} drills and {len(retired)} retired notes, build {rev} -> {out}")
 
 main()

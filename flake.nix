@@ -13,7 +13,7 @@
     };
   };
 
-  outputs = { nixpkgs, microvm, systems, ... }:
+  outputs = { self, nixpkgs, microvm, systems, ... }:
     let
       forAllSystems = f: nixpkgs.lib.genAttrs (import systems) (system:
         f (import ./lib {
@@ -21,6 +21,12 @@
           inherit nixpkgs microvm;
           pkgs = nixpkgs.legacyPackages.${system};
           challengeDir = ./challenges;
+          # the commit the Anki deck is built from, shown in Anki
+          build = {
+            rev = self.shortRev or self.dirtyShortRev or "unknown";
+            date = with builtins; let d = self.lastModifiedDate or "";
+              in if d == "" then "" else "${substring 0 4 d}-${substring 4 2 d}-${substring 6 2 d}";
+          };
         }));
     in
     {

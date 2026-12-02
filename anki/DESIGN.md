@@ -51,6 +51,15 @@ the share are at the top of `gen.py`.
 Tags: `tool::<tool>`, `area::<area>`, `kind::<kind>`, `difficulty::<level>`,
 and `foundational` or `other`, for filtered decks such as `tag:kind::react`.
 
+## Which build is in Anki
+
+The deck description (shown when you click the deck) says which commit it was
+built from, for example *Built from cli-gym commit d5f8926, 2026-12-02*
+(`-dirty` when built with uncommitted changes). Every note also gets the tag
+`build::<commit>`. Each import replaces the tags, so after an import
+`-tag:build::<commit>` in the browser lists the notes that the latest build
+didn't include.
+
 ## What Anki keeps on reimport
 
 Tested with Anki 26.09's importer (the one the desktop app uses), importing a
@@ -88,7 +97,7 @@ On Marc's side, each time:
    off, Update notes *if newer*, Update note types *if newer*.
 4. The import log should say *N new, M updated*, and nothing conflicting.
 5. If the log lists retired notes: Browse, search `tag:retired`, select all,
-   delete.
+   delete. `deck:cli-gym -tag:build::<commit>` should then find nothing.
 6. Optional, to put new drills where they belong in the progression: Browse,
    switch to cards, search `deck:cli-gym is:new`, sort by the Sort Field
    column (Order), select all, Cards > Reposition: start 0, step 1, randomize

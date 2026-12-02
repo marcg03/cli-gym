@@ -1,7 +1,7 @@
 # Loads every challenges/<id>/ folder and builds, for each one, the playable runner
 # (players), the microVM (vms) and the self-test (tests). See README.md for the
 # challenge format.
-{ lib, pkgs, nixpkgs, microvm, challengeDir }:
+{ lib, pkgs, nixpkgs, microvm, challengeDir, build ? { rev = "unknown"; date = ""; } }:
 let
   ids = lib.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir challengeDir));
   load = id: import (challengeDir + "/${id}");
@@ -177,6 +177,8 @@ in
   # nix build .#anki-deck: every drill as an Anki note, in result/cli-gym.apkg.
   ankiDeck = pkgs.runCommand "cli-gym-anki" {
     nativeBuildInputs = [ (pkgs.python3.withPackages (p: [ p.genanki p.markdown ])) ];
+    BUILD_REV = build.rev;
+    BUILD_DATE = build.date;
   } ''
     mkdir $out
     python3 ${../anki/gen.py} ${challengeDir} $out/cli-gym.apkg
