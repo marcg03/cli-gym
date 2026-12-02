@@ -1,6 +1,7 @@
 # Answer: Fix a crontab line that breaks on %
 
 ```
+crontab -e
 0 2 * * * pg_dump shop > /backup/shop-$(date +\%F).sql
 ```
 

@@ -1,6 +1,7 @@
 # Answer: Run a job every 15 minutes
 
 ```
+crontab -e
 */15 * * * * /usr/local/bin/sync
 ```
 

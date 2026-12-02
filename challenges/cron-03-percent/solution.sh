@@ -1,1 +1,1 @@
-sed -i 's/%/\\%/g' jobs.cron
+crontab -l | sed 's/%/\\%/g' | crontab -

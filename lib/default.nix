@@ -139,19 +139,31 @@ let
 
   # `nix flake check` for a sandbox challenge: the same assertions as the VM
   # self-test, as a plain build step that takes seconds.
+  # A challenge with cronie also needs a writable /var/spool/cron for crontab, as
+  # in the gym: the test then runs in a bubblewrap sandbox inside the build.
   quickTest = id:
-    let c = load id;
-    in pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c; } ''
+    let
+      c = load id;
+      cron = lib.any (t: (t.pname or "") == "cronie") (tools c);
+      body = ''
+        export CHALLENGE=${challengeDir + "/${id}"}
+        ${copyStart "root" c}
+        cd root
+        export HOME=$PWD
+        if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
+        bash ${c.solution}
+        ../check
+      '';
+      script = pkgs.writeText "test-${id}.sh" ("set -eu -o pipefail\n" + body);
+    in pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional cron pkgs.bubblewrap; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check
-      export CHALLENGE=${challengeDir + "/${id}"}
-      ${copyStart "root" c}
-      cd root
-      export HOME=$PWD
-      if ../check; then echo "the check passes on the untouched challenge"; exit 1; fi
-      bash ${c.solution}
-      ../check
+      ${if cron then ''
+        bwrap --unshare-user --uid 0 --gid 0 --ro-bind /nix /nix --ro-bind /etc /etc \
+          --bind "$PWD" "$PWD" --dev /dev --proc /proc --tmpfs /tmp --dir /var/spool/cron \
+          --chdir "$PWD" -- ${pkgs.bash}/bin/bash ${script}
+      '' else body}
       touch $out
     '';
 

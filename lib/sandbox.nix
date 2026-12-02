@@ -1,7 +1,8 @@
 # `nix run .#<id>` for a challenge without a machine: a bubblewrap sandbox that
 # looks like the VM (root in /root, the same tools, the gym command) but starts
-# instantly. Only /nix/store is shared with your computer, read-only. /root and
-# /tmp are empty tmpfs, there is no network, and everything is gone on exit.
+# instantly. Only /nix/store is shared with your computer, read-only. /root, /tmp
+# and the crontab spool /var/spool/cron start empty, there is no network, and
+# everything is gone on exit.
 #
 # With nixStore (the Nix drills), /nix/store is instead a store of its own that
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
@@ -27,7 +28,7 @@ let
   start = pkgs.writeShellScript "gym-${id}-start" ''
     while :; do
       cd /
-      find /root /tmp -mindepth 1 -delete
+      find /root /tmp /var/spool/cron -mindepth 1 -delete
       ${lib.optionalString nixStore "${resetStore}"}
       ${setup}
       cd /root
@@ -82,9 +83,11 @@ pkgs.writeShellApplication {
       --uid 0 --gid 0 --hostname gym \
       "''${store[@]}" \
       --proc /proc --dev /dev --tmpfs /tmp --tmpfs /root \
+      --dir /var/spool/cron \
       --ro-bind ${etc} /etc \
       --symlink ${pkgs.bashInteractive}/bin/bash /bin/sh \
       --symlink ${pkgs.coreutils}/bin/env /usr/bin/env \
+      --symlink ${pkgs.vim}/bin/vim /usr/bin/vi \
       --chdir /root \
       --clearenv \
       --setenv PATH ${env}/bin \

@@ -1,2 +1,2 @@
-Write in a new file `jobs.cron` a crontab line that runs `/usr/local/bin/sync`
-every 15 minutes, around the clock.
+Schedule `/usr/local/bin/sync` to run every 15 minutes, around the clock, in
+root's crontab.

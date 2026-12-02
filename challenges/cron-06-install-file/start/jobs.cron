@@ -1,0 +1,3 @@
+# nightly jobs
+15 1 * * * /usr/local/bin/backup
+45 1 * * 0 /usr/local/bin/report
