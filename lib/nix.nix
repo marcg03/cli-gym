@@ -1,6 +1,8 @@
 # Nix for the Nix drills, set up to work offline inside the sandbox: flakes on,
 # <nixpkgs> pointing at the gym's own nixpkgs, and a throwaway store under /tmp
-# (the real /nix/store is read-only there). Add it with tools = p: [ (import ../../lib/nix.nix p) ].
+# (the real /nix/store is read-only there). Builds work in that store too: they
+# run in Nix's own sandbox, with no substituters to wait for. Add it with
+# tools = p: [ (import ../../lib/nix.nix p) ].
 pkgs:
 let
   wrap = name: pkgs.writeShellScriptBin name ''
@@ -9,6 +11,9 @@ let
     export NIX_CONFIG="experimental-features = nix-command flakes
     store = local?root=''${TMPDIR:-/tmp}/nix-root
     build-users-group =
+    require-drop-supplementary-groups = false
+    substituters =
+    auto-optimise-store = false
     warn-dirty = false
     ''${NIX_CONFIG:-}"
     # No network in the gym, and Nix would say so on every flake command.
@@ -17,5 +22,5 @@ let
 in
 pkgs.symlinkJoin {
   name = "gym-nix";
-  paths = map wrap [ "nix" "nix-instantiate" ];
+  paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-store" "nix-env" "nix-collect-garbage" ];
 }
