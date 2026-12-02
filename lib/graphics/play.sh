@@ -24,7 +24,10 @@ case $target in
       echo "$log" | grep -v '^\S*\.frag$' >&2
       exit 1
     fi
-    program=(shader-view "$(realpath "$target")") ;;
+    # GLSL ES 1.00 (WebGL 1) needs an OpenGL ES context.
+    viewer=shader-view
+    [ "$(head -n 1 "$target")" = "#version 100" ] && viewer=shader-view-es
+    program=("$viewer" "$(realpath "$target")") ;;
   *)
     [ -x "$target" ] || { echo "play: $target is not a program (build it first with make)" >&2; exit 2; }
     program=("./$(basename "$target")") ;;

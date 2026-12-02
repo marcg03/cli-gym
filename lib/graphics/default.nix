@@ -12,15 +12,22 @@ let
   '';
 
   # Titles and places the two windows of gym check. See window.c.
-  window = pkgs.runCommandCC "play-window" { buildInputs = [ pkgs.raylib ]; } ''
+  window = pkgs.runCommandCC "play-window" { } ''
     mkdir -p $out/lib
-    cc -shared -fPIC ${./window.c} -lraylib -o $out/lib/window.so
+    cc -shared -fPIC ${./window.c} -o $out/lib/window.so
   '';
 
+  # raylib on OpenGL ES 2.0, the API of WebGL 1, for #version 100 shaders.
+  raylibEs = pkgs.raylib.overrideAttrs (o: {
+    cmakeFlags = o.cmakeFlags ++ [ "-DOPENGL_VERSION=ES 2.0" "-DBUILD_EXAMPLES=OFF" ];
+  });
+
   # Draws a fragment shader over a 256x256 window. See shader-view.c.
-  shaderView = pkgs.runCommandCC "shader-view" { buildInputs = [ pkgs.raylib ]; } ''
+  # shader-view-es does the same on OpenGL ES 2.0.
+  shaderView = pkgs.runCommandCC "shader-view" { } ''
     mkdir -p $out/bin
-    cc ${./shader-view.c} -lraylib -o $out/bin/shader-view
+    cc ${./shader-view.c} -I${pkgs.raylib}/include -L${pkgs.raylib}/lib -lraylib -o $out/bin/shader-view
+    cc ${./shader-view.c} -I${raylibEs}/include -L${raylibEs}/lib -lraylib -o $out/bin/shader-view-es
   '';
 
   # The official solution: start/ with solution.sh applied, built if it has a
