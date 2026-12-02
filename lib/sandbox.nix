@@ -2,7 +2,12 @@
 # looks like the VM (root in /root, the same tools, the gym command) but starts
 # instantly. Only /nix/store is shared with your computer, read-only. /root and
 # /tmp are empty tmpfs, there is no network, and everything is gone on exit.
-{ pkgs, id, tools, setup, historyNow, caps ? false }:
+#
+# With nixStore (the Nix drills), /nix/store is instead a store of its own that
+# Nix can write to: an empty tmpfs that shows only the gym's own store paths
+# (read-only, registered and kept alive by a GC root), so what you build there
+# is a real path under /nix/store, and GC never touches your computer's store.
+{ pkgs, id, tools, setup, historyNow, nixStore ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -19,15 +24,11 @@ let
   '';
 
   # Runs the challenge, and runs it again from scratch after gym restart.
-  start = pkgs.writeShellScript "gym-${id}-start" (lib.optionalString caps ''
-    # Nix's build sandbox mounts a fresh /proc, which the kernel refuses while
-    # parts of ours are covered (bubblewrap covers some when run as root).
-    ${pkgs.gnugrep}/bin/grep -o ' /proc/[^ ]*' /proc/self/mountinfo | sort -r |
-      while read -r m; do ${pkgs.util-linux}/bin/umount "$m" 2>/dev/null || true; done
-  '' + ''
+  start = pkgs.writeShellScript "gym-${id}-start" ''
     while :; do
       cd /
       find /root /tmp -mindepth 1 -delete
+      ${lib.optionalString nixStore "${resetStore}"}
       ${setup}
       cd /root
       gym task
@@ -39,16 +40,47 @@ let
       echo "Starting the challenge over."
       echo
     done
-  '');
+  '';
+
+  # Empties the Nix drills' store (all but the gym's own paths, bound read-only
+  # by the runner below) and its database, then registers the gym's paths and
+  # roots them so GC keeps them.
+  resetStore = pkgs.writeShellScript "gym-reset-store" ''
+    for p in /nix/store/* /nix/store/.links; do
+      [ -e "$p" ] || [ -L "$p" ] || continue
+      grep -qxF "$p" "$GYM_NIX_CLOSURE/store-paths" && continue
+      chmod -R u+w "$p"; rm -rf "$p"
+    done
+    rm -rf /nix/var/nix
+    nix-store --load-db < "$GYM_NIX_CLOSURE/registration"
+    mkdir -p /nix/var/nix/gcroots
+    for r in $GYM_NIX_ROOTS; do ln -s "$r" "/nix/var/nix/gcroots/gym-''${r#/nix/store/}"; done
+  '';
+
+  # The store paths the sandbox needs, for nixStore.
+  roots = [ start env etc pkgs.bashInteractive pkgs.coreutils pkgs.ncurses ];
+  closure = pkgs.closureInfo { rootPaths = roots; };
 in
 pkgs.writeShellApplication {
   name = id;
   runtimeInputs = [ pkgs.bubblewrap ];
-  text = ''
+  text = (if nixStore then ''
+    store=(--tmpfs /nix/store --tmpfs /nix/var)
+    while read -r p; do store+=(--ro-bind "$p" "$p"); done < ${closure}/store-paths
+    # Outside /nix/store, so GC doesn't see it as a path to delete.
+    store+=(--ro-bind ${closure} /nix/var/gym-closure)
+    # After --clearenv, which drops what comes before it.
+    vars=(--setenv GYM_NIX_CLOSURE /nix/var/gym-closure
+      --setenv GYM_NIX_ROOTS ${lib.escapeShellArg (toString roots)}
+      --setenv GYM_NIX_STORE local --setenv GYM_NIX_ROOT /)
+  '' else ''
+    store=(--ro-bind /nix/store /nix/store)
+    vars=()
+  '') + ''
     exec bwrap \
       --unshare-all --unshare-user --die-with-parent \
-      --uid 0 --gid 0 --hostname gym ${lib.optionalString caps "--cap-add ALL"} \
-      --ro-bind /nix/store /nix/store \
+      --uid 0 --gid 0 --hostname gym \
+      "''${store[@]}" \
       --proc /proc --dev /dev --tmpfs /tmp --tmpfs /root \
       --ro-bind ${etc} /etc \
       --symlink ${pkgs.bashInteractive}/bin/bash /bin/sh \
@@ -60,6 +92,7 @@ pkgs.writeShellApplication {
       --setenv TERM "''${TERM:-xterm}" \
       --setenv TERMINFO_DIRS ${pkgs.ncurses}/share/terminfo \
       --setenv LANG C.UTF-8 \
+      "''${vars[@]}" \
       ${start}
   '';
 }

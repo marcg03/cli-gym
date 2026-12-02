@@ -9,4 +9,7 @@ nix store optimise         # or: nix-store --optimise
 - `nix.settings.auto-optimise-store = true;` does it on every build, and
   `nix.optimise.automatic = true;` on a timer.
 
+In this drill only, the gym keeps the store under /tmp/nix-root, so `roots/*`
+look like broken links outside Nix.
+
 **Remember:** `nix store optimise` = hard-link identical files.

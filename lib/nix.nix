@@ -1,17 +1,24 @@
 # Nix for the Nix drills, set up to work offline inside the sandbox: flakes on,
 # <nixpkgs> pointing at the gym's own nixpkgs, and a throwaway store under /tmp
-# (the real /nix/store is read-only there). Builds work in that store too: they
-# run in Nix's own build sandbox, with no substituters and no global flake
-# registry to wait for. That build sandbox needs namespaces inside the gym's, so
-# a challenge with this tool gets the capabilities for it (needsCaps, read by
-# lib/default.nix). Add it with tools = p: [ (import ../../lib/nix.nix p) ].
+# (the real /nix/store is read-only there), with no substituters and no global
+# flake registry to wait for. In the gym, a challenge with this tool gets a
+# writable /nix/store of its own (gymNixStore, read by lib/default.nix and
+# sandbox.nix), so the store is the real /nix/store there. Elsewhere, such as in
+# the self-tests, the store lives under $TMPDIR/nix-root and builds run in Nix's
+# build sandbox. Add it with tools = p: [ (import ../../lib/nix.nix p) ].
 pkgs:
 let
   wrap = name: pkgs.writeShellScriptBin name ''
     export XDG_CACHE_HOME=''${XDG_CACHE_HOME:-''${TMPDIR:-/tmp}/cache}
     export NIX_PATH=''${NIX_PATH:-nixpkgs=${pkgs.path}}
+    if [ -n "''${GYM_NIX_STORE:-}" ]; then
+      store="store = $GYM_NIX_STORE
+    sandbox = false"
+    else
+      store="store = local?root=''${TMPDIR:-/tmp}/nix-root"
+    fi
     export NIX_CONFIG="experimental-features = nix-command flakes
-    store = local?root=''${TMPDIR:-/tmp}/nix-root
+    $store
     build-users-group =
     require-drop-supplementary-groups = false
     substituters =
@@ -26,5 +33,5 @@ in
 pkgs.symlinkJoin {
   name = "gym-nix";
   paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-store" "nix-env" "nix-collect-garbage" ];
-  passthru.needsCaps = true;
+  passthru.gymNixStore = true;
 }
