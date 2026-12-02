@@ -14,7 +14,7 @@
       path = with pkgs; [ e2fsprogs lvm2 mdadm util-linux coreutils systemd ];
       serviceConfig.Type = "oneshot";
       script = ''
-        mdadm --create /dev/md0 --run --level=1 --raid-devices=2 --metadata=1.2 /dev/vda /dev/vdb
+        yes | mdadm --create /dev/md0 --run --level=1 --raid-devices=2 --metadata=1.2 /dev/vda /dev/vdb
         mdadm --wait /dev/md0 || true
         mdadm /dev/md0 --fail /dev/vdb
       '';

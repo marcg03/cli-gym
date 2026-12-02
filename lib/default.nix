@@ -73,6 +73,12 @@ let
       environment.systemPackages = baseTools ++ [ (gym id "poweroff to leave" vmRestart) ]
         ++ lib.optionals (disks c != [ ]) storageTools;
 
+      # mdadm's udev rules create /dev/md* nodes: without them, mdadm --create fails.
+      boot.swraid = lib.mkIf (disks c != [ ]) {
+        enable = true;
+        mdadmConf = "MAILADDR root";
+      };
+
       # Fresh copy of the starting files on every boot (/ is a tmpfs in the microVM).
       systemd.services.gym-setup = {
         wantedBy = [ "multi-user.target" ];
