@@ -728,6 +728,20 @@ sysctl-01-read                 read a kernel setting
 findmnt-01-type                find a mount's filesystem type
 findmnt-02-target              find which mount holds a path
 findmnt-03-options             check whether a mount is read-only
+findmnt-04-source              find the device behind a mount
+findmnt-05-type                list the mounts of one type
+findmnt-06-device              find where a device is mounted
+findmnt-07-option              list the read-only mounts
+findmnt-08-raw                 get mount points without the tree
+findmnt-09-pairs               read a mount as shell variables
+findmnt-10-json                get a mount as JSON
+findmnt-11-df                  see a mount's size, like df
+findmnt-12-real                hide the pseudo filesystems
+findmnt-13-fstab               read fstab with findmnt
+findmnt-14-verify              find the broken fstab line
+findmnt-15-mountpoint          tell if a folder is a mount point
+findmnt-16-binds               list every bind mount
+findmnt-17-persist-binds       script the binds from /persist
 vmstat-01-sample               watch memory and CPU over time
 top-01-batch                   take a snapshot with top
 dmesg-01-level                 show only kernel warnings and errors
