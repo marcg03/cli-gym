@@ -285,10 +285,14 @@ diff-04-patch                  apply a patch
 
 Graphics drills (prototype) render headless on the CPU: Xvfb as the screen and
 Mesa's llvmpipe for OpenGL, so no GPU or display is needed. `render ./main` or
-`render shader.frag` shows frames 5, 137 and 555 in the terminal (`render ./main 0 60`
+`render shader.frag` shows frames 5, 137 and 555 in the terminal (`render ./main 0 50`
 shows the frames you name). The clock is fake, so every run is the same: frame n
-is at n / 50 seconds, for `GetTime`, `GetFrameTime` and a shader's `time`. The check
-compares those three frames with the reference solution's, with a small tolerance.
+is at n / 50 seconds, for `GetTime`, `GetFrameTime` and a shader's `time`.
+
+Each drill has an official solution: `render --solution` and `play --solution` run
+it, `solution` prints its code. `gym check` builds and runs yours, shows its frames
+next to the official ones, and asks whether yours does the same. (The self-test,
+which has no one to ask, compares the pixels.)
 
 Just for fun, `play ./main` (or `play shader.frag`) runs it for real, in a window
 on your desktop, with the real clock and your keyboard and mouse. The sandbox

@@ -1,24 +1,34 @@
-# render TARGET [FRAME...]: runs a raylib program (./main) or draws a fragment
+# render [--solution] TARGET [FRAME...]: runs a raylib program (./main) or draws a fragment
 # shader (*.frag) on a headless screen, saves the given frames (by default 5,
 # 137 and 555, the ones the checks compare) as frame-<n>.png and shows them in
 # the terminal. The clock is fake: frame n is at n / 50 seconds.
 # -q: save only, show nothing. -o DIR: save in DIR instead of here.
+# --solution: the official solution instead, saved in official/.
 quiet=
 dir=.
+official=
 while :; do
   case ${1:-} in
     -q) quiet=1; shift ;;
     -o) dir=$2; shift 2 ;;
+    --solution) official=1; shift ;;
     *) break ;;
   esac
 done
-target=${1:-}
+if [ -n "$official" ]; then
+  target=$GYM_OFFICIAL/main
+  [ -e "$GYM_OFFICIAL/shader.frag" ] && target=$GYM_OFFICIAL/shader.frag
+  [ "$dir" = . ] && { dir=official; mkdir -p official; }
+else
+  target=${1:-}
+  shift || true
+fi
 if [ -z "$target" ]; then
-  echo "usage: render ./main [FRAME...] | render shader.frag [FRAME...]" >&2
+  echo "usage: render ./main [FRAME...] | render shader.frag [FRAME...] | render --solution [FRAME...]" >&2
   exit 2
 fi
-shift
 frames=${*:-5 137 555}
+shown=$dir
 dir=$(realpath "$dir")
 
 case $target in
@@ -76,5 +86,5 @@ if [ -z "$quiet" ]; then
     awk -v n="$n" 'BEGIN { printf "frame %d (%.2f s):\n", n, n / 50 }'
     chafa --size=60x30 "$dir/frame-$n.png"
   done
-  echo "saved $(for n in $frames; do printf 'frame-%s.png ' "$n"; done)"
+  echo "saved $(for n in $frames; do printf '%s/frame-%s.png ' "$shown" "$n"; done)"
 fi

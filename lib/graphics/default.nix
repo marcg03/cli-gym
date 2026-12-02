@@ -1,8 +1,9 @@
 # Tools for the graphics drills (raylib in C, GLSL shaders). Everything renders
 # headless: Xvfb is the screen and Mesa's llvmpipe draws on the CPU, so no GPU
-# and no display are needed. A challenge adds them with
-#   tools = pkgs: import ../../lib/graphics pkgs;
-pkgs:
+# and no display are needed. A drill adds them with
+#   tools = pkgs: import ../../lib/graphics pkgs ./.;
+# where ./. is its folder: start/ plus solution.sh make the official program.
+pkgs: drill:
 let
   inherit (pkgs) lib;
 
@@ -23,8 +24,27 @@ let
     cc ${./shader-view.c} -lraylib -o $out/bin/shader-view
   '';
 
+  # The official solution: start/ with solution.sh applied, built if it has a
+  # Makefile. `render --solution`, `play --solution` and `solution` use it.
+  official = pkgs.runCommandCC "official" { nativeBuildInputs = [ pkgs.gnumake pkgConfig ]; } ''
+    cp -r --no-preserve=mode ${drill + "/start"} $out
+    cd $out
+    bash ${drill + "/solution.sh"}
+    if [ -e Makefile ]; then make; fi
+  '';
+
+  # `solution`: prints the official code.
+  solution = pkgs.writeShellScriptBin "solution" ''
+    cd ${official}
+    for f in main.c shader.frag; do
+      [ -e "$f" ] && { echo "Official $f:"; echo; cat "$f"; }
+    done
+    exit 0
+  '';
+
   # Software OpenGL: Mesa's llvmpipe, for Xvfb and for the program.
   glEnv = {
+    GYM_OFFICIAL = "${official}";
     LIBGL_ALWAYS_SOFTWARE = "1";
     LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
     __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";
@@ -48,4 +68,4 @@ let
     text = builtins.readFile ./play.sh;
   };
 in
-with pkgs; [ gcc gnumake pkgConfig glslang chafa imagemagick render play ]
+with pkgs; [ gcc gnumake pkgConfig glslang chafa imagemagick render play solution ]

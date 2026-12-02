@@ -1,9 +1,14 @@
-# play ./main | play shader.frag: runs it for real, in a window on your
+# play ./main | play shader.frag | play --solution: runs it (or the official
+# solution) for real, in a window on your
 # desktop, with the real clock and your keyboard and mouse. Just for fun: the
 # checks use render. OpenGL is Mesa's llvmpipe, on the CPU.
 target=${1:-}
+if [ "$target" = --solution ]; then
+  target=$GYM_OFFICIAL/main
+  [ -e "$GYM_OFFICIAL/shader.frag" ] && target=$GYM_OFFICIAL/shader.frag
+fi
 if [ -z "$target" ]; then
-  echo "usage: play ./main | play shader.frag" >&2
+  echo "usage: play ./main | play shader.frag | play --solution" >&2
   exit 2
 fi
 if [ -z "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
