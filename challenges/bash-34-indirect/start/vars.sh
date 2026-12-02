@@ -1,0 +1,3 @@
+DB_HOST=db1.gym
+DB_PORT=5432
+CACHE_HOST=cache.gym

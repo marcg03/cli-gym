@@ -1,0 +1,4 @@
+{
+  inputs.helpers.url = "git+file://@HELPERS@";
+  outputs = { self, helpers }: { answer = helpers.lib.double 21; };
+}

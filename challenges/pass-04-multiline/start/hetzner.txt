@@ -1,0 +1,3 @@
+teal-badger-61
+user: marcg
+url: https://console.hetzner.com

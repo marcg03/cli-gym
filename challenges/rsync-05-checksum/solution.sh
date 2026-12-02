@@ -1,0 +1,1 @@
+rsync -ac data/ copy/

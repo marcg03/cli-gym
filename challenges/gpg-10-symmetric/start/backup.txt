@@ -1,0 +1,2 @@
+restic repository: /mnt/restic-data-backup
+restic password: tidy-otter-71

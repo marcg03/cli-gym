@@ -5,7 +5,7 @@
   answer = ./README.md;
   check = ../../lib/drill-check.sh;
   start = ./start;
-  tools = [ "helix" ];
+  tools = p: [ p.helix ];
   open = "hx cache.conf";
   keys = [ "%" "s" "tmp_" "Enter" "c" "cache_" "Escape" ":wq" "Enter" ];
 }

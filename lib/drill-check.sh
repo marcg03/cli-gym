@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # The check shared by the drills. It runs the drill's solution.sh on a fresh copy
-# of its start/ folder (if it has one), or takes the drill's want/ folder of
-# expected files, then compares every file there with the file of the same name in
-# the current folder (/root when you play). A file of start/ that is missing there
-# must be gone too. With a file named unordered in
-# the drill, line order doesn't count.
+# of its start/ folder (if it has one), after its init.sh (if it has one), or takes
+# the drill's want/ folder of expected files, then compares every file there with
+# the file of the same name in the current folder (/root when you play). A file of
+# start/ that is missing there must be gone too. With a file named unordered in the
+# drill, line order doesn't count. Files inside .git folders are not compared.
 # Exit 0 = solved.
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -13,7 +13,8 @@ if [ -d "$CHALLENGE/want" ]; then
   cp -r --no-preserve=mode "$CHALLENGE/want/." "$work/"
 else
   [ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
-  (cd "$work" && bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
+  [ -f "$CHALLENGE/init.sh" ] && (cd "$work" && HOME="$work" bash "$CHALLENGE/init.sh" >/dev/null 2>&1)
+  (cd "$work" && HOME="$work" bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
 fi
 
 # Print the first line where the expected file $1 and the player's file $2 differ.
@@ -37,7 +38,7 @@ while IFS= read -r f; do
     echo "failed: $f is not right yet"
     first_difference "$work/$f" "$f"; status=1
   fi
-done < <(cd "$work" && find . -type f -printf '%P\n' | sort)
+done < <(cd "$work" && find . -name .git -prune -o -type f -printf '%P\n' | sort)
 while IFS= read -r f; do
   if [ ! -e "$work/$f" ] && [ -e "$f" ]; then
     echo "failed: $f should be gone"; status=1

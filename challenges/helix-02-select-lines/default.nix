@@ -5,7 +5,7 @@
   answer = ./README.md;
   check = ../../lib/drill-check.sh;
   start = ./start;
-  tools = [ "helix" ];
+  tools = p: [ p.helix ];
   open = "hx server.conf";
   keys = [ "x" "x" "x" "d" ":wq" "Enter" ];
 }

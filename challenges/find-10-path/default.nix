@@ -1,6 +1,6 @@
 {
   title = "Find by a folder in the path";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

@@ -1,0 +1,1 @@
+readlink current > out.txt

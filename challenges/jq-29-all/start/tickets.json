@@ -1,0 +1,6 @@
+[
+  {"id": 1, "checks": [{"ok": true}, {"ok": true}]},
+  {"id": 2, "checks": [{"ok": true}, {"ok": false}]},
+  {"id": 3, "checks": []},
+  {"id": 4, "checks": [{"ok": true}]}
+]

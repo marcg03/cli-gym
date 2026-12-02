@@ -1,0 +1,5 @@
+[
+  {"name": "web1", "region": "eu-west"},
+  {"name": "web2", "region": "us-east"},
+  {"name": "db1", "region": "eu-west"}
+]
