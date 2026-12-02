@@ -1,6 +1,7 @@
 {
   title = "Save output and errors together";
-  difficulty = "easy";
+  difficulty = "medium";
+  kind = "react";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;

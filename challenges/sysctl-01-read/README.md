@@ -1,12 +1,10 @@
 # Answer: Read a kernel setting
 
 ```sh
-sysctl vm.swappiness           # vm.swappiness = 60
-sysctl -n vm.swappiness        # only the value
-cat /proc/sys/vm/swappiness    # the same thing as a file
-sysctl -a | grep swap          # search all of them
+sysctl -n kernel.pid_max      # same as: cat /proc/sys/kernel/pid_max
 ```
 
-- Every sysctl is a file under `/proc/sys/`, with the dots as slashes.
+- sysctl reads and writes `/proc/sys`: dots become slashes. `-a` lists all,
+  `-n` prints only the value.
 
-**Remember:** `sysctl -n key` reads a value.
+**Remember:** `sysctl -n key` = `/proc/sys/...`.

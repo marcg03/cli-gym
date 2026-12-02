@@ -1,0 +1,8 @@
+kind: Deployment
+name: web
+---
+kind: Service
+name: web
+---
+kind: ConfigMap
+name: web-env

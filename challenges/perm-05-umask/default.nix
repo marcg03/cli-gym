@@ -1,6 +1,6 @@
 {
   title = "Choose the permissions of new files";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ./check.sh;

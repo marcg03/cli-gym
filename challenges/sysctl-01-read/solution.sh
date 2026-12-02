@@ -1,1 +1,1 @@
-sysctl -n vm.swappiness > out.txt
+sysctl -n kernel.pid_max > out.txt

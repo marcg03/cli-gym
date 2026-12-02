@@ -1,1 +1,1 @@
-Turn on IPv4 forwarding (the kernel setting `net.ipv4.ip_forward`) now.
+Set the kernel setting `vm.swappiness` to 10, now, without rebooting.

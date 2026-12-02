@@ -1,0 +1,4 @@
+09:00 start
+09:05 load
+09:07 warn
+09:12 crash

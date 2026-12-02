@@ -1,0 +1,1 @@
+git diff > out.txt

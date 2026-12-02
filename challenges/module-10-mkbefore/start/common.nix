@@ -1,0 +1,3 @@
+{
+  substituters = [ "https://cache.nixos.org" ];
+}

@@ -1,1 +1,1 @@
-Save the current value of the kernel setting `vm.swappiness` to `out.txt`.
+Save the value of the kernel setting `kernel.pid_max` to `out.txt`, the value only.

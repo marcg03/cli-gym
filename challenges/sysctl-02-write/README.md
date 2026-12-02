@@ -1,12 +1,10 @@
-# Answer: Change a kernel setting
+# Answer: Change a kernel setting now
 
 ```sh
-sysctl -w net.ipv4.ip_forward=1
-echo 1 > /proc/sys/net/ipv4/ip_forward      # the same
+sysctl -w vm.swappiness=10
 ```
 
-- The change lasts until the next reboot.
-- `ip_forward=1` lets the machine route packets between its interfaces: needed
-  for a router, NAT, or containers reaching the network.
+- `-w` writes the value until reboot. To keep it, put `vm.swappiness = 10` in a
+  file in `/etc/sysctl.d/` and load it with `sysctl --system`.
 
-**Remember:** `sysctl -w key=value` changes a value now.
+**Remember:** `sysctl -w key=value`; persist in `/etc/sysctl.d/`.

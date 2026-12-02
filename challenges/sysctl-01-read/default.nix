@@ -5,5 +5,4 @@
   answer = ./README.md;
   check = ./check.sh;
   solution = ./solution.sh;
-  machine = { };
 }

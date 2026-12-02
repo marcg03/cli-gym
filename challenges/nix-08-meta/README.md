@@ -1,0 +1,10 @@
+# Answer: Read a package's description
+
+```sh
+nix eval --raw -f '<nixpkgs>' jq.meta.description
+```
+
+- `meta` holds `description`, `homepage`, `license`, `platforms`,
+  `mainProgram`, `maintainers`.
+
+**Remember:** `pkg.meta.*`.

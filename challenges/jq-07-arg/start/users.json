@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ana",
+    "age": 31,
+    "role": "admin",
+    "teams": [
+      "web",
+      "ops"
+    ],
+    "email": "ana@example.com"
+  },
+  {
+    "name": "bo",
+    "age": 27,
+    "role": "dev",
+    "teams": [
+      "web"
+    ],
+    "email": null
+  },
+  {
+    "name": "cy",
+    "age": 45,
+    "role": "dev",
+    "teams": [
+      "db",
+      "ops"
+    ],
+    "email": "cy@example.com"
+  },
+  {
+    "name": "dee",
+    "age": 19,
+    "role": "intern",
+    "teams": [],
+    "email": null
+  }
+]

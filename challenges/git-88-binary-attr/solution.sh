@@ -1,0 +1,1 @@
+echo '*.dat binary' >> .gitattributes

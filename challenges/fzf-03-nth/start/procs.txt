@@ -1,0 +1,5 @@
+sshd 101 /usr/bin/sshd -D
+ana 202 vim notes.txt
+sshuser 303 bash
+bo 404 ssh db.internal
+cy 505 tail -f /var/log/ssh.log
