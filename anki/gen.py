@@ -74,21 +74,27 @@ pre { background: #f2f2f2; padding: 0.6em; overflow-x: auto; }
 REMOTE = "github:marcg03/cli-gym/claude/main"
 RUN = (
     '<div class="run">'
-    f'<div class="cmd"><span class="where">From GitHub</span><code>nix run {REMOTE}#{{{{Id}}}}</code>'
+    f'<div class="cmd"><span class="where">From GitHub</span><code onclick="cliGymSelect(this)">nix run {REMOTE}#{{{{Id}}}}</code>'
     '<button onclick="cliGymCopy(this)">Copy</button></div>'
-    '<div class="cmd"><span class="where">In the repo</span><code>nix run .#{{Id}}</code>'
+    '<div class="cmd"><span class="where">In the repo</span><code onclick="cliGymSelect(this)">nix run .#{{Id}}</code>'
     '<button onclick="cliGymCopy(this)">Copy</button></div></div>'
     """<script>
+function cliGymSelect(el) {
+  var r = document.createRange(); r.selectNodeContents(el);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
 function cliGymCopy(b) {
-  var t = b.previousElementSibling.textContent;
-  function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200); }
-  function fallback() {
-    var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
-    try { if (document.execCommand("copy")) done(); } catch (e) {}
-    a.remove();
-  }
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
-  else fallback();
+  var code = b.previousElementSibling, t = code.textContent;
+  function say(m) { b.textContent = m; setTimeout(function () { b.textContent = "Copy"; }, 1500); }
+  cliGymSelect(code);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  if (ok) { say("Copied"); return; }
+  if (navigator.clipboard) {
+    var timer = setTimeout(function () { say("Ctrl+C"); }, 500);
+    navigator.clipboard.writeText(t).then(function () { clearTimeout(timer); say("Copied"); },
+                                          function () { clearTimeout(timer); say("Ctrl+C"); });
+  } else say("Ctrl+C");
 }
 </script>""")
 

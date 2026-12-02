@@ -29,9 +29,11 @@ later addition doesn't change the field list.
 
 The two commands come from the template and the Id field: `nix run
 github:marcg03/cli-gym/claude/main#<id>` plays from anywhere, `nix run .#<id>`
-plays from a checkout. Copy uses the clipboard API, or the older
-`execCommand("copy")` where that is missing; tapping a command also selects all
-of it, for copying by hand.
+plays from a checkout. Copy selects the command and uses
+`execCommand("copy")`, which works in desktop Anki's webview (the clipboard API
+never answers there); the clipboard API is the fallback. If both fail the
+button says Ctrl+C, with the command already selected. Clicking a command
+also selects all of it.
 
 ## One deck, with a progression
 
