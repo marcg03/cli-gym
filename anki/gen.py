@@ -67,34 +67,21 @@ pre { background: #f2f2f2; padding: 0.6em; overflow-x: auto; }
 .cmd .where { color: #888; min-width: 6em; }
 .cmd code { flex: 1; background: #f2f2f2; padding: 0.3em 0.5em; overflow-x: auto; white-space: nowrap; user-select: all; -webkit-user-select: all; }
 .nightMode .cmd code { background: #2a2a2a; }
-.cmd button { font-size: 13px; }
 """
 
-# Where the gym is played from: a copy box for each, built from the drill id.
+# Where the gym is played from: a box for each, built from the drill id; one
+# click selects the whole command for Ctrl+C. Quoted so zsh leaves # alone.
 REMOTE = "github:marcg03/cli-gym/claude/main"
 RUN = (
     '<div class="run">'
-    f'<div class="cmd"><span class="where">From GitHub</span><code onclick="cliGymSelect(this)">nix run {REMOTE}#{{{{Id}}}}</code>'
-    '<button onclick="cliGymCopy(this)">Copy</button></div>'
-    '<div class="cmd"><span class="where">In the repo</span><code onclick="cliGymSelect(this)">nix run .#{{Id}}</code>'
-    '<button onclick="cliGymCopy(this)">Copy</button></div></div>'
+    f'<div class="cmd"><span class="where">From GitHub</span>'
+    f'<code onclick="cliGymSelect(this)">nix run \'{REMOTE}#{{{{Id}}}}\'</code></div>'
+    '<div class="cmd"><span class="where">In the repo</span>'
+    '<code onclick="cliGymSelect(this)">nix run \'.#{{Id}}\'</code></div></div>'
     """<script>
 function cliGymSelect(el) {
   var r = document.createRange(); r.selectNodeContents(el);
   var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-}
-function cliGymCopy(b) {
-  var code = b.previousElementSibling, t = code.textContent;
-  function say(m) { b.textContent = m; setTimeout(function () { b.textContent = "Copy"; }, 1500); }
-  cliGymSelect(code);
-  var ok = false;
-  try { ok = document.execCommand("copy"); } catch (e) {}
-  if (ok) { say("Copied"); return; }
-  if (navigator.clipboard) {
-    var timer = setTimeout(function () { say("Ctrl+C"); }, 500);
-    navigator.clipboard.writeText(t).then(function () { clearTimeout(timer); say("Copied"); },
-                                          function () { clearTimeout(timer); say("Ctrl+C"); });
-  } else say("Ctrl+C");
 }
 </script>""")
 

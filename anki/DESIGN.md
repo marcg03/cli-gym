@@ -17,7 +17,7 @@ prefix.
 
 | Side  | Content |
 |-------|---------|
-| Front | title, `task.md`, two `nix run` commands with a Copy button, the drill id |
+| Front | title, `task.md`, two `nix run` commands, the drill id |
 | Back  | the front, then `README.md`, the **Remember** line highlighted, kind and difficulty |
 
 Grade yourself on whether you could produce the command (or the idea, for a
@@ -28,12 +28,10 @@ Run, Tool, Kind, Difficulty, Extra. Run and Extra are empty for now, kept so a
 later addition doesn't change the field list.
 
 The two commands come from the template and the Id field: `nix run
-github:marcg03/cli-gym/claude/main#<id>` plays from anywhere, `nix run .#<id>`
-plays from a checkout. Copy selects the command and uses
-`execCommand("copy")`, which works in desktop Anki's webview (the clipboard API
-never answers there); the clipboard API is the fallback. If both fail the
-button says Ctrl+C, with the command already selected. Clicking a command
-also selects all of it.
+'github:marcg03/cli-gym/claude/main#<id>'` plays from anywhere, `nix run
+'.#<id>'` plays from a checkout. The flake reference is quoted so zsh doesn't
+treat `#` as a glob. One click on a command selects all of it, for Ctrl+C
+(desktop Anki's webview doesn't let a card write to the clipboard).
 
 ## One deck, with a progression
 
