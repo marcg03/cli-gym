@@ -56,6 +56,9 @@ the share are at the top of `gen.py`.
 
 Tags: `tool::<tool>`, `area::<area>`, `kind::<kind>`, `difficulty::<level>`,
 and `foundational` or `other`, for filtered decks such as `tag:kind::react`.
+Drills listed in `anki/eval-only.txt` (they build, but nobody has played them
+yet) also get `eval-only` and a note on the back; `-tag:eval-only` leaves them
+out.
 
 ## Which build is in Anki
 
@@ -119,6 +122,8 @@ On the repo side:
 - A new drill sets `difficulty` and, if it is a gotcha or symptom, `kind`.
 - A removed drill goes in `anki/retired.txt` (one id per line). The next build
   replaces its card with a "Retired" stub tagged `retired`, so step 5 finds it.
+- A drill that was never booted goes in `anki/eval-only.txt`; take it out once
+  it has been played and works.
 - Never rename a drill id, never change the note type's fields or the ids in
   `gen.py`.
 

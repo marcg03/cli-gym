@@ -1,0 +1,13 @@
+# Answer: List the logical volumes
+
+```sh
+pvs     # physical volumes: the disks given to LVM
+vgs     # volume groups: their pooled space
+lvs     # logical volumes: the parts you use, as /dev/<vg>/<lv>
+lsblk   # shows them too, under their disks
+```
+
+- LVM puts disks in a pool and cuts volumes out of it, which you can grow, move or
+  snapshot later without repartitioning.
+
+**Remember:** `pvs`, `vgs`, `lvs`.

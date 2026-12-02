@@ -20,6 +20,8 @@ FIELDS = ["Order", "Id", "Title", "Task", "Answer", "Remember", "Run",
 
 # Drills removed from the gym: they become a "retired" stub to delete in Anki.
 RETIRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "retired.txt")
+# Drills never booted or played yet: tagged eval-only, with a note on the card.
+EVAL_ONLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval-only.txt")
 
 # Foundational tools take about 70% of each stage, other tools the rest.
 FOUNDATIONAL = set("""
@@ -52,6 +54,10 @@ AREAS = {
     "Binaries": "readelf objdump nm ldd xxd hexdump od strings asm patchelf addr2line size objcopy cxxfilt ld",
     "Python": "py",
     "Automation": "timeout flock parallel hyperfine watch entr cron",
+    "Storage": "part fs lvm luks swap raid imp dm blk vfs",
+    "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
+    "Network": "net nft",
+    "Platform": "dbus polkit pam nss logind sudo",
 }
 AREA = {tool: area for area, tools in AREAS.items() for tool in tools.split()}
 
@@ -162,18 +168,26 @@ def order(drills):
         sys.exit("unknown kind or difficulty: " + ", ".join(d["id"] for d in left))
     return out
 
-def note(d, pos, rev):
+def ids_in(path):
+    if not os.path.exists(path):
+        return []
+    return [l.split("#")[0].strip() for l in open(path) if l.split("#")[0].strip()]
+
+def note(d, pos, rev, untested):
     tool = d["tool"]
+    extra = ("<p><i>Not played yet: this drill was only evaluated, so its setup or "
+             "check may be wrong.</i></p>") if untested else ""
     return genanki.Note(
         model=MODEL,
         fields=[f"{pos:04d}", d["id"], d["title"], html(d["task"]), html(d["answer"]),
                 html("**Remember:** " + d["remember"]) if d["remember"] else "",
-                "", tool, d["kind"], d["difficulty"], ""],
+                "", tool, d["kind"], d["difficulty"], extra],
         guid=genanki.guid_for(ROOT, d["id"]),
         due=pos,
         tags=[f"tool::{tool}", "area::" + AREA.get(tool, "other").replace(" ", "_").lower(),
               f"kind::{d['kind']}", f"difficulty::{d['difficulty']}",
-              "foundational" if tool in FOUNDATIONAL else "other", f"build::{rev}"])
+              "foundational" if tool in FOUNDATIONAL else "other", f"build::{rev}"]
+             + (["eval-only"] if untested else []))
 
 def retired_note(id, pos, rev):
     return genanki.Note(
@@ -193,9 +207,10 @@ def main():
     date = os.environ.get("BUILD_DATE", "")
     deck = genanki.Deck(DECK_ID, ROOT, description=
         f"Built from cli-gym commit {rev}" + (f", {date}" if date else "") + ".")
+    untested = set(ids_in(EVAL_ONLY))
     for pos, d in enumerate(drills, 1):
-        deck.add_note(note(d, pos, rev))
-    retired = [l.split("#")[0].strip() for l in open(RETIRED)] if os.path.exists(RETIRED) else []
+        deck.add_note(note(d, pos, rev, d["id"] in untested))
+    retired = ids_in(RETIRED)
     retired = [id for id in retired if id and id not in ids
                and (not prefixes or id.startswith(tuple(prefixes)))]
     for pos, id in enumerate(retired, len(drills) + 1):
