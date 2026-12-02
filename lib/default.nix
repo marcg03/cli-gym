@@ -43,11 +43,14 @@ let
 
   # How many keys the drill's keys take: a tmux key name such as Enter or C-r is
   # one, any other word is typed letter by letter.
-  intendedKeys = c: lib.foldl' (n: w: n +
-    (if builtins.elem w [ "Enter" "Escape" "Space" "Tab" "BSpace" "Up" "Down" "Left" "Right"
-                          "Home" "End" "PageUp" "PageDown" "DC" "IC" ]
-        || builtins.match "[CM]-.+" w != null
-     then 1 else lib.stringLength w)) 0 c.keys;
+  isKeyName = w:
+    builtins.elem w [ "Enter" "Escape" "Space" "Tab" "BSpace" "Up" "Down" "Left" "Right"
+                      "Home" "End" "PageUp" "PageDown" "DC" "IC" ]
+    || builtins.match "[CM]-.+" w != null;
+  intendedKeys = c: lib.foldl' (n: w: n + (if isKeyName w then 1 else lib.stringLength w)) 0 c.keys;
+  # For the self-test: other words are typed as text (send-keys -l, or f3 would be
+  # F3), and tmux reads a word ending in ; as the end of its command unless escaped.
+  tmuxWord = w: if lib.hasSuffix ";" w then lib.removeSuffix ";" w + "\\;" else w;
 
   # The check of a key drill: the drill's own check, then the key count, which
   # never fails the drill.
@@ -197,11 +200,14 @@ let
       ${copyStart "root" c}
       cd root
       if ${keyCheck c}; then echo "the check passes on the untouched challenge"; exit 1; fi
-      tmux new-session -d -x 80 -y 24 ${opener c}
+      tmux new-session -d -x 80 -y 24 "env -u TMUX ${opener c}"
       # Wait until the program has drawn its screen, then type one key group at a time.
       for _ in $(seq 100); do tmux capture-pane -p | grep -q . && break; sleep 0.1; done
       sleep 1
-      for k in ${lib.escapeShellArgs c.keys}; do tmux send-keys -- "$k"; sleep 0.3; done
+      ${lib.concatMapStrings (w: ''
+        tmux send-keys ${lib.optionalString (!isKeyName w) "-l "}-- ${lib.escapeShellArg (tmuxWord w)}
+        sleep 0.3
+      '') c.keys}
       for _ in $(seq 100); do tmux has-session 2>/dev/null || break; sleep 0.1; done
       if tmux has-session 2>/dev/null; then
         echo "still open after the keys:"; tmux capture-pane -p; exit 1

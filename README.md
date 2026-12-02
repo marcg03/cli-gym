@@ -294,13 +294,26 @@ A prototype for now:
 vim-01-change-inside           change the text inside quotes
 vim-02-count                   repeat with a count
 vim-03-substitute              substitute in every line
+vim-04-change-to-end           change to the end of the line
+vim-05-visual-block            insert on several lines
+vim-06-macro                   record a macro
+vim-07-go-to-line              go to a line
 nvim-01-comment                comment out a line
 helix-01-select-matches        change every match at once
 helix-02-select-lines          select whole lines
+helix-03-file-end              jump to the last line
+helix-04-surround              surround with quotes
 yazi-01-copy                   copy a file into a folder
+yazi-02-new-folder             make a folder and move into it
 lazygit-01-commit-one          commit one file
 lazygit-02-discard             discard a file's changes
+lazygit-03-amend               amend the last commit
+lazygit-04-new-branch          make a branch
+tmux-01-split                  split a pane
+tmux-02-window                 open a window
 rl-03-reverse-search           search the history
+rl-04-kill-word                delete the word before the cursor
+rl-05-last-argument            reuse the last argument
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:

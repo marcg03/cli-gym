@@ -1,0 +1,4 @@
+# No welcome popups and no update checks: the gym has no network.
+disableStartupPopups: true
+update:
+  method: never
