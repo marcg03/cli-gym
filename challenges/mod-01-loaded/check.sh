@@ -4,5 +4,5 @@ fail() { echo "failed: $1"; exit 1; }
 
 a=no; [ -d /sys/module/veth ] && a=yes
 b=no; [ -d /sys/module/bridge ] && b=yes
-[ "$(cat out.txt 2>/dev/null)" = "$(printf '%s\n%s' $a $b)" ] || fail "out.txt is not right about veth and bridge"
+[ "$(cat out.txt 2>/dev/null)" = "$(printf '%s\n%s' $a $b)" ] || fail "out.txt is not two lines, yes or no for veth then for bridge, matching lsmod"
 echo right

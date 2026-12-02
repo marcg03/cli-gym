@@ -1,2 +1,2 @@
-Is the kernel module `veth` loaded? Save `yes` or `no` to `out.txt`, and the same
-for `bridge` on the second line.
+Are the kernel modules `veth` and `bridge` loaded? Save two lines to `out.txt`:
+`yes` or `no` for `veth`, then `yes` or `no` for `bridge`.

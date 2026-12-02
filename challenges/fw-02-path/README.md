@@ -12,4 +12,4 @@ cat /sys/module/firmware_class/parameters/path    # NixOS: /nix/store/...-firmwa
 - Most come from the `linux-firmware` package (NixOS: `hardware.firmware`,
   `hardware.enableRedistributableFirmware`).
 
-**Remember:** `/lib/firmware/`, and `firmware_class.path`.
+**Remember:** `firmware_class.path`, then `/lib/firmware/`.

@@ -6,7 +6,7 @@ lsns -t net
 
 ```
         NS TYPE NPROCS PID USER COMMAND
-4026531840 net     98   1 root /sbin/init
+4026531840 net     98   1 root /run/current-system/systemd/lib/systemd/systemd
 4026532310 net      1 412 root sleep infinity
 ```
 
