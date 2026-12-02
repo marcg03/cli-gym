@@ -896,29 +896,82 @@ program and logs the keys you press. `gym check` grades only the result, then sh
 how many keys you used next to the intended solution's count, for you to compare.
 To read the task again, suspend the program with Ctrl-Z, run `gym task`, and
 resume it with `fg`. A shell that `gym open` starts has a red `(open)` prompt.
-A prototype for now:
+In order, from the basics:
 
 ```
-vim-01-change-inside           change the text inside quotes
-vim-02-count                   repeat with a count
-vim-03-substitute              substitute in every line
-vim-04-change-to-end           change to the end of the line
-vim-05-visual-block            insert on several lines
-vim-06-macro                   record a macro
-vim-07-go-to-line              go to a line
+vim-01-insert                  insert text
+vim-02-append                  append to a line
+vim-03-open-line               open a new line
+vim-04-delete-char             delete a character
+vim-05-delete-line             delete a line
+vim-06-move                    move around
+vim-07-word                    move by words
+vim-08-line-end                jump to the line's end
+vim-09-go-to-line              go to a line
+vim-10-search                  search
+vim-11-count                   repeat with a count
+vim-12-change-word             change a word
+vim-13-replace-char            replace one character
+vim-14-find-char               jump to a character
+vim-15-yank-put                copy a line
+vim-16-dot                     repeat the last change
+vim-17-join                    join lines
+vim-18-change-inside           change inside quotes
+vim-19-change-to-end           change to the end of the line
+vim-20-paragraph               delete a paragraph
+vim-21-uppercase               uppercase a word
+vim-22-increment               increment a number
+vim-23-indent                  indent a line
+vim-24-visual-block            insert on several lines
+vim-25-substitute              substitute in every line
+vim-26-substitute-range        substitute on some lines
+vim-27-global                  delete every matching line
+vim-28-normal                  run normal keys on every line
+vim-29-sort                    sort lines
+vim-30-read-file               insert another file
+vim-31-write-range             save some lines to a file
+vim-32-yank-register           paste the last yank
+vim-33-named-registers         use named registers
+vim-34-macro                   record a macro
+vim-35-next-file               edit several files
+vim-36-split                   split the window
+vim-37-edit-another            open another file
 nvim-01-comment                comment out a line
-helix-01-select-matches        change every match at once
-helix-02-select-lines          select whole lines
-helix-03-file-end              jump to the last line
-helix-04-surround              surround with quotes
+helix-01-insert                insert text
+helix-02-append                append to a line
+helix-03-open-line             open a new line
+helix-04-delete-char           delete a character
+helix-05-select-word           select a word
+helix-06-select-lines          select whole lines
+helix-07-go-to-line            go to a line
+helix-08-file-end              jump to the last line
+helix-09-search                search
+helix-10-yank-paste            copy a line
+helix-11-replace-char          replace characters
+helix-12-inside-quotes         select inside quotes
+helix-13-surround              surround with quotes
+helix-14-select-matches        change every match at once
+helix-15-multi-cursor          add cursors below
+helix-16-pipe                  filter through a command
+helix-17-file-picker           open a file with the picker
+helix-18-macro                 record a macro
 yazi-01-copy                   copy a file into a folder
 yazi-02-new-folder             make a folder and move into it
-lazygit-01-commit-one          commit one file
-lazygit-02-discard             discard a file's changes
-lazygit-03-amend               amend the last commit
-lazygit-04-new-branch          make a branch
-tmux-16-split-keys             split a pane, with the keys
-tmux-17-window-keys            open a window, with the keys
+lazygit-01-commit              commit a change
+lazygit-02-commit-one          commit one file
+lazygit-03-stage-all           stage everything
+lazygit-04-discard             discard a file's changes
+lazygit-05-amend               amend the last commit
+lazygit-06-new-branch          make a branch
+lazygit-07-switch-branch       switch branches
+lazygit-08-stash               stash changes
+lazygit-09-stage-hunk          stage one hunk
+lazygit-10-reword              change a commit message
+lazygit-11-merge               merge a branch
+lazygit-12-squash              squash a commit
+lazygit-13-cherry-pick         cherry-pick a commit
+tmux-16-split-keys             split a pane
+tmux-17-window-keys            open a window
 rl-03-reverse-search           search the history
 rl-04-kill-word                delete the word before the cursor
 rl-05-last-argument            reuse the last argument
