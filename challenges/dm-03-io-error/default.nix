@@ -11,7 +11,7 @@
       wantedBy = [ "multi-user.target" ];
       after = [ "gym-setup.service" ];
       before = [ "getty.target" ];
-      path = with pkgs; [ e2fsprogs lvm2 mdadm util-linux coreutils systemd ];
+      path = with pkgs; [ kmod e2fsprogs lvm2 mdadm util-linux coreutils systemd ];
       serviceConfig.Type = "oneshot";
       script = ''
         n=$(blockdev --getsz /dev/vda)

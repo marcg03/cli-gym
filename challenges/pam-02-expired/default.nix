@@ -11,7 +11,7 @@
       wantedBy = [ "multi-user.target" ];
       after = [ "gym-setup.service" ];
       before = [ "getty.target" ];
-      path = with pkgs; [ coreutils shadow gnused ];
+      path = with pkgs; [ kmod coreutils shadow gnused ];
       serviceConfig.Type = "oneshot";
       script = ''
         chage -E 0 alice

@@ -14,7 +14,7 @@
       wantedBy = [ "multi-user.target" ];
       after = [ "gym-setup.service" ];
       before = [ "getty.target" ];
-      path = with pkgs; [ lvm2 util-linux coreutils procps systemd ];
+      path = with pkgs; [ kmod lvm2 util-linux coreutils procps systemd ];
       serviceConfig.Type = "oneshot";
       script = ''
         dmsetup create slow --table "0 $(blockdev --getsz /dev/vda) linear /dev/vda 0"

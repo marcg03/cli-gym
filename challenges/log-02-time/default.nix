@@ -10,7 +10,7 @@
       wantedBy = [ "multi-user.target" ];
       after = [ "gym-setup.service" ];
       before = [ "getty.target" ];
-      path = with pkgs; [ lvm2 util-linux coreutils procps systemd ];
+      path = with pkgs; [ kmod lvm2 util-linux coreutils procps systemd ];
       serviceConfig.Type = "oneshot";
       script = ''
         echo "<6>gym: eth1 link up" > /dev/kmsg

@@ -10,7 +10,7 @@
       wantedBy = [ "multi-user.target" ];
       after = [ "gym-setup.service" ];
       before = [ "getty.target" ];
-      path = with pkgs; [ coreutils gnused systemd ];
+      path = with pkgs; [ kmod coreutils gnused systemd ];
       serviceConfig.Type = "oneshot";
       script = ''
         cp --remove-destination "$(readlink -f /etc/nsswitch.conf)" /etc/nsswitch.conf
