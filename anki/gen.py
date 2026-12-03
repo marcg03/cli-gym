@@ -20,6 +20,10 @@ FIELDS = ["Order", "Id", "Title", "Task", "Answer", "Remember", "Run",
 
 # Drills removed from the gym: they become a "retired" stub to delete in Anki.
 RETIRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "retired.txt")
+# Concept cards: plain question and answer, one file per tool (see DESIGN.md).
+CARDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cards")
+CONCEPT_MODEL_ID = 1764547202
+CONCEPT_FIELDS = ["Order", "Id", "Front", "Back", "Tool", "Kind", "Difficulty", "Extra"]
 # Drills never booted or played yet: tagged eval-only, with a note on the card.
 EVAL_ONLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval-only.txt")
 
@@ -108,6 +112,17 @@ MODEL = genanki.Model(
     }],
     css=CSS, sort_field_index=0)  # Order: the browser's Sort Field column
 
+CONCEPT_MODEL = genanki.Model(
+    CONCEPT_MODEL_ID, "cli-gym concept",
+    fields=[{"name": n} for n in CONCEPT_FIELDS],
+    templates=[{
+        "name": "Concept",
+        "qfmt": '{{Front}}<div class="meta">{{Tool}}</div>',
+        "afmt": '{{FrontSide}}<hr id="answer">{{Back}}{{#Extra}}<div>{{Extra}}</div>{{/Extra}}'
+                '<div class="meta">{{Kind}}, {{Difficulty}}</div>',
+    }],
+    css=CSS, sort_field_index=0)
+
 def html(text):
     return markdown.markdown(text, extensions=["fenced_code"])
 
@@ -137,6 +152,36 @@ def load(dir, id):
         "remember": m.group(1).strip() if m else "",
     }
 
+def load_concepts(dir):
+    """anki/cards/<tool>.md: each card is a `## <name>` heading, optionally
+    `## <name> (medium)` or `(hard, react)`, then the front, a line `---`,
+    and the back, in Markdown. The card id is <tool>/<name>."""
+    out = []
+    for file in sorted(os.listdir(dir)) if os.path.isdir(dir) else []:
+        if not file.endswith(".md"):
+            continue
+        tool = file[:-3]
+        text = open(f"{dir}/{file}").read()
+        for i, part in enumerate(re.split(r"^## ", text, flags=re.M)[1:]):
+            head, _, body = part.partition("\n")
+            m = re.match(r"^(\S+)\s*(?:\(([^)]*)\))?\s*$", head)
+            if not m:
+                sys.exit(f"{file}: bad card heading: {head}")
+            attrs = [a.strip() for a in (m.group(2) or "").split(",") if a.strip()]
+            front, sep, back = ("\n" + body).partition("\n---\n")
+            if not sep:
+                sys.exit(f"{file}: card {m.group(1)} has no --- line between front and back")
+            out.append({
+                "id": f"{tool}/{m.group(1)}", "tool": tool, "concept": True, "index": i,
+                "kind": "react" if "react" in attrs else "remember",
+                "difficulty": next((a for a in attrs if a in ("easy", "medium", "hard")), "easy"),
+                "front": front.strip(), "back": back.strip(),
+            })
+    ids = [c["id"] for c in out]
+    if len(ids) != len(set(ids)):
+        sys.exit("duplicate concept card ids")
+    return out
+
 def position(d):
     """A drill's place in the new-card queue, computed from the drill alone so
     it never changes when other drills are added: the stage, then a fixed
@@ -159,7 +204,9 @@ def order(drills):
     out = []
     for ds in slots.values():
         ps = sorted(position(d) for d in ds)
-        ds = sorted(ds, key=lambda d: (number_of(d["id"]), d["id"]))
+        # concept cards first, in file order, then the drills in id order
+        ds = sorted(ds, key=lambda d: (not d.get("concept"), d.get("index", 0),
+                                       number_of(d["id"]), d["id"]))
         out += zip(ps, ds)
     return sorted(out, key=lambda pd: (pd[0], pd[1]["id"]))
 
@@ -184,7 +231,27 @@ def note(d, pos, rev, untested):
               "foundational" if tool in FOUNDATIONAL else "other", f"build::{rev}"]
              + (["eval-only"] if untested else []))
 
+def concept_guid(id):
+    return genanki.guid_for(ROOT, "concept", id)
+
+def concept_note(c, pos, rev):
+    tool = c["tool"]
+    return genanki.Note(
+        model=CONCEPT_MODEL,
+        fields=[f"{pos:06d}", c["id"], html(c["front"]), html(c["back"]), tool,
+                c["kind"], c["difficulty"], ""],
+        guid=concept_guid(c["id"]), due=pos,
+        tags=[f"tool::{tool}", "area::" + AREA.get(tool, "other").replace(" ", "_").lower(),
+              f"kind::{c['kind']}", f"difficulty::{c['difficulty']}",
+              "foundational" if tool in FOUNDATIONAL else "other", "concept", f"build::{rev}"])
+
 def retired_note(id, pos, rev):
+    if "/" in id:  # a concept card keeps its own note type
+        return genanki.Note(
+            model=CONCEPT_MODEL,
+            fields=[f"{pos:06d}", id, f"<p>Retired: {id}</p>",
+                    "<p>This card was removed. Delete this note.</p>", id.split("/")[0], "", "", ""],
+            guid=concept_guid(id), due=pos, tags=["retired", f"build::{rev}"])
     return genanki.Note(
         model=MODEL,
         fields=[f"{pos:06d}", id, f"Retired: {id}",
@@ -197,20 +264,23 @@ def main():
     ids = [id for id in sorted(os.listdir(src))
            if os.path.isfile(f"{src}/{id}/task.md")
            and (not prefixes or id.startswith(tuple(prefixes)))]
-    drills = order([load(f"{src}/{id}", id) for id in ids])
+    concepts = [c for c in load_concepts(CARDS) if not prefixes or c["id"].startswith(tuple(prefixes))]
+    drills = order([load(f"{src}/{id}", id) for id in ids] + concepts)
     rev = os.environ.get("BUILD_REV", "unknown")
     date = os.environ.get("BUILD_DATE", "")
     deck = genanki.Deck(DECK_ID, ROOT, description=
         f"Built from cli-gym commit {rev}" + (f", {date}" if date else "") + ".")
     untested = set(ids_in(EVAL_ONLY))
     for pos, d in drills:
-        deck.add_note(note(d, pos, rev, d["id"] in untested))
+        deck.add_note(concept_note(d, pos, rev) if d.get("concept")
+                      else note(d, pos, rev, d["id"] in untested))
     retired = ids_in(RETIRED)
     retired = [id for id in retired if id and id not in ids
+               and id not in {c["id"] for c in concepts}
                and (not prefixes or id.startswith(tuple(prefixes)))]
     for pos, id in enumerate(retired, 900000):
         deck.add_note(retired_note(id, pos, rev))
     genanki.Package(deck).write_to_file(out)
-    print(f"{len(drills)} drills and {len(retired)} retired notes, build {rev} -> {out}")
+    print(f"{len(drills) - len(concepts)} drills, {len(concepts)} concept cards and {len(retired)} retired notes, build {rev} -> {out}")
 
 main()

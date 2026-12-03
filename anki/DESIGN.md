@@ -33,6 +33,42 @@ The two commands come from the template and the Id field: `nix run
 treat `#` as a glob. One click on a command selects all of it, for Ctrl+C
 (desktop Anki's webview doesn't let a card write to the clipboard).
 
+## Concept cards
+
+Some things are just facts to memorize, not worth a drill: what a capability
+allows, what a process state means. Those are plain question and answer
+cards, written in `anki/cards/<tool>.md`, one file per tool (the tool is the
+file name, as in the drill ids: `cap.md`, `proc.md`):
+
+```markdown
+# Linux capabilities
+
+## net-bind-service
+What does `CAP_NET_BIND_SERVICE` allow?
+---
+Binding to ports below 1024 without being root.
+
+## sys-admin (medium)
+Why is `CAP_SYS_ADMIN` called "the new root"?
+---
+It covers mounts, namespaces and dozens of other admin operations.
+```
+
+- Each card starts with `## <name>`; its id is `<tool>/<name>`
+  (`cap/net-bind-service`). Like a drill id, it must never be renamed.
+- Optional attributes in parentheses after the name: `medium` or `hard`
+  (default easy) and `react` (default remember).
+- The front and the back are Markdown, split by a line `---`.
+  Text before the first card (a `#` title) is ignored.
+- To remove a card, add its id to `anki/retired.txt`.
+
+They go in the same deck with their own note type, `cli-gym concept` (fields
+Order, Id, Front, Back, Tool, Kind, Difficulty, Extra), so the drill note type
+never changes. They follow the same progression as the drills, and within a
+tool and stage the concept cards come first, in file order, before that tool's
+drills. They are tagged `concept`, so `tag:concept` or `-tag:concept` picks
+them out.
+
 ## One deck, with a progression
 
 Everything is in one deck, `cli-gym`. The order of new cards is the
@@ -132,8 +168,8 @@ On the repo side:
   replaces its card with a "Retired" stub tagged `retired`, so step 5 finds it.
 - A drill that was never booted goes in `anki/eval-only.txt`; take it out once
   it has been played and works.
-- Never rename a drill id, never change the note type's fields or the ids in
-  `gen.py`.
+- Never rename a drill id or a concept card id, never change the note types'
+  fields or the ids in `gen.py`.
 
 ## Open questions
 
