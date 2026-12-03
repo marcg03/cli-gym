@@ -1086,6 +1086,11 @@ fds-03-exec-open               keep a file open in your shell
 fds-04-pipe-peer               find the other end of a pipe
 cred-01-uids                   read a process's real and effective uid
 cred-02-no-new-privs           run a program without setuid powers
+maps-01-libs                   list the libraries a process has loaded
+maps-02-rss                    read a process's resident memory
+clone-01-threads               count a process's threads
+clone-02-tid                   find a thread by its name
+poll-01-blocked                see which system call a process waits in
 ```
 
 Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but
