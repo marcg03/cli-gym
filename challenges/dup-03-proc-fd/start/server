@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+exec > /tmp/srv-$RANDOM$RANDOM.log 2>&1
+exec sleep 600
