@@ -1091,6 +1091,16 @@ maps-02-rss                    read a process's resident memory
 clone-01-threads               count a process's threads
 clone-02-tid                   find a thread by its name
 poll-01-blocked                see which system call a process waits in
+pthread-01-join                wait for threads to finish
+pthread-02-tsan                find a data race with ThreadSanitizer
+pthread-03-mutex               fix a race with a mutex
+pthread-04-condvar             wait on a condition variable
+pthread-05-reentrant           replace a thread-unsafe function
+omp-01-build                   build with OpenMP
+omp-02-num-threads             choose the number of OpenMP threads
+omp-03-parallel-for            parallelize a loop
+omp-04-reduction               sum in parallel with a reduction
+omp-05-schedule                balance uneven loop iterations
 ```
 
 Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but
