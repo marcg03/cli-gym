@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "progress: 3 of 3 done"
+echo "warning: disk 91% full" >&2
