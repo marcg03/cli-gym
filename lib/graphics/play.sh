@@ -3,8 +3,9 @@
 # (left or right) name and place the window, for gym check (window.c).
 target=${1:-}
 if [ "$target" = --solution ]; then
+  # A raylib drill can ship a shader too: its program comes first.
   target=$GYM_OFFICIAL/main
-  [ -e "$GYM_OFFICIAL/shader.frag" ] && target=$GYM_OFFICIAL/shader.frag
+  [ -e "$target" ] || target=$GYM_OFFICIAL/shader.frag
 fi
 if [ -z "$target" ]; then
   echo "usage: play ./main | play shader.frag | play --solution" >&2
