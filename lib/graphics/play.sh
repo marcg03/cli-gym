@@ -20,11 +20,14 @@ case $target in
   *.frag)
     [ -f "$target" ] || { echo "play: $target does not exist" >&2; exit 2; }
     # A clear compile error beats a blank window.
-    if ! log=$(glslangValidator "$target"); then
-      echo "play: $target does not compile:" >&2
-      echo "$log" | grep -v '^\S*\.frag$' >&2
-      exit 1
-    fi
+    for f in "$target" "$(dirname "$target")/shader.vert"; do
+      [ -e "$f" ] || continue
+      if ! log=$(glslangValidator "$f"); then
+        echo "play: $f does not compile:" >&2
+        echo "$log" | grep -v '^\S*\.\(frag\|vert\)$' >&2
+        exit 1
+      fi
+    done
     # GLSL ES 1.00 (WebGL 1) needs an OpenGL ES context.
     viewer=shader-view
     [ "$(head -n 1 "$target")" = "#version 100" ] && viewer=shader-view-es

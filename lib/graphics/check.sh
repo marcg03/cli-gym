@@ -8,6 +8,9 @@ if [ -e Makefile ]; then
   target=./main
 else
   glslangValidator shader.frag >/dev/null || { glslangValidator shader.frag; echo "failed: shader.frag does not compile"; exit 1; }
+  if [ -e shader.vert ]; then
+    glslangValidator shader.vert >/dev/null || { glslangValidator shader.vert; echo "failed: shader.vert does not compile"; exit 1; }
+  fi
   target=./shader.frag
 fi
 if [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
