@@ -1208,9 +1208,9 @@ differs in GLSL ES 1.00, the language of WebGL 1: a shader that starts with
 `#version 100` runs on OpenGL ES 2.0, as in a browser.
 
 Each drill has an official solution: `play --solution` runs it, `solution` prints
-its code. `gym check` builds yours and runs it next to the official one, in one
-window (Xephyr, so it needs X11 or XWayland): yours on the left. You judge
-whether yours does the same. Their self-test only builds the official solution.
+its code. `gym check` builds yours and runs it next to the official one in two
+windows; you judge whether yours does the same. Their self-test only builds the
+official solution.
 
 ```
 raylib-01-rectangle            draw a rectangle
