@@ -1,0 +1,1 @@
+mkfifo jobs.fifo
