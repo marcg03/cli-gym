@@ -1,0 +1,19 @@
+{
+  title = "Read a boot by its ID";
+  difficulty = "easy";
+  task = ./task.md;
+  answer = ./README.md;
+  check = ./check.sh;
+  solution = ./solution.sh;
+  machine = { pkgs, ... }: {
+    systemd.services.gym-world = {
+      wantedBy = [ "multi-user.target" ];
+      after = [ "gym-setup.service" ];
+      before = [ "getty.target" ];
+      path = with pkgs; [ coreutils ];
+      environment.JOURNAL_REMOTE = "${pkgs.systemd}/lib/systemd/systemd-journal-remote";
+      serviceConfig.Type = "oneshot";
+      script = "bash ${../../lib/old-boots.sh} < ${./boots.txt}";
+    };
+  };
+}
