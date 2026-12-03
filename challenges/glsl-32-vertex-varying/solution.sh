@@ -1,0 +1,16 @@
+cat > shader.vert <<'EOF'
+#version 330
+
+in vec3 vertexPosition;
+in vec2 vertexTexCoord;
+in vec4 vertexColor;
+uniform mat4 mvp;
+out vec4 fragColor;
+out float shade;
+
+void main() {
+    fragColor = vertexColor;
+    shade = vertexPosition.x / 400.0;
+    gl_Position = mvp * vec4(vertexPosition, 1.0);
+}
+EOF
