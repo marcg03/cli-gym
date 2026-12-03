@@ -1,0 +1,41 @@
+boot 8
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.402s (kernel) + 3.811s (userspace) = 5.213s.
+backup.service|6|backup ok: 1840 files, 212 MiB
+systemd|6|System is powering down.
+boot 7
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.398s (kernel) + 3.604s (userspace) = 5.002s.
+backup.service|6|backup ok: 1851 files, 214 MiB
+systemd|6|System is powering down.
+boot 6
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.411s (kernel) + 3.722s (userspace) = 5.133s.
+backup.service|6|backup ok: 1866 files, 219 MiB
+systemd|6|System is powering down.
+boot 5
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.405s (kernel) + 3.950s (userspace) = 5.355s.
+backup.service|6|backup ok: 1873 files, 220 MiB
+systemd|6|System is powering down.
+boot 4
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.399s (kernel) + 3.877s (userspace) = 5.276s.
+backup.service|3|backup failed: /srv/backup: No space left on device
+systemd|6|System is powering down.
+boot 3
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+kernel|4|EXT4-fs warning (device vdb): ext4_end_bio: I/O error 10 writing to inode 12
+systemd|6|Startup finished in 1.420s (kernel) + 30.317s (userspace) = 31.737s.
+backup.service|3|backup failed: /srv/backup: No space left on device
+kernel|2|watchdog: BUG: soft lockup - CPU#0 stuck for 23s! [backup:412]
+boot 2
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.401s (kernel) + 4.208s (userspace) = 5.609s.
+backup.service|3|backup failed: /srv/backup: No space left on device
+systemd|6|System is powering down.
+boot 1
+kernel|6|Linux version 6.18.64 (nixbld@localhost)
+systemd|6|Startup finished in 1.396s (kernel) + 4.689s (userspace) = 6.085s.
+backup.service|3|backup failed: /srv/backup: No space left on device
+systemd|6|System is powering down.
