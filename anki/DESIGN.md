@@ -47,12 +47,16 @@ Each drill says its kind and difficulty in `default.nix`: `difficulty = "easy"`
 (easy, medium or hard) and `kind = "react"` for a gotcha or symptom drill
 (default `remember`, one flag or option).
 
-Within a stage, about 70% of the cards come from foundational tools (shell
-suites, bash, zsh, the text tools, find, xargs, perm, user, proc, git, ssh,
-systemd) and 30% from the others. Each tool's drills are spread evenly over the
-stage, in id order, and the same tool never comes twice in a row. When a stage
-runs out of foundational drills, the rest of it is other tools. The list and
-the share are at the top of `gen.py`.
+Within a stage the cards are shuffled, but the shuffle is fixed: each drill's
+place comes from a hash of its id, so it is the same in every build and doesn't
+move when other drills are added. A new drill lands at its own place among the
+cards you haven't seen yet, and a batch of new drills is spread through the
+queue, not stacked at the front. Foundational tools (shell suites, bash, zsh,
+the text tools, find, xargs, perm, user, proc, git, ssh, systemd, and the nix
+store, generation, registry and rebuild drills) fall in the first 70% of each
+stage, so they come sooner and run out first. Within one tool and stage, the
+drills keep id order, so a tool's basics come before its later drills. The
+list and the share are at the top of `gen.py`.
 
 Tags: `tool::<tool>`, `area::<area>`, `kind::<kind>`, `difficulty::<level>`,
 and `foundational` or `other`, for filtered decks such as `tag:kind::react`.
@@ -107,15 +111,19 @@ On Marc's side, each time:
 4. The import log should say *N new, M updated*, and nothing conflicting.
 5. If the log lists retired notes: Browse, search `tag:retired`, select all,
    delete. `deck:cli-gym -tag:build::<commit>` should then find nothing.
-6. Optional, to put new drills where they belong in the progression: Browse,
-   switch to cards, search `deck:cli-gym is:new`, sort by the Sort Field
-   column (Order), select all, Cards > Reposition: start 0, step 1, randomize
-   and shift off. Only new cards move; studied cards are untouched.
 
-New drills arrive already placed by Order; step 6 is only needed because the
-new cards you haven't seen yet keep their old place. The deck options must
-show new cards in deck order (Anki's default: gather order *Deck*, sort order
-*Card type, then order gathered*), not random.
+New drills arrive at their place in the progression, so there is nothing to
+reposition. Don't use Reposition on this deck: it renumbers the cards and new
+drills would no longer fall in among them. The deck options must show new
+cards in deck order (Anki's default: gather order *Deck*, sort order *Card
+type, then order gathered*), not random.
+
+Cards you haven't seen keep the place they had when first imported. To give
+them the current one (once after the switch to fixed places, or after drills
+change difficulty), delete the unseen cards and import again: Browse, search
+`deck:cli-gym is:new`, select all, Notes > Delete, then File > Import. Unseen
+cards have no review history, so nothing is lost but flags or suspensions on
+cards you never studied.
 
 On the repo side:
 

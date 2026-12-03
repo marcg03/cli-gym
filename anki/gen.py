@@ -23,12 +23,14 @@ RETIRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "retired.txt"
 # Drills never booted or played yet: tagged eval-only, with a note on the card.
 EVAL_ONLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval-only.txt")
 
-# Foundational tools take about 70% of each stage, other tools the rest.
+# Foundational tools come in the first EARLY of each stage, other tools spread
+# over all of it.
 FOUNDATIONAL = set("""
     shell redirect pipe expand quote flow script env job hist rl bash zsh
     grep sed awk cut sort uniq tr head tail wc find xargs perm user proc git ssh
     svc unit timer journal sd store gen registry rebuild""".split())
-SHARE = 0.7
+EARLY = 0.7
+STAGE_SPAN = 100000  # positions per stage: 100000 to 499999
 
 # Progression: stages of (kind, difficulty), played in this order.
 STAGES = [
@@ -109,13 +111,13 @@ MODEL = genanki.Model(
 def html(text):
     return markdown.markdown(text, extensions=["fenced_code"])
 
-def tool_of(id):
-    m = re.match(r"^(.*?)-\d{2,3}-", id)
-    return m.group(1) if m else "challenge"
-
 def number_of(id):
     m = re.match(r"^.*?-(\d{2,3})-", id)
     return int(m.group(1)) if m else 0
+
+def tool_of(id):
+    m = re.match(r"^(.*?)-\d{2,3}-", id)
+    return m.group(1) if m else "challenge"
 
 def attr(text, name, default):
     m = re.search(rf'\b{name} = "([^"]*)"', text)
@@ -135,39 +137,31 @@ def load(dir, id):
         "remember": m.group(1).strip() if m else "",
     }
 
-def phase(tool):
-    return (zlib.crc32(tool.encode()) % 1000 + 1) / 1001
-
-def interleave(drills):
-    """Order one stage: about SHARE foundational, spread every tool evenly
-    over the stage, and never the same tool twice in a row when avoidable."""
-    pools = {}
-    for d in sorted(drills, key=lambda d: (d["tool"], number_of(d["id"]), d["id"])):
-        pools.setdefault(d["tool"] in FOUNDATIONAL, {}).setdefault(d["tool"], []).append(d)
-    total = {t: len(ds) for group in pools.values() for t, ds in group.items()}
-    done = {t: 0 for t in total}
-    out, last, nf = [], None, 0
-    while len(out) < len(drills):
-        f = pools.get(True, {}); o = pools.get(False, {})
-        f_ok = any(f.values()); o_ok = any(o.values())
-        found = f_ok and (not o_ok or nf < SHARE * (len(out) + 1))
-        group = f if found else o
-        # each tool's drills are due at even steps over the stage, starting at
-        # a fixed offset taken from its name; the most overdue goes next
-        tools = sorted((t for t, ds in group.items() if ds),
-                       key=lambda t: (t == last, (done[t] + phase(t)) / total[t], t))
-        t = tools[0]
-        out.append(group[t].pop(0)); done[t] += 1; last = t; nf += found
-    return out
+def position(d):
+    """A drill's place in the new-card queue, computed from the drill alone so
+    it never changes when other drills are added: the stage, then a fixed
+    shuffle from a hash of the id. Foundational drills fall in the first
+    EARLY of the stage, so they come sooner and run out first."""
+    stage = next((i for i, st in enumerate(STAGES) if (d["kind"], d["difficulty"]) in st), None)
+    if stage is None:
+        sys.exit(f"unknown kind or difficulty: {d['id']}")
+    h = zlib.crc32(d["id"].encode()) / 2**32
+    if d["tool"] in FOUNDATIONAL:
+        h *= EARLY
+    return (stage + 1) * STAGE_SPAN + int(h * (STAGE_SPAN - 1))
 
 def order(drills):
+    """(position, drill) pairs in queue order. Within a tool and stage, the
+    drills take that tool's positions in id order, so its basics come first."""
+    slots = {}
+    for d in drills:
+        slots.setdefault((d["tool"], position(d) // STAGE_SPAN), []).append(d)
     out = []
-    for stage in STAGES:
-        out += interleave([d for d in drills if (d["kind"], d["difficulty"]) in stage])
-    left = [d for d in drills if d not in out]
-    if left:
-        sys.exit("unknown kind or difficulty: " + ", ".join(d["id"] for d in left))
-    return out
+    for ds in slots.values():
+        ps = sorted(position(d) for d in ds)
+        ds = sorted(ds, key=lambda d: (number_of(d["id"]), d["id"]))
+        out += zip(ps, ds)
+    return sorted(out, key=lambda pd: (pd[0], pd[1]["id"]))
 
 def ids_in(path):
     if not os.path.exists(path):
@@ -180,7 +174,7 @@ def note(d, pos, rev, untested):
              "check may be wrong.</i></p>") if untested else ""
     return genanki.Note(
         model=MODEL,
-        fields=[f"{pos:04d}", d["id"], d["title"], html(d["task"]), html(d["answer"]),
+        fields=[f"{pos:06d}", d["id"], d["title"], html(d["task"]), html(d["answer"]),
                 html("**Remember:** " + d["remember"]) if d["remember"] else "",
                 "", tool, d["kind"], d["difficulty"], extra],
         guid=genanki.guid_for(ROOT, d["id"]),
@@ -193,7 +187,7 @@ def note(d, pos, rev, untested):
 def retired_note(id, pos, rev):
     return genanki.Note(
         model=MODEL,
-        fields=[f"{pos:04d}", id, f"Retired: {id}",
+        fields=[f"{pos:06d}", id, f"Retired: {id}",
                 "<p>This drill was removed from the gym. Delete this note.</p>",
                 "", "", "", tool_of(id), "", "", ""],
         guid=genanki.guid_for(ROOT, id), due=pos, tags=["retired", f"build::{rev}"])
@@ -209,12 +203,12 @@ def main():
     deck = genanki.Deck(DECK_ID, ROOT, description=
         f"Built from cli-gym commit {rev}" + (f", {date}" if date else "") + ".")
     untested = set(ids_in(EVAL_ONLY))
-    for pos, d in enumerate(drills, 1):
+    for pos, d in drills:
         deck.add_note(note(d, pos, rev, d["id"] in untested))
     retired = ids_in(RETIRED)
     retired = [id for id in retired if id and id not in ids
                and (not prefixes or id.startswith(tuple(prefixes)))]
-    for pos, id in enumerate(retired, len(drills) + 1):
+    for pos, id in enumerate(retired, 900000):
         deck.add_note(retired_note(id, pos, rev))
     genanki.Package(deck).write_to_file(out)
     print(f"{len(drills)} drills and {len(retired)} retired notes, build {rev} -> {out}")
