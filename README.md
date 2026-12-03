@@ -1073,6 +1073,13 @@ dup-02-dup2                    see the dup2 behind a redirection
 dup-03-proc-fd                 see where a process writes
 dup-04-cloexec                 stop a child inheriting a file
 wait-01-orphan                 find who adopts an orphan
+pgrp-01-pgid                   find a job's process group
+sig-01-ignored                 find which signal a process ignores
+sig-02-nohup                   keep a job alive after logout
+sig-03-kill-group              signal a whole process group
+sig-04-stopped                 wake a stopped process
+sig-05-sigpipe                 read a pipeline member's exit status
+tty-01-controlling             find your terminal
 ```
 
 Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but

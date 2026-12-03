@@ -189,3 +189,4 @@ uring-01-denied
 vfs-01-inotifywait
 exec-02-setuid
 exec-03-ambient
+tty-01-controlling
