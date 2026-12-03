@@ -63,6 +63,7 @@ AREAS = {
     "Storage": "part fs lvm luks swap raid imp dm blk vfs",
     "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
     "Network": "net nft",
+    "Processes": "fork exec dup wait sig pgrp tty fds cred maps clone errno poll pthread omp",
     "Platform": "dbus polkit pam nss logind sudo",
     "Graphics": "raylib glsl",
 }

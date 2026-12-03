@@ -1063,6 +1063,16 @@ sudo-04-rule                   allow one command with sudo
 sudo-05-parse-error            fix a broken sudoers file
 ltrace-02-getenv               find the variable a program reads
 sysctl-03-persist              keep a kernel setting after reboot
+fork-01-pipeline               count the processes of a pipeline
+fork-02-source                 run a script in your own shell
+exec-01-builtin                let a wrapper become the program
+exec-02-setuid                 run a program as its owner
+exec-03-ambient                keep a capability across exec
+dup-01-order                   send output and errors to one file
+dup-02-dup2                    see the dup2 behind a redirection
+dup-03-proc-fd                 see where a process writes
+dup-04-cloexec                 stop a child inheriting a file
+wait-01-orphan                 find who adopts an orphan
 ```
 
 Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but

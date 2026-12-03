@@ -187,3 +187,5 @@ udev-02-symlink
 udev-03-broken-rule
 uring-01-denied
 vfs-01-inotifywait
+exec-02-setuid
+exec-03-ambient
