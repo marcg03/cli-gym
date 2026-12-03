@@ -1,0 +1,5 @@
+{
+  outputs = { self }: {
+    version = "unknown";
+  };
+}
