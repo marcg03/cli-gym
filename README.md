@@ -1201,7 +1201,8 @@ rl-05-last-argument            reuse the last argument
 Graphics drills open windows on your desktop, with OpenGL from Mesa's
 llvmpipe on the CPU, so there is no GPU to set up. Start them from a terminal on
 your desktop: the sandbox passes your Wayland or X11 display through for these
-drills (the VM has none). `play ./main` or `play shader.frag` runs yours.
+drills (the VM has none). `play ./main` or `play shader.frag` runs yours; a
+`shader.vert` next to `shader.frag` is used as its vertex shader.
 
 The GLSL drills use desktop GLSL 330. The `glsl-*-es-*` drills then cover what
 differs in GLSL ES 1.00, the language of WebGL 1: a shader that starts with
@@ -1249,6 +1250,10 @@ raylib-40-replay               replay recorded input
 raylib-41-rlgl                 transform with rlgl
 raylib-42-tile                 tile a texture
 raylib-43-texcoords            give vertices texture coordinates
+raylib-44-camera-rotation      turn the view with a camera
+raylib-45-zoom-mouse           zoom toward the mouse
+raylib-46-orthographic         use an orthographic camera
+raylib-47-update-camera        let raylib move the camera
 glsl-01-solid-color            paint one color
 glsl-02-gradient               fade across the window
 glsl-03-circle                 draw a circle
@@ -1278,6 +1283,12 @@ glsl-27-uv-color               see the UVs as colors
 glsl-28-uv-scroll              scroll a texture
 glsl-29-pixelate               pixelate
 glsl-30-sphere-uv              wrap a picture on a sphere
+glsl-31-vertex-position        place vertices with mvp
+glsl-32-vertex-varying         pass a value to the fragment shader
+glsl-33-vertex-move            move a shape in the vertex shader
+glsl-34-vertex-wave            wave a mesh
+glsl-35-vertex-rotate          rotate with a mat2
+glsl-36-es-vertex              WebGL 1: write a vertex shader
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:

@@ -167,3 +167,26 @@ How do you record input with raylib's automation events?
 `StartAutomationEventRecording();` ... `StopAutomationEventRecording();`
 `ExportAutomationEventList(list, "x.rae");` Replay: each frame,
 `PlayAutomationEvent` the events whose `.frame` matches your counter.
+
+## camera2d-fields (medium)
+What do the four fields of `Camera2D` do?
+---
+- `target`: the world point the camera looks at.
+- `offset`: where on screen that point is drawn (window center to center it).
+- `rotation`: degrees, clockwise, around `offset`.
+- `zoom`: scale around `offset`; 1 is none, 0 shows nothing.
+
+## shader-both (medium)
+How do you load a shader with your own vertex and fragment stages in raylib, and which names must they use?
+---
+`LoadShader("shader.vert", "shader.frag")` (either may be NULL for the
+default). raylib binds attributes by name: `vertexPosition`,
+`vertexTexCoord`, `vertexColor`, `vertexNormal`, and sets `mvp`,
+`colDiffuse`, `texture0` for you. `LoadShaderFromMemory` takes the source text.
+
+## model-shader (medium)
+How do you draw a `Model` with your own shader?
+---
+Assign it to the material: `model.materials[0].shader = shader;` then
+`DrawModel` uses it. `BeginShaderMode` only affects shapes and textures,
+not models, which draw with their materials.

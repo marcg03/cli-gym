@@ -115,3 +115,26 @@ Inputs `fragTexCoord` (vec2) and `fragColor` (vec4, the draw call's tint),
 `uniform sampler2D texture0` (the texture or a white pixel), `uniform vec4
 colDiffuse`; 330 output `out vec4 finalColor;`. Vertex side: attributes
 `vertexPosition`, `vertexTexCoord`, `vertexColor`, uniform `mvp`.
+
+## mvp (medium)
+In what order do model, view and projection matrices apply to a vertex?
+---
+`gl_Position = projection * view * model * vec4(position, 1.0);` read
+right to left: model (object to world), view (world to camera), projection
+(camera to clip space). raylib premultiplies them into `mvp`.
+
+## clip-space (hard)
+What happens to `gl_Position` after the vertex shader?
+---
+It is in clip space: the GPU clips to -w..w, divides x, y, z by w
+(perspective divide, giving normalized device coordinates -1..1), then maps
+x, y to the viewport in pixels and z to depth 0..1. w is 1 for orthographic
+projections; for perspective it is the distance, so far things shrink.
+
+## vertex-or-fragment (medium)
+What should go in the vertex shader rather than the fragment shader?
+---
+Work that varies smoothly or per vertex: positions (moving, waving,
+skinning), per-vertex lighting, values to interpolate. It runs once per
+vertex instead of once per pixel. The fragment shader gets everything
+through `out`/`in` (`varying`), interpolated across the triangle.
