@@ -192,3 +192,8 @@ exec-03-ambient
 tty-01-controlling
 cred-01-uids
 cred-02-no-new-privs
+journal-13-previous-boot
+journal-14-boot-id
+journal-15-boot-time
+journal-16-unclean
+journal-17-first-failure

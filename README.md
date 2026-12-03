@@ -377,6 +377,11 @@ journal-09-since               show a time window
 journal-10-follow              follow a log live
 journal-11-disk-usage          see how big the journal is
 journal-12-vacuum              shrink the journal
+journal-13-previous-boot       read the previous boot's log of a service
+journal-14-boot-id             read a boot by its ID
+journal-15-boot-time           see how long an earlier boot took
+journal-16-unclean             find the boot that crashed
+journal-17-first-failure       find when a service started failing
 sd-01-run                      run a command as a temporary service
 sd-02-run-later                run a command later
 sd-03-blame                    find what slowed the boot
@@ -1101,6 +1106,7 @@ omp-02-num-threads             choose the number of OpenMP threads
 omp-03-parallel-for            parallelize a loop
 omp-04-reduction               sum in parallel with a reduction
 omp-05-schedule                balance uneven loop iterations
+bisect-01-generations          bisect to the first bad generation
 ```
 
 Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but

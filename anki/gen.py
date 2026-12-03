@@ -56,7 +56,7 @@ AREAS = {
     "Remote and sessions": "ssh rsync tmux",
     "Editors and TUIs": "vim nvim helix lazygit yazi",
     "Build": "gcc make",
-    "Debug": "gdb strace ltrace valgrind perf",
+    "Debug": "gdb strace ltrace valgrind perf bisect",
     "Binaries": "readelf objdump nm ldd xxd hexdump od strings asm patchelf addr2line size objcopy cxxfilt ld",
     "Python": "py",
     "Automation": "timeout flock parallel hyperfine watch entr cron",
