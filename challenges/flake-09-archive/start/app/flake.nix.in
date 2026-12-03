@@ -1,0 +1,7 @@
+{
+  inputs.config.url = "path:@ROOT@/config";
+  inputs.theme = { url = "path:@ROOT@/theme"; flake = false; };
+  outputs = { self, config, theme }: {
+    url = config.url;
+  };
+}
