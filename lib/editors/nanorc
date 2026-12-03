@@ -1,0 +1,6 @@
+# The gym's nano settings: four spaces for a tab, keep the indent, number lines.
+# lib/default.nix adds syntax highlighting for every language nano knows.
+set tabsize 4
+set tabstospaces
+set autoindent
+set linenumbers

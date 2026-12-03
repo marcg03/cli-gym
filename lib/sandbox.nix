@@ -11,7 +11,7 @@
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
 # (read-only, registered and kept alive by a GC root), so what you build there
 # is a real path under /nix/store, and GC never touches your computer's store.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false, display ? false }:
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, display ? false, editorEnv }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -122,6 +122,7 @@ pkgs.writeShellApplication {
       --setenv TERM "''${TERM:-xterm}" \
       --setenv TERMINFO_DIRS ${pkgs.ncurses}/share/terminfo \
       --setenv LANG C.UTF-8 \
+      --setenv VIMINIT ${lib.escapeShellArg editorEnv.VIMINIT} \
       "''${vars[@]}" \
       "''${desktop[@]}" \
       ${start}

@@ -22,6 +22,17 @@ let
     parted gptfdisk cryptsetup mdadm e2fsprogs xfsprogs btrfs-progs dosfstools
   ];
 
+  # The editors' settings, plain and comfortable for code: see lib/editors/. vim and
+  # neovim read theirs through $VIMINIT, which every runner sets to editorEnv's.
+  editorEnv.VIMINIT = "source ${./editors/vimrc}";
+  nano = pkgs.symlinkJoin {
+    name = "nano";
+    paths = [ pkgs.nano ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = "wrapProgram $out/bin/nano --add-flags --rcfile=${pkgs.writeText "nanorc" (
+      builtins.readFile ./editors/nanorc + "include \"${pkgs.nano}/share/nano/*.nanorc\"\n")}";
+  };
+
   # Tools you would find on a typical server, so a missing command is never the puzzle.
   baseTools = with pkgs; [
     coreutils gnused gnugrep gawk findutils diffutils less vim nano
@@ -111,6 +122,7 @@ let
       programs.bash.loginShellInit = "cd /root; gym task";
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
+      environment.variables = editorEnv;
 
       environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ]
         ++ lib.optionals (disks c != [ ]) storageTools;
@@ -202,7 +214,7 @@ let
 
   # `nix run .#<id>` for a challenge without a machine. See sandbox.nix.
   sandbox = id: import ./sandbox.nix {
-    inherit pkgs id historyNow;
+    inherit pkgs id historyNow editorEnv;
     display = (load id).display or false;
     tools = tools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
     # The Nix drills get a writable /nix/store of their own.
@@ -221,7 +233,7 @@ let
       c = load id;
       cron = lib.any (t: (t.pname or "") == "cronie") (tools c);
       body = ''
-        export CHALLENGE=${challengeDir + "/${id}"}
+        export CHALLENGE=${challengeDir + "/${id}"} VIMINIT=${lib.escapeShellArg editorEnv.VIMINIT}
         ${copyStart "root" c}
         cd root
         export HOME=$PWD
@@ -251,6 +263,7 @@ let
       nativeBuildInputs = tools c ++ [ pkgs.tmux ];
     } ''
       export CHALLENGE=${challengeDir + "/${id}"} HOME=$PWD/home GYM_KEYS=$PWD/keys
+      export VIMINIT=${lib.escapeShellArg editorEnv.VIMINIT}
       export TMUX_TMPDIR=$PWD TERMINFO_DIRS=${pkgs.ncurses}/share/terminfo LANG=C.UTF-8
       mkdir home
       ${copyStart "root" c}

@@ -1,0 +1,30 @@
+" The gym's vim and neovim settings: plain vim, no plugins, made comfortable for
+" code. Motions and commands stay stock, so what you learn works on any server.
+" vim and neovim read it through $VIMINIT, which the gym sets everywhere.
+
+" Vim's own defaults (neovim has them built in).
+if !has('nvim')
+  unlet! skip_defaults_vim
+  source $VIMRUNTIME/defaults.vim
+endif
+
+syntax on
+filetype plugin indent on
+
+" Four spaces, no tabs, unless the language says otherwise (below).
+set expandtab tabstop=4 shiftwidth=4 softtabstop=4 autoindent
+set backspace=indent,eol,start
+set number ruler showcmd
+set incsearch hlsearch ignorecase smartcase
+set scrolloff=3 wildmenu hidden mouse=a
+set noswapfile
+
+augroup gym_indent
+  autocmd!
+  " Two spaces where that is the ecosystem's style.
+  autocmd FileType nix,yaml,json,jsonc,javascript,typescript,javascriptreact,typescriptreact,html,css,scss,vue,lua,ruby,sh,bash,zsh,toml,xml,markdown,terraform,hcl
+        \ setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=2
+  " Real tabs where the tools require or format them.
+  autocmd FileType make setlocal noexpandtab tabstop=8 shiftwidth=8 softtabstop=0
+  autocmd FileType go setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=0
+augroup END

@@ -1314,6 +1314,13 @@ The runner follows from that: a challenge with a `machine` or `disks` boots the 
 without runs in the sandbox. The sandbox has the same base tools as the VM, no
 network, and nothing of your computer but a read-only `/nix/store`.
 
+Both set up vim, neovim and nano the same way, from `lib/editors/`: line numbers,
+syntax colors, search highlighting, and four spaces for a tab, except where a
+language has its own style (two spaces for Nix, YAML, JSON, JavaScript, shell;
+real tabs for Makefiles and Go). Your own config is never read, so the gym is the
+same everywhere, and keys and commands stay stock. Helix's defaults already follow
+each language.
+
 ### The check
 
 `gym check` runs `check` as root in `/root`, with `$CHALLENGE` set to the challenge
