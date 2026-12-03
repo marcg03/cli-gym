@@ -65,7 +65,7 @@ AREAS = {
     "Network": "net nft",
     "Processes": "fork exec dup wait sig pgrp tty fds cred maps clone errno poll pthread omp",
     "Platform": "dbus polkit pam nss logind sudo",
-    "Graphics": "raylib glsl",
+    "Graphics": "raylib glsl uv",
 }
 AREA = {tool: area for area, tools in AREAS.items() for tool in tools.split()}
 

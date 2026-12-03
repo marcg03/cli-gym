@@ -1214,27 +1214,47 @@ official solution.
 
 ```
 raylib-01-rectangle            draw a rectangle
-raylib-02-circle               draw a circle
-raylib-03-color                use your own color
 raylib-04-texture              draw a picture
 raylib-05-move                 move at a steady speed
-raylib-06-bounce               bounce off the edges
-raylib-07-text                 write text
 raylib-08-keys                 move with the arrow keys
 raylib-09-mouse                follow the mouse
 raylib-10-click                count clicks
-raylib-11-line                 draw a line
 raylib-12-rotate               turn a rectangle
-raylib-13-alpha                see through a color
-raylib-14-camera               zoom with a camera
 raylib-15-shader               draw through a shader
+raylib-16-config-flags         set flags before the window
+raylib-17-text-format          show a number with TextFormat
+raylib-18-camera-follow        follow the player with a camera
+raylib-19-move-toward          move toward a point
+raylib-20-rotate-vector        turn a vector
+raylib-21-lerp                 follow smoothly with Lerp
+raylib-22-clamp                stay inside with Clamp
+raylib-23-collision            check a collision
+raylib-24-screen-to-world      find the mouse in the world
+raylib-25-sprite               animate a sprite sheet
+raylib-26-image                make a texture from an image
+raylib-27-render-texture       show a render texture the right way up
+raylib-28-shader-uniform       set a shader uniform
+raylib-29-camera3d             look at a cube in 3D
+raylib-30-model                make a model from a mesh
+raylib-31-matrix               orbit with a matrix
+raylib-32-quaternion           spin with a quaternion
+raylib-33-slerp                turn smoothly with slerp
+raylib-34-file-text            read a text file
+raylib-35-crc32                checksum a file
+raylib-36-compress             compress data
+raylib-37-base64               encode Base64
+raylib-38-directory            count files in a folder
+raylib-39-text-split           split text
+raylib-40-replay               replay recorded input
+raylib-41-rlgl                 transform with rlgl
+raylib-42-tile                 tile a texture
+raylib-43-texcoords            give vertices texture coordinates
 glsl-01-solid-color            paint one color
 glsl-02-gradient               fade across the window
 glsl-03-circle                 draw a circle
 glsl-04-time                   animate with time
 glsl-05-vec4                   fix a vector size
 glsl-06-mix                    blend two colors
-glsl-07-orbit                  move a shape in a circle
 glsl-08-swizzle                reorder components
 glsl-09-step                   cut without if
 glsl-10-smoothstep             soften an edge
@@ -1247,6 +1267,17 @@ glsl-16-es-varying             WebGL 1: receive a varying
 glsl-17-es-texture2d           WebGL 1: sample with texture2D
 glsl-18-es-float               WebGL 1: write floats as floats
 glsl-19-es-mod                 WebGL 1: no % operator
+glsl-20-discard                drop pixels with discard
+glsl-21-array                  index an array
+glsl-22-bits                   use integer bit operations
+glsl-23-texelfetch             read exact texels
+glsl-24-es-array               WebGL 1: fill an array
+glsl-25-es-round               WebGL 1: no round()
+glsl-26-es-derivatives         WebGL 1: enable derivatives
+glsl-27-uv-color               see the UVs as colors
+glsl-28-uv-scroll              scroll a texture
+glsl-29-pixelate               pixelate
+glsl-30-sphere-uv              wrap a picture on a sphere
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
