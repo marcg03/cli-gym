@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# usage: ./test-gen N : starts the app with generation N's config and uploads a
+# 5 MiB file. Exit 0 if the upload works.
+n=${1:?usage: ./test-gen N}
+conf=gens/$n/config.ini
+[ -f "$conf" ] || { echo "no generation $n"; exit 2; }
+echo "$n" >> "$HOME/.gym-tests"
+echo "generation $n: starting the app and uploading a 5 MiB file..."
+sleep 3
+limit=$(sed -n 's/^max_body=\([0-9]*\)m$/\1/p' "$conf")
+if [ "$limit" -ge 5 ]; then echo "PASS"; else echo "FAIL: 413 Request Entity Too Large"; exit 1; fi
