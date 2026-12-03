@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+sleep 601 | sleep 602 &
+sleep 603 | sleep 604 &
+wait
