@@ -1,6 +1,6 @@
 # play ./main | play shader.frag | play --solution: runs it (or the official
-# solution) in a window on your desktop. GYM_WINDOW_TITLE and GYM_WINDOW_SIDE
-# (left or right) name and place the window, for gym check (window.c).
+# solution) in a window on your desktop. GYM_WINDOW_SIDE (left or right)
+# places the window, for gym check (window.c).
 target=${1:-}
 if [ "$target" = --solution ]; then
   target=$GYM_OFFICIAL/main
@@ -34,5 +34,5 @@ case $target in
 esac
 cd "$(dirname "$target")"  # so it finds its files, such as textures
 preload=
-[ -n "${GYM_WINDOW_TITLE:-}" ] && preload=$GYM_WINDOW
+[ -n "${GYM_WINDOW_SIDE:-}" ] && preload=$GYM_WINDOW
 LD_PRELOAD=$preload LD_LIBRARY_PATH="$GYM_GL_LIBS" exec "${program[@]}"

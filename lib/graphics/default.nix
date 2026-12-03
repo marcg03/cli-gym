@@ -11,7 +11,7 @@ let
     PKG_CONFIG_PATH=${pkgs.raylib}/lib/pkgconfig exec ${pkgs.pkg-config}/bin/pkg-config "$@"
   '';
 
-  # Titles and places the two windows of gym check. See window.c.
+  # Places the two programs side by side in gym check's window. See window.c.
   window = pkgs.runCommandCC "play-window" { } ''
     mkdir -p $out/lib
     cc -shared -fPIC ${./window.c} -o $out/lib/window.so
@@ -64,5 +64,18 @@ let
     };
     text = builtins.readFile ./play.sh;
   };
+
+  # `gym-compare TARGET`: yours and the official one in one window. See compare.sh.
+  compare = pkgs.writeShellApplication {
+    name = "gym-compare";
+    runtimeInputs = [ pkgs.coreutils pkgs.gnugrep pkgs.xorg-server play ];
+    checkPhase = "";
+    runtimeEnv = {
+      GYM_OFFICIAL = "${official}";  # for its window size
+      # OpenGL inside the nested X server, from Mesa as well.
+      LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
+    };
+    text = builtins.readFile ./compare.sh;
+  };
 in
-with pkgs; [ gcc gnumake pkgConfig glslang play solution ]
+with pkgs; [ gcc gnumake pkgConfig glslang play solution compare ]
