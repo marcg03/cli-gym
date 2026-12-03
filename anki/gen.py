@@ -32,7 +32,7 @@ EVAL_ONLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval-only.
 FOUNDATIONAL = set("""
     shell redirect pipe expand quote flow script env job hist rl bash zsh
     grep sed awk cut sort uniq tr head tail wc find xargs perm user proc git ssh
-    svc unit timer journal sd store gen registry rebuild""".split())
+    svc unit timer journal sd store gen registry rebuild cache""".split())
 EARLY = 0.7
 STAGE_SPAN = 100000  # positions per stage: 100000 to 499999
 
@@ -50,7 +50,7 @@ AREAS = {
     "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip perm",
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
     "Git": "git",
-    "Nix": "nix nixlang module flake overlay nixos facter direnv store gen registry rebuild",
+    "Nix": "nix nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs",
     "Secrets": "gpg age sops ssh-to-age pass openssl",
     "System": "user proc ps kill svc unit timer journal sd ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
