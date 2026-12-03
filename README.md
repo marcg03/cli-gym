@@ -1080,6 +1080,12 @@ sig-03-kill-group              signal a whole process group
 sig-04-stopped                 wake a stopped process
 sig-05-sigpipe                 read a pipeline member's exit status
 tty-01-controlling             find your terminal
+fds-01-fifo                    make a named pipe
+fds-02-procsubst               diff two outputs without temp files
+fds-03-exec-open               keep a file open in your shell
+fds-04-pipe-peer               find the other end of a pipe
+cred-01-uids                   read a process's real and effective uid
+cred-02-no-new-privs           run a program without setuid powers
 ```
 
 Drills in `anki/eval-only.txt` (most disk, kernel and platform drills) build, but

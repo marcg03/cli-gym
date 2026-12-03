@@ -190,3 +190,5 @@ vfs-01-inotifywait
 exec-02-setuid
 exec-03-ambient
 tty-01-controlling
+cred-01-uids
+cred-02-no-new-privs
