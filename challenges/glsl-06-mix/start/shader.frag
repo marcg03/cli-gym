@@ -5,8 +5,8 @@ out vec4 finalColor;
 
 void main() {
     vec2 uv = gl_FragCoord.xy / resolution;
-    vec3 sky = vec3(0.2, 0.4, 1.0) * uv.y;
-    vec3 sunset = vec3(1.0, 0.5, 0.2) * (1.0 - uv.y * 0.5);
-    float t = uv.x * uv.x;
-    finalColor = vec4(sky, 1.0);
+    vec3 stripes = vec3(step(0.5, fract(uv.y * 8.0)), 0.3, 0.6);
+    vec3 glow = vec3(1.0, 0.8, 0.2) * (1.2 - 2.0 * distance(uv, vec2(0.5)));
+    float t = smoothstep(0.2, 0.8, uv.x);
+    finalColor = vec4(stripes, 1.0);
 }

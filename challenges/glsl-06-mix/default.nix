@@ -1,6 +1,6 @@
 {
   title = "Blend two colors";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/graphics/check.sh;
