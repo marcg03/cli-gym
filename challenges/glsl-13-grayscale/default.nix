@@ -1,6 +1,6 @@
 {
   title = "Turn a picture gray";
-  difficulty = "easy";
+  difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/graphics/check.sh;
