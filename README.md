@@ -1259,7 +1259,7 @@ glsl-02-gradient               fade across the window
 glsl-03-circle                 draw a circle
 glsl-04-time                   animate with time
 glsl-05-vec4                   fix a vector size
-glsl-06-mix                    blend two colors
+glsl-06-mix                    blend two computed colors
 glsl-08-swizzle                reorder components
 glsl-09-step                   cut without if
 glsl-10-smoothstep             soften an edge
