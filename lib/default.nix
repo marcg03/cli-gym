@@ -219,6 +219,7 @@ let
     tools = tools (load id) ++ [ (gym id "exit to leave" sandboxRestart) ];
     # The Nix drills get a writable /nix/store of their own.
     nixStore = lib.any (t: t.gymNixStore or false) (tools (load id));
+    nixBin = lib.foldl (a: t: a // (t.buildBin or { })) { } (tools (load id));
     setup = copyStart "/root" (load id);
   };
 

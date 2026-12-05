@@ -11,7 +11,7 @@
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
 # (read-only, registered and kept alive by a GC root), so what you build there
 # is a real path under /nix/store, and GC never touches your computer's store.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false, display ? false, editorEnv }:
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, display ? false, editorEnv }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -113,6 +113,7 @@ pkgs.writeShellApplication {
       --dir /var/spool/cron \
       --ro-bind ${etc} /etc \
       --symlink ${pkgs.bashInteractive}/bin/bash /bin/sh \
+      ${lib.concatStrings (lib.mapAttrsToList (k: v: "--symlink ${v} ${k} ") nixBin)}\
       --symlink ${pkgs.coreutils}/bin/env /usr/bin/env \
       --symlink ${pkgs.vim}/bin/vim /usr/bin/vi \
       --chdir /root \

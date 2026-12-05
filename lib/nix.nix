@@ -8,6 +8,12 @@
 # build sandbox. Add it with tools = p: [ (import ../../lib/nix.nix p) ].
 pkgs:
 let
+  # Static, so they work inside any sandbox: toy packages build with /bin/bash
+  # (the builder nix develop needs) and /bin/busybox (mkdir, chmod...).
+  buildBin = {
+    "/bin/bash" = "${pkgs.pkgsStatic.bash}/bin/bash";
+    "/bin/busybox" = "${pkgs.pkgsStatic.busybox}/bin/busybox";
+  };
   conf = pkgs.writeTextDir "nix.conf" ''
     experimental-features = nix-command flakes
     build-users-group =
@@ -24,7 +30,8 @@ let
       store="store = $GYM_NIX_STORE
     sandbox = false"
     else
-      store="store = local?root=''${TMPDIR:-/tmp}/nix-root"
+      store="store = local?root=''${TMPDIR:-/tmp}/nix-root
+    extra-sandbox-paths = ${toString (pkgs.lib.mapAttrsToList (k: v: "${k}=${v}") buildBin)}"
     fi
     # The gym's settings are the system nix.conf, so your ~/.config/nix/nix.conf
     # comes after them and wins (extra-substituters adds to them, and so on).
@@ -35,11 +42,12 @@ let
     substitute = true
     ''${NIX_CONFIG:-}"
     # No network in the gym, and Nix would say so on every flake command.
-    exec ${pkgs.nix}/bin/${name} "$@" 2> >(grep -v "you don't have Internet access" >&2)
+    exec ${pkgs.nix}/bin/${name} "$@" 2> >(grep -v -e "you don't have Internet access" -e "error (ignored): cannot find flake 'flake:nixpkgs'" >&2)
   '';
 in
 pkgs.symlinkJoin {
   name = "gym-nix";
   paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-store" "nix-env" "nix-collect-garbage" ];
-  passthru.gymNixStore = true;
+  # sandbox.nix puts buildBin at the same places in the gym.
+  passthru = { gymNixStore = true; inherit buildBin; };
 }
