@@ -5,7 +5,6 @@
   answer = ./README.md;
   check = ../../lib/drill-check.sh;
   start = ./start;
-  tools = p: [ p.helix ];
   open = "hx sum.js";
   keys = [ "ge" "A" ";" "Escape" ":wq" "Enter" ];
 }

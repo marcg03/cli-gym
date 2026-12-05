@@ -1,0 +1,20 @@
+# The gym's helix settings. Helix already indents each language its own way; this
+# only sets four spaces where its default differs from that language's common
+# style, and for plain text, which it would indent with tabs.
+[[language]]
+name = "text"
+scope = "text.plain"
+file-types = ["txt", "text", "log", "conf", "cfg"]
+indent = { tab-width = 4, unit = "    " }
+
+[[language]]
+name = "c"
+indent = { tab-width = 4, unit = "    " }
+
+[[language]]
+name = "cpp"
+indent = { tab-width = 4, unit = "    " }
+
+[[language]]
+name = "glsl"
+indent = { tab-width = 4, unit = "    " }

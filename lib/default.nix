@@ -33,9 +33,21 @@ let
       builtins.readFile ./editors/nanorc + "include \"${pkgs.nano}/share/nano/*.nanorc\"\n")}";
   };
 
+  # Helix, with lib/editors/helix-languages.toml as its config folder.
+  helix = pkgs.symlinkJoin {
+    name = "helix";
+    paths = [ pkgs.helix ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = "wrapProgram $out/bin/hx --set XDG_CONFIG_HOME ${pkgs.runCommand "helix-config" { } ''
+      mkdir -p $out/helix
+      cp ${./editors/helix-languages.toml} $out/helix/languages.toml
+    ''}";
+  };
+
   # Tools you would find on a typical server, so a missing command is never the puzzle.
+  # Every editor is there, vim, helix and nano, whichever a challenge opens.
   baseTools = with pkgs; [
-    coreutils gnused gnugrep gawk findutils diffutils less vim nano
+    coreutils gnused gnugrep gawk findutils diffutils less vim helix nano
     lsof psmisc procps file tree gnutar gzip gnupatch zsh
   ];
 

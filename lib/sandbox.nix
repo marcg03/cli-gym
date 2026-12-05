@@ -104,6 +104,9 @@ pkgs.writeShellApplication {
     store=(--ro-bind /nix/store /nix/store)
     vars=()
   '') + ''
+    # GYM_EDITOR=hx nix run ... makes helix the editor that crontab -e, git commit,
+    # visudo and the like open. Without it they open what they always do.
+    [ -z "''${GYM_EDITOR:-}" ] || vars+=(--setenv EDITOR "$GYM_EDITOR" --setenv VISUAL "$GYM_EDITOR")
     # Not exec: the trap above removes the X cookie copy afterwards.
     bwrap \
       --unshare-all --unshare-user --die-with-parent \

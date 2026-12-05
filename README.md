@@ -1360,8 +1360,12 @@ Both set up vim, neovim and nano the same way, from `lib/editors/`: line numbers
 syntax colors, search highlighting, and four spaces for a tab, except where a
 language has its own style (two spaces for Nix, YAML, JSON, JavaScript, shell;
 real tabs for Makefiles and Go). Your own config is never read, so the gym is the
-same everywhere, and keys and commands stay stock. Helix's defaults already follow
-each language.
+same everywhere, and keys and commands stay stock. Helix (`hx`) is there too, with
+its own per-language defaults and four spaces for plain text and C.
+
+Commands that open an editor (`crontab -e`, `git commit`, `visudo`, `systemctl
+edit`) use their usual one. To get helix instead, start the sandbox with
+`GYM_EDITOR=hx nix run '.#<id>'`, or `export EDITOR=hx` inside the gym.
 
 ### The check
 
