@@ -50,7 +50,7 @@ AREAS = {
     "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip perm",
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
     "Git": "git",
-    "Nix": "nix nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc",
+    "Nix": "nix nixcli nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc",
     "Secrets": "gpg age sops ssh-to-age pass openssl",
     "System": "user proc ps kill svc unit timer journal sd ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
