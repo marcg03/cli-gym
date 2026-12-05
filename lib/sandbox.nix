@@ -62,7 +62,9 @@ let
   '';
 
   # The store paths the sandbox needs, for nixStore.
-  roots = [ start env etc pkgs.bashInteractive pkgs.coreutils pkgs.ncurses ];
+  # The vimrc is named only in $VIMINIT, so a file that mentions it brings it along.
+  roots = [ start env etc pkgs.bashInteractive pkgs.coreutils pkgs.ncurses
+    (pkgs.writeText "gym-editor-env" editorEnv.VIMINIT) ];
   closure = pkgs.closureInfo { rootPaths = roots; };
 in
 pkgs.writeShellApplication {
