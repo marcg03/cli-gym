@@ -88,8 +88,9 @@ place comes from a hash of its id, so it is the same in every build and doesn't
 move when other drills are added. A new drill lands at its own place among the
 cards you haven't seen yet, and a batch of new drills is spread through the
 queue, not stacked at the front. Foundational tools (shell suites, bash, zsh,
-the text tools, find, xargs, perm, user, proc, git, ssh, systemd, and the nix
-store, generation, registry and rebuild drills) fall in the first 70% of each
+the text tools, find, xargs, perm, user, proc, git, ssh, systemd, the nix
+store, generation, registry and rebuild drills, and the terminal track: tty, vt,
+term, stty, tput, infocmp, tic, esc, locale, scriptcmd, foot) fall in the first 70% of each
 stage, so they come sooner and run out first. Packaging drills (deriv, cpkg,
 pypkg) take the last 12% of each stage, in that order, and the tooling they
 build on (gcc, make, cmake, pkg-config, meson, autotools, ELF tools, gdb, and

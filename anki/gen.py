@@ -32,7 +32,8 @@ EVAL_ONLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval-only.
 FOUNDATIONAL = set("""
     shell redirect pipe expand quote flow script env job hist rl bash zsh
     grep sed awk cut sort uniq tr head tail wc find xargs perm user proc git ssh
-    svc unit timer journal sd store gen registry rebuild cache""".split())
+    svc unit timer journal sd store gen registry rebuild cache
+    tty vt term stty tput infocmp tic esc locale scriptcmd foot""".split())
 EARLY = 0.7
 
 # Packaging combines language tooling with Nix, so it comes after that tooling:
@@ -54,6 +55,7 @@ STAGES = [
 
 AREAS = {
     "Shell": "bash zsh redirect pipe expand quote flow script env job hist rl shell path echo",
+    "Terminal": "tty vt term stty tput infocmp tic esc locale scriptcmd foot",
     "Text": "grep sed awk head tail wc cut tr sort uniq paste comm seq tac cat diff sum",
     "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip perm",
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
@@ -72,7 +74,7 @@ AREAS = {
     "Storage": "part fs lvm luks swap raid imp dm blk vfs",
     "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
     "Network": "net nft",
-    "Processes": "fork exec dup wait sig pgrp tty fds cred maps clone errno poll pthread omp",
+    "Processes": "fork exec dup wait sig pgrp fds cred maps clone errno poll pthread omp",
     "Platform": "dbus polkit pam nss logind sudo",
     "Graphics": "raylib glsl uv",
 }
