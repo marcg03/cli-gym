@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greet"
+version = "1.0"
+description = "Say hello"
+readme = "README.md"
+
+[tool.setuptools]
+py-modules = ["greet"]
