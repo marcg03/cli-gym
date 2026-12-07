@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wc2"
+version = "1.0"
+dependencies = ["textstats"]
+
+[project.scripts]
+wc2 = "wc2:main"
+
+[tool.setuptools]
+py-modules = ["wc2"]
