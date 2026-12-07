@@ -4,7 +4,7 @@
 # output both pass.
 fail() { echo "failed: $1"; exit 1; }
 [ -s out.txt ] || fail "out.txt is empty"
-strip() { sed -E 's/^\[[^]]*\] //; s/^[A-Z][a-z]{2} [ 0-9]{2} [0-9:]{8} [^ ]+ kernel: //'; }
+strip() { sed -E 's/^\[[^]]*\] //; s/^[A-Z][a-z]{2} [ 0-9]{2} [0-9:]{8} [^ ]+ [^ ]+: //'; }
 want=$(dmesg --level=emerg,alert,crit,err,warn | strip)
 got=$(strip < out.txt)
 [ "$got" = "$want" ] && { echo right; exit 0; }
