@@ -1,0 +1,4 @@
+# Terminal description of kitty: a short version of the entry kitty ships.
+xterm-kitty|KovIdTTY,
+	Tc,
+	use=xterm-256color,
