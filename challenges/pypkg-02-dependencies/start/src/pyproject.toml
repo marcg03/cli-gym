@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fetch"
+version = "1.0"
+dependencies = ["requests"]
+
+[project.scripts]
+fetch = "fetch:main"
+
+[tool.setuptools]
+py-modules = ["fetch"]
