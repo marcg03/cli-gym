@@ -1,0 +1,2 @@
+echo 'source_env_if_exists .envrc.local' >> proj/.envrc
+direnv allow proj
