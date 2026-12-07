@@ -1,0 +1,4 @@
+hosts:
+  lenovo-loq: {ip: 10.10.0.2}
+  hetzner-cx23: {ip: 10.10.0.1}
+  thinkpad-x230: {ip: 10.10.0.3}
