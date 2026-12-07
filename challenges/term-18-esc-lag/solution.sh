@@ -1,0 +1,1 @@
+tmux set-option -s escape-time 10
