@@ -1,0 +1,1 @@
+fgconsole > out.txt
