@@ -1,0 +1,1 @@
+stty werase ^T
