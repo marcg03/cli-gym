@@ -206,3 +206,8 @@ core-22-coredumpctl-debug
 core-23-coredumpctl-dump
 core-24-storage-none
 core-25-limit-zero
+vt-01-fgconsole
+vt-02-chvt
+vt-03-openvt
+vt-04-getty
+vt-05-serial-console

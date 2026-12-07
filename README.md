@@ -864,6 +864,10 @@ tmux-12-sync-panes             type into every pane at once
 tmux-13-respawn                restart a pane's command
 tmux-14-current-command        see what runs in each window
 tmux-15-attach-or-create       attach to a session, creating it if needed
+tmux-18-rgb                    tell tmux the terminal does 24-bit color
+tmux-19-clipboard              let programs in tmux copy to the clipboard
+tmux-20-passthrough            let sequences pass through tmux
+tmux-21-extended-keys          pass modified keys through tmux
 bash-22-case                   change a variable's case
 bash-23-nullglob               handle a glob that matches nothing
 bash-24-globstar               match files at any depth with a glob
@@ -1085,6 +1089,78 @@ sig-03-kill-group              signal a whole process group
 sig-04-stopped                 wake a stopped process
 sig-05-sigpipe                 read a pipeline member's exit status
 tty-01-controlling             find your terminal
+stty-01-all                    read every terminal setting
+stty-02-echo                   turn off echo
+stty-03-size                   read the terminal size
+stty-04-set-size               set the terminal size
+stty-05-intr                   move the interrupt key
+stty-06-icanon                 read key by key
+stty-07-isig                   type signal keys as characters
+stty-08-tostop                 stop background jobs that print
+stty-09-ixon                   free Ctrl-S from flow control
+stty-10-save                   save and restore terminal settings
+tput-01-colors                 ask terminfo for the color count
+tput-02-cols                   ask for the terminal width
+tput-03-setaf                  print in color with tput
+tput-04-bold                   print in bold with tput
+tput-05-cup                    move the cursor with tput
+tput-06-smcup                  use the alternate screen
+tput-07-civis                  hide the cursor
+infocmp-01-entry               print a terminfo entry
+infocmp-02-one-per-line        list capabilities one per line
+infocmp-03-diff                compare two terminal types
+infocmp-04-extended            show extended capabilities
+infocmp-05-long-names          show long capability names
+tic-01-user-dir                compile a terminfo entry into ~/.terminfo
+tic-02-extended                keep extended capabilities
+tic-03-toe                     list known terminal types
+scriptcmd-01-record            record a terminal session
+scriptcmd-02-command           capture a command as on a terminal
+scriptcmd-03-timing            record with timing
+scriptcmd-04-replay            replay a recording faster
+esc-01-color-256               print a 256-color escape
+esc-02-truecolor               print a 24-bit color escape
+esc-03-title                   set the window title
+esc-04-link                    print a clickable link (OSC 8)
+esc-05-overwrite-line          overwrite the previous line
+esc-06-cursor-shape            change the cursor shape
+locale-01-show                 show the locale settings
+locale-02-installed            list installed locales
+locale-03-one-command          count bytes in the C locale
+foot-01-font                   set foot's font
+foot-02-scrollback             keep more scrollback in foot
+foot-03-term                   change the TERM foot sets
+foot-04-colors                 set foot's colors
+foot-05-cursor                 set foot's cursor
+foot-06-key-binding            rebind a foot key
+vt-01-fgconsole                find the shown virtual terminal
+vt-02-chvt                     switch virtual terminals
+vt-03-openvt                   run a program on another VT
+vt-04-getty                    start a login prompt on a VT
+vt-05-serial-console           find the serial console's getty
+term-01-password               read a password without echo
+term-02-keypress               react to a single key
+term-03-progress               draw a progress line in place
+term-04-ship-terminfo          ship a terminfo entry to a server
+term-05-detect-truecolor       detect the terminal's colors in a script
+term-06-osc52                  copy to the clipboard from anywhere (OSC 52)
+term-07-osc7                   report the directory to the terminal (OSC 7)
+term-08-osc133                 mark prompts for the terminal (OSC 133)
+term-09-tmux-conf              configure tmux for your terminal
+term-10-isatty                 color only on a terminal
+term-11-no-echo                typing is invisible
+term-12-staircase              output runs like a staircase
+term-13-ctrl-c-dead            Ctrl-C does nothing
+term-14-backspace              Backspace prints ^?
+term-15-garbage                the terminal shows garbage
+term-16-unknown-terminal       unknown terminal type
+term-17-washed-out-colors      editor colors look washed out
+term-18-esc-lag                Esc lags inside tmux
+term-19-prompt-wrap            the prompt overwrites itself
+term-20-c-locale               file names show as escapes
+term-21-stopped-job            a background job stops
+term-22-wrong-size             programs use the wrong size
+term-23-foot-config            foot rejects its config
 fds-01-fifo                    make a named pipe
 fds-02-procsubst               diff two outputs without temp files
 fds-03-exec-open               keep a file open in your shell
