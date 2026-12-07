@@ -39,7 +39,8 @@ EARLY = 0.7
 # these tools take the last LATE_SPAN of each stage, in this order, and the
 # tooling they build on is kept out of it.
 LATE = ["deriv", "cpkg", "pypkg"]
-BEFORE_LATE = set("gcc make ld ldd readelf nm objcopy patchelf gdb py".split())
+BEFORE_LATE = set(("gcc make cmake pkgconf meson autotools ld ldd readelf nm objcopy patchelf gdb "
+                   "py pip pyproj pytest uvpy ruff mypy").split())
 LATE_SPAN = 0.12
 STAGE_SPAN = 100000  # positions per stage: 100000 to 499999
 
@@ -63,10 +64,10 @@ AREAS = {
     "System": "user proc ps kill svc unit timer journal sd ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
     "Editors and TUIs": "vim nvim helix lazygit yazi",
-    "Build": "gcc make",
+    "Build": "gcc make cmake pkgconf meson autotools",
     "Debug": "gdb strace ltrace valgrind perf bisect",
     "Binaries": "readelf objdump nm ldd xxd hexdump od strings asm patchelf addr2line size objcopy cxxfilt ld",
-    "Python": "py",
+    "Python": "py pip pyproj pytest uvpy ruff mypy",
     "Automation": "timeout flock parallel hyperfine watch entr cron",
     "Storage": "part fs lvm luks swap raid imp dm blk vfs",
     "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",

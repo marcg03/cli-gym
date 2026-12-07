@@ -92,9 +92,13 @@ the text tools, find, xargs, perm, user, proc, git, ssh, systemd, and the nix
 store, generation, registry and rebuild drills) fall in the first 70% of each
 stage, so they come sooner and run out first. Packaging drills (deriv, cpkg,
 pypkg) take the last 12% of each stage, in that order, and the tooling they
-build on (gcc, make, ELF tools, gdb, py) stays before it, so you write a
-derivation only after the compiler steps it wraps. Within one tool and stage, the
-drills keep id order, so a tool's basics come before its later drills. The
+build on (gcc, make, cmake, pkg-config, meson, autotools, ELF tools, gdb, and
+the Python tools py, pip, pyproj, pytest, uv, ruff, mypy) stays before it, so you
+write a derivation only after the tool steps it wraps. Within one tool and stage,
+concept cards come first, then the drills in id order, so a tool's basics come
+before its later drills. Each tool goes through four layers: concepts (cards),
+flags (easy drills), use cases (medium drills), situations (react drills); the
+stages put them in that order. The
 list and the share are at the top of `gen.py`.
 
 Tags: `tool::<tool>`, `area::<area>`, `kind::<kind>`, `difficulty::<level>`,
