@@ -1,0 +1,1 @@
+stty size > out.txt
