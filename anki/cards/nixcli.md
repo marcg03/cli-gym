@@ -15,6 +15,47 @@ A flake output (`nixpkgs#hello`, `.#tool`), a store path (`/nix/store/...`),
 `-f file.nix attr` (old-style files), `--expr '...'`. `^name` picks
 outputs: `nixpkgs#openssl^dev`, `^*` for all.
 
+## auto-call (medium)
+What is auto-calling, and which commands do it?
+---
+When a file given on the command line evaluates to a function, the CLI
+calls it for you: arguments from `--arg NAME EXPR`/`--argstr NAME STRING`,
+the rest from their defaults. Done by `nix-build`, `nix-instantiate`,
+`nix-shell`, `nix-env -f`, and the new CLI with `-f FILE` or `--expr`. That
+is why `nix-build` works on a `{ pkgs ? import <nixpkgs> {} }: ...` file
+and `nix eval -f '<nixpkgs>' hello` works on nixpkgs' function.
+
+## auto-call-path (hard)
+Which functions does the CLI auto-call when following an attribute path?
+---
+Each function it has to look inside: the top-level value and any function
+met before the last attribute (`-A a.b` calls `a` if `a` is a function).
+The value at the end of the path is not called: `nix eval -f f.nix g`
+prints `«lambda»` if `g` is a function. `nix-build`/`nix-instantiate` also
+call a top-level function with no `-A`.
+
+## auto-call-missing (medium, react)
+"cannot evaluate a function that has an argument without a value ('x')"?
+---
+The CLI tried to auto-call a function whose argument `x` has no default.
+Pass it: `--arg x EXPR` (Nix expression) or `--argstr x STRING`.
+
+## import-no-call (medium, react)
+Why does `(import <nixpkgs>).hello` fail with "expected a set but found a function"?
+---
+Auto-calling is only a CLI convenience: inside Nix code, `import` returns
+the file's value as is, here nixpkgs' function. Call it yourself:
+`(import <nixpkgs> { }).hello`, or `import <nixpkgs> { system = ...;
+overlays = [ ... ]; }`.
+
+## flakes-no-args (medium)
+Do flakes take `--arg`?
+---
+No: flake outputs are not auto-called, and `--arg`/`--argstr` are
+rejected ("incompatible with flakes"). A flake output that is a function is
+printed as a lambda. Variants go in separate outputs, overrides through
+inputs (`--override-input`) or `.override` in Nix code.
+
 ## build-flags (medium)
 Name useful `nix build` flags.
 ---
