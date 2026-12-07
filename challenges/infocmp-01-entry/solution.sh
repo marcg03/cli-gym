@@ -1,0 +1,1 @@
+infocmp alacritty > out.txt
