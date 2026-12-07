@@ -6,6 +6,8 @@
 # sandbox.nix), so the store is the real /nix/store there. Elsewhere, such as in
 # the self-tests, the store lives under $TMPDIR/nix-root and builds run in Nix's
 # build sandbox. Add it with tools = p: [ (import ../../lib/nix.nix p) ].
+# Drills that build real packages (stdenv, gcc, python) add those to the store:
+# tools = p: [ ((import ../../lib/nix.nix p).withStore [ p.stdenv ]) ].
 pkgs:
 let
   # Static, so they work inside any sandbox: toy packages build with /bin/bash
@@ -23,7 +25,25 @@ let
     flake-registry =
     warn-dirty = false
   '';
-  wrap = name: pkgs.writeShellScriptBin name ''
+  # The paths of withStore, for a throwaway store that doesn't have them yet
+  # (the self-tests; in the gym, sandbox.nix binds them in).
+  seed = storeRoots: pkgs.lib.optionalString (storeRoots != [ ]) (let
+    info = pkgs.closureInfo { rootPaths = storeRoots; };
+  in ''
+    if [ -z "''${GYM_NIX_STORE:-}" ]; then
+      r=''${TMPDIR:-/tmp}/nix-root
+      if [ ! -e "$r/.gym-seeded" ]; then
+        mkdir -p "$r/nix/store"
+        while read -r p; do
+          [ -e "$r$p" ] || cp -a "$p" "$r$p"
+        done < ${info}/store-paths
+        NIX_CONFIG="store = local?root=$r" ${pkgs.nix}/bin/nix-store --load-db < ${info}/registration
+        touch "$r/.gym-seeded"
+      fi
+    fi
+  '');
+  wrap = storeRoots: name: pkgs.writeShellScriptBin name ''
+    ${seed storeRoots}
     export XDG_CACHE_HOME=''${XDG_CACHE_HOME:-''${TMPDIR:-/tmp}/cache}
     export NIX_PATH=''${NIX_PATH:-nixpkgs=${pkgs.path}}
     if [ -n "''${GYM_NIX_STORE:-}" ]; then
@@ -44,10 +64,16 @@ let
     # No network in the gym, and Nix would say so on every flake command.
     exec ${pkgs.nix}/bin/${name} "$@" 2> >(grep -v -e "you don't have Internet access" -e "error (ignored): cannot find flake 'flake:nixpkgs'" >&2)
   '';
+  make = storeRoots: pkgs.symlinkJoin {
+    name = "gym-nix";
+    paths = map (wrap storeRoots) [ "nix" "nix-instantiate" "nix-build" "nix-shell" "nix-store" "nix-env" "nix-collect-garbage" ];
+    # sandbox.nix puts buildBin at the same places in the gym, and binds
+    # storeRoots (and what they need) into the drill's store.
+    passthru = {
+      gymNixStore = true;
+      inherit buildBin storeRoots;
+      withStore = more: make (storeRoots ++ more);
+    };
+  };
 in
-pkgs.symlinkJoin {
-  name = "gym-nix";
-  paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-shell" "nix-store" "nix-env" "nix-collect-garbage" ];
-  # sandbox.nix puts buildBin at the same places in the gym.
-  passthru = { gymNixStore = true; inherit buildBin; };
-}
+make [ ]

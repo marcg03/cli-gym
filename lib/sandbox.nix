@@ -11,7 +11,7 @@
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
 # (read-only, registered and kept alive by a GC root), so what you build there
 # is a real path under /nix/store, and GC never touches your computer's store.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, display ? false, editorEnv }:
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
