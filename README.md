@@ -1304,6 +1304,9 @@ exit         # leave the sandbox (poweroff in the VM)
 
 Every start is a fresh copy of the challenge, so you can always try again.
 
+Some terminal drills break your terminal on purpose (no echo, a lost Ctrl-C).
+Leaving the sandbox, or `gym restart`, puts your terminal's settings back.
+
 `nix run .#<id>-vm` plays any challenge in the VM, the drills too.
 
 ## Add a challenge
@@ -1341,6 +1344,9 @@ challenges/<id>/
   disks = [ 512 512 ];            # optional: blank disks /dev/vda, /dev/vdb... in MiB
   display = true;                 # optional: the sandbox gets your desktop, for windows;
                                   # the self-test then only builds the tools
+  env = { TERM = "xterm-kitty"; }; # optional: variables set in your shell, over the gym's own
+  tty = true;                     # optional: the drill works on its terminal (stty, tput), so
+                                  # the self-test runs on a pseudo-terminal
 }
 ```
 

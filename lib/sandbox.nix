@@ -11,7 +11,7 @@
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
 # (read-only, registered and kept alive by a GC root), so what you build there
 # is a real path under /nix/store, and GC never touches your computer's store.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv }:
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv, shellEnv ? { }, tty ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -29,11 +29,22 @@ let
 
   # Runs the challenge, and runs it again from scratch after gym restart.
   start = pkgs.writeShellScript "gym-${id}-start" ''
+    saved=$(stty -g 2>/dev/null) || saved=
     while :; do
+      # Ignoring SIGTTOU lets stty work after the shell left this process in the
+      # background; in a subshell, so the shell below still gets it.
+      [ -z "$saved" ] || (trap "" TTOU; stty "$saved" 2>/dev/null) || true
       cd /
       find /root /tmp /var/spool/cron -mindepth 1 ! -path '/tmp/.X*' -delete
       ${lib.optionalString nixStore "${resetStore}"}
-      ${setup}
+      ${if tty then ''
+        # After gym restart this script may be in the background, and the drill's
+        # init.sh changes the terminal (stty): let it.
+        (
+          trap "" TTOU
+          ${setup}
+        )
+      '' else setup}
       cd /root
       gym task
       # Leaving is always a clean exit: bash would pass on the status of your last
@@ -70,7 +81,15 @@ in
 pkgs.writeShellApplication {
   name = id;
   runtimeInputs = [ pkgs.bubblewrap ] ++ lib.optional display pkgs.xauth;
-  text = (if display then ''
+  text = ''
+    # The terminal drills change your terminal's settings (stty): put them back
+    # when you leave. The shell in the sandbox may leave this script in the
+    # background, where changing the terminal needs SIGTTOU ignored.
+    stty=${pkgs.coreutils}/bin/stty
+    saved=$($stty -g 2>/dev/null) || saved=
+    restore() { [ -z "$saved" ] || (trap "" TTOU; $stty "$saved" 2>/dev/null) || true; }
+    trap restore EXIT
+  '' + (if display then ''
     # Your desktop, if there is one: the Wayland socket, and the X11 socket
     # with a copy of your X cookie that works under the sandbox's host name.
     desktop=()
@@ -84,7 +103,7 @@ pkgs.writeShellApplication {
     n=''${DISPLAY:-}; n=''${n#:}; n=''${n%.*}
     if [ -n "$n" ] && [ -S "/tmp/.X11-unix/X$n" ]; then
       xdir=$(mktemp -d)
-      trap 'rm -rf "$xdir"' EXIT
+      trap 'rm -rf "$xdir"; restore' EXIT
       xauth nlist ":$n" 2>/dev/null | sed 's/^..../ffff/' | xauth -f "$xdir/cookie" nmerge - 2>/dev/null || true
       desktop+=(--bind "/tmp/.X11-unix/X$n" "/tmp/.X11-unix/X$n"
                 --ro-bind "$xdir/cookie" /run/gym/Xauthority
@@ -133,6 +152,7 @@ pkgs.writeShellApplication {
       --setenv LANG C.UTF-8 \
       --setenv VIMINIT ${lib.escapeShellArg editorEnv.VIMINIT} \
       "''${vars[@]}" \
+      ${lib.concatStrings (lib.mapAttrsToList (k: v: "--setenv ${k} ${lib.escapeShellArg v} ") shellEnv)}\
       "''${desktop[@]}" \
       ${start}
   '';

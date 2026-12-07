@@ -7,5 +7,6 @@
   solution = ./solution.sh;
   start = ./start;
   tools = p: [ p.procps ];
-  selfTest = false;
+  # Works on its terminal: the self-test runs on a pty.
+  tty = true;
 }

@@ -134,7 +134,7 @@ let
       programs.bash.loginShellInit = "cd /root; gym task";
       # Save each command to ~/.bash_history right away, so checks can see it.
       programs.bash.interactiveShellInit = historyNow;
-      environment.variables = editorEnv;
+      environment.variables = editorEnv // (c.env or { });
 
       environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ]
         ++ lib.optionals (disks c != [ ]) storageTools;
@@ -234,6 +234,8 @@ let
     nixBin = lib.foldl (a: t: a // (t.buildBin or { })) { } (tools (load id));
     nixRoots = lib.concatMap (t: t.storeRoots or [ ]) (tools (load id));
     setup = copyStart "/root" (load id);
+    shellEnv = (load id).env or { };
+    tty = (load id).tty or false;
   };
 
   # `nix flake check` for a sandbox challenge: the same assertions as the VM
@@ -248,6 +250,7 @@ let
       cron = lib.any (t: (t.pname or "") == "cronie") (tools c);
       body = ''
         export CHALLENGE=${challengeDir + "/${id}"} VIMINIT=${lib.escapeShellArg editorEnv.VIMINIT}
+        ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=${lib.escapeShellArg v}\n") (c.env or { }))}
         ${copyStart "root" c}
         cd root
         export HOME=$PWD
@@ -257,6 +260,22 @@ let
       '';
       script = pkgs.writeText "test-${id}.sh" ("set -eu -o pipefail\n" + body);
     in if c.display or false then pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c; } "touch $out"
+    # tty = true: the drill works on its terminal (stty, tput), so the test runs on
+    # a pseudo-terminal from script. Output through a pty ends its lines in CR LF,
+    # which the build log shows as empty lines, so it goes to a log file instead.
+    else if c.tty or false then pkgs.runCommand "test-${id}" {
+      nativeBuildInputs = tools c ++ [ pkgs.util-linux pkgs.ncurses ];
+    } ''
+      cp ${c.check} check
+      chmod +x check
+      patchShebangs check
+      export TERM=xterm-256color TERMINFO_DIRS=${pkgs.ncurses}/share/terminfo
+      rc=0
+      script -qec "bash ${script} > log 2>&1" /dev/null < /dev/null || rc=$?
+      cat log
+      [ "$rc" = 0 ]
+      touch $out
+    ''
     else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional cron pkgs.bubblewrap; } ''
       cp ${c.check} check
       chmod +x check
