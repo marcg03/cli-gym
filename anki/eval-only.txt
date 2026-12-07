@@ -197,3 +197,12 @@ journal-14-boot-id
 journal-15-boot-time
 journal-16-unclean
 journal-17-first-failure
+core-17-no-core
+core-18-kill
+core-19-pattern-cwd
+core-20-coredumpctl-list
+core-21-coredumpctl-info
+core-22-coredumpctl-debug
+core-23-coredumpctl-dump
+core-24-storage-none
+core-25-limit-zero
