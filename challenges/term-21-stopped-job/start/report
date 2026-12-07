@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+for part in disks memory network; do
+    echo "checking $part"
+    sleep 0.3
+done
+touch report.done
