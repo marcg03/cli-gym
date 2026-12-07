@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(greet C)
+option(GREET_LOUD "Shout" OFF)
+add_executable(greet greet.c)
+if(GREET_LOUD)
+  target_compile_definitions(greet PRIVATE LOUD)
+endif()
+install(TARGETS greet DESTINATION bin)
