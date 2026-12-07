@@ -34,6 +34,13 @@ FOUNDATIONAL = set("""
     grep sed awk cut sort uniq tr head tail wc find xargs perm user proc git ssh
     svc unit timer journal sd store gen registry rebuild cache""".split())
 EARLY = 0.7
+
+# Packaging combines language tooling with Nix, so it comes after that tooling:
+# these tools take the last LATE_SPAN of each stage, in this order, and the
+# tooling they build on is kept out of it.
+LATE = ["deriv", "cpkg", "pypkg"]
+BEFORE_LATE = set("gcc make ld ldd readelf nm objcopy patchelf gdb py".split())
+LATE_SPAN = 0.12
 STAGE_SPAN = 100000  # positions per stage: 100000 to 499999
 
 # Progression: stages of (kind, difficulty), played in this order.
@@ -51,6 +58,7 @@ AREAS = {
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
     "Git": "git",
     "Nix": "nix nixcli nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc",
+    "Packaging": "deriv cpkg pypkg",
     "Secrets": "gpg age sops ssh-to-age pass openssl",
     "System": "user proc ps kill svc unit timer journal sd ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
@@ -194,6 +202,11 @@ def position(d):
     h = zlib.crc32(d["id"].encode()) / 2**32
     if d["tool"] in FOUNDATIONAL:
         h *= EARLY
+    elif d["tool"] in LATE:
+        i = LATE.index(d["tool"])
+        h = 1 - LATE_SPAN + (i + h) * LATE_SPAN / len(LATE)
+    elif d["tool"] in BEFORE_LATE:
+        h *= 1 - LATE_SPAN
     return (stage + 1) * STAGE_SPAN + int(h * (STAGE_SPAN - 1))
 
 def order(drills):
