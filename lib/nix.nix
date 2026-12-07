@@ -47,7 +47,7 @@ let
 in
 pkgs.symlinkJoin {
   name = "gym-nix";
-  paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-store" "nix-env" "nix-collect-garbage" ];
+  paths = map wrap [ "nix" "nix-instantiate" "nix-build" "nix-shell" "nix-store" "nix-env" "nix-collect-garbage" ];
   # sandbox.nix puts buildBin at the same places in the gym.
   passthru = { gymNixStore = true; inherit buildBin; };
 }
