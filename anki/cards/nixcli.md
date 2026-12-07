@@ -85,3 +85,27 @@ What does `nix bundle` do?
 Turns a package into something that runs without Nix, using a flake's
 `bundlers` output: by default a self-extracting executable (nix-bundle);
 `--bundler github:NixOS/bundlers#toDockerImage` and others exist.
+
+## shebang
+How does a `#!/usr/bin/env nix` script say which packages it needs?
+---
+In the following lines that start with `#! nix`, holding `nix` arguments:
+`#! nix shell nixpkgs#jq nixpkgs#curl --command bash`. Nix joins them and
+appends the script path and its arguments, so it runs
+`nix shell ... --command bash script.sh ARGS`.
+
+## shebang-classic
+The classic nix-shell shebang, and what `-i` and `-p` do in it?
+---
+`#!/usr/bin/env nix-shell` then `#! nix-shell -i bash -p jq curl`. `-i`
+is the interpreter to run the script with inside the shell, `-p` the
+packages from `<nixpkgs>`. Without `-i`, it runs `bash`.
+
+## shebang-details (medium)
+In a `nix` shebang: how is a relative flake ref resolved, how do you quote
+an expression with spaces, and how do you pin nixpkgs?
+---
+`./tools#lint` is relative to the script's folder, not your cwd. Quote with
+double backticks: ``` #! nix shell --impure --expr ``(import <nixpkgs> {}).python3.withPackages (ps: [ ps.requests ])`` ```.
+Pin with a locked ref: `github:NixOS/nixpkgs/<rev>#jq` (nix-shell:
+`-I nixpkgs=https://.../<rev>.tar.gz`).
