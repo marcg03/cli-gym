@@ -1,0 +1,1 @@
+tput colors > out.txt
