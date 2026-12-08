@@ -1,7 +1,6 @@
 # Drills that evaluate and build but were never booted or played: their
 # setup or check may still be wrong. gen.py tags them eval-only in the deck.
 # Remove a line once the drill has been played and works.
-blk-01-scheduler
 blk-02-read-only
 blk-03-stats
 blk-04-busy
