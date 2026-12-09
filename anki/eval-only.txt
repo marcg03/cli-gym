@@ -147,7 +147,6 @@ polkit-03-pkaction
 raid-01-mdstat
 raid-02-mirror
 raid-03-failed
-sched-01-nice
 sched-02-chrt
 sched-03-ionice
 seccomp-01-mode
