@@ -1,9 +1,10 @@
 # Answer: Lower a running process's priority
 
 ```sh
-renice -n 15 -p 412       # a running process
+pid=$(systemctl show -p MainPID --value worker)   # or: pgrep -f 'sleep infinity'
+renice -n 15 -p "$pid"    # a running process
+ps -o pid,ni,cmd -p "$pid"
 nice -n 15 make           # start a command with it
-ps -o pid,ni,cmd -p 412
 ```
 
 - Nice goes from -20 (first served) to 19 (last). Anyone can raise their own

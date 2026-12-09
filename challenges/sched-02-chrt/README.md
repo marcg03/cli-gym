@@ -1,8 +1,9 @@
 # Answer: Give a process real-time priority
 
 ```sh
-chrt -f -p 10 412       # -f FIFO, -r round robin, -o back to normal
-chrt -p 412
+pid=$(systemctl show -p MainPID --value worker)   # or: pgrep -f 'sleep infinity'
+chrt -f -p 10 "$pid"    # -f FIFO, -r round robin, -o back to normal
+chrt -p "$pid"
 chrt -m                 # the policies and their priority ranges
 ```
 

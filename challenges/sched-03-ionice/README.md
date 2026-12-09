@@ -1,8 +1,9 @@
 # Answer: Lower a process's disk priority
 
 ```sh
-ionice -c 3 -p 412          # 1 realtime, 2 best-effort (default), 3 idle
-ionice -p 412               # idle
+pid=$(systemctl show -p MainPID --value worker)   # or: pgrep -f 'sleep infinity'
+ionice -c 3 -p "$pid"       # 1 realtime, 2 best-effort (default), 3 idle
+ionice -p "$pid"            # idle
 ionice -c 3 nice -n 19 rsync ...   # a backup that bothers nobody
 ```
 
