@@ -8,7 +8,11 @@
   machine = import ../../lib/systemd-drill.nix {
     units = { pkgs, script }: {
     };
-    # a plain file, not a link into the read-only store, so hostnamectl can write it
-    config.environment.etc.hostname.mode = "0644";
+    # No static hostname (/etc/hostname), so a transient one is used. The boot
+    # name gym comes from the kernel command line instead.
+    config = { lib, ... }: {
+      networking.hostName = lib.mkForce "";
+      boot.kernelParams = [ "systemd.hostname=gym" ];
+    };
   };
 }

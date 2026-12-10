@@ -1,11 +1,12 @@
 # Answer: Change the hostname
 
 ```sh
-hostnamectl hostname lab
+hostnamectl hostname --transient lab
 ```
 
-- `hostnamectl` alone shows the hostname, OS, kernel and hardware.
-  `hostnamectl hostname NAME` writes the static name to `/etc/hostname` and
-  applies it now. `--transient` alone is ignored while a static name is set.
+- `hostnamectl` alone shows the static and transient hostnames, OS and kernel.
+  The transient name is the kernel's, lost at reboot; the static one lives in
+  `/etc/hostname` and wins: while it is set, `--transient` is ignored.
+  Without `--transient`, `hostnamectl hostname NAME` sets the static name too.
 
-**Remember:** `hostnamectl hostname NAME`.
+**Remember:** `hostnamectl hostname --transient NAME`.
