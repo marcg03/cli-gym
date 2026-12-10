@@ -86,3 +86,32 @@ Where do core dumps go on systemd, and how do you read them?
 ---
 To `systemd-coredump`; `coredumpctl list` lists them, `coredumpctl gdb PID`
 opens one in gdb.
+
+## hostnames
+Which three hostnames does `hostnamectl` know?
+---
+Static (yours, in `/etc/hostname`), transient (the kernel's current name,
+which DHCP can set) and pretty (free text like "Marc's Laptop", in
+`/etc/machine-info`). While a static name is set, the transient one isn't
+used.
+
+## hostname-kernel (medium)
+Where does the hostname actually live?
+---
+In kernel memory, one per UTS namespace (`uname -n`,
+`/proc/sys/kernel/hostname`). At boot systemd reads `/etc/hostname` and
+calls `sethostname(2)`; nothing is saved back to disk.
+
+## hostname-nixos (medium, react)
+On NixOS, why does editing `/etc/hostname` fail?
+---
+It's a link into the read-only Nix store, built from
+`networking.hostName`. Change the option and rebuild (or set a transient
+name for now).
+
+## hostname-stale (medium, react)
+You changed the hostname but your bash prompt (`\h`) still shows the old one.
+Why?
+---
+Programs read the hostname when they start and keep it. The kernel itself
+barely uses it (NFS, some logs). Start a new shell (`exec bash`).

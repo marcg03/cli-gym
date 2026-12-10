@@ -83,3 +83,11 @@ failed.
 How do you write to the journal from a shell?
 ---
 `logger -t tag 'text'`, or `systemd-cat -t tag cmd` to log a command's output.
+
+## cgroup-attribution (medium)
+A service starts a child process that logs. Under which unit do its lines
+appear?
+---
+Under the service's: journald sets `_SYSTEMD_UNIT` from the cgroup of the
+process that logged, and children stay in the service's cgroup. So `-u`
+shows the service's own lines, its children's, and systemd's lines about it.

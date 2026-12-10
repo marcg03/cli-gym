@@ -123,3 +123,11 @@ What does `systemctl reset-failed` do?
 ---
 Clears the `failed` state and the start-limit counter, so the unit can be
 started again and leaves `systemctl --failed`.
+
+## list-columns
+In `systemctl list-units`, what are LOAD, ACTIVE and SUB?
+---
+LOAD: was the unit file loaded (`loaded`, `not-found`, `masked`...).
+ACTIVE: the high-level state (`active`, `inactive`, `failed`, `activating`,
+`deactivating`, `reloading`). SUB: the low-level state, by unit type
+(`running`, `exited`, `dead`, `listening`, `mounted`...).
