@@ -101,14 +101,14 @@ centers (first pixel is (0.5, 0.5)). `z` is the fragment's depth (0 to 1),
 `w` is 1/w of clip space. Flip y (`resolution.y - y`) to match top-down
 images.
 
-## builtins-vertex (medium)
+## builtins-vertex
 What does a vertex shader have to write, and what else can it write?
 ---
 `gl_Position`, a `vec4` in clip space (projection * view * model * vertex).
 Optionally `gl_PointSize` for point sprites. In 330 the vertex id is
 `gl_VertexID` and the instance `gl_InstanceID`; ES 1.00 has neither.
 
-## raylib-names (medium)
+## raylib-names
 Which names does raylib's default shader use, so your own fragment shader fits it?
 ---
 Inputs `fragTexCoord` (vec2) and `fragColor` (vec4, the draw call's tint),
@@ -116,7 +116,7 @@ Inputs `fragTexCoord` (vec2) and `fragColor` (vec4, the draw call's tint),
 colDiffuse`; 330 output `out vec4 finalColor;`. Vertex side: attributes
 `vertexPosition`, `vertexTexCoord`, `vertexColor`, uniform `mvp`.
 
-## mvp (medium)
+## mvp
 In what order do model, view and projection matrices apply to a vertex?
 ---
 `gl_Position = projection * view * model * vec4(position, 1.0);` read
