@@ -5,4 +5,5 @@
   answer = ./README.md;
   check = ./check.sh;
   solution = ./solution.sh;
+  init = ./init.sh;
 }
