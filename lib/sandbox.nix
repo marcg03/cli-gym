@@ -110,6 +110,9 @@ pkgs.writeShellApplication {
                 --setenv DISPLAY ":$n" --setenv XAUTHORITY /run/gym/Xauthority)
     fi
     [ ''${#desktop[@]} = 0 ] || desktop=(--dir /run/gym --setenv XDG_RUNTIME_DIR /run/gym "''${desktop[@]}")
+    # Your GPU, if there is one: Mesa opens /dev/dri and reads /sys to tell
+    # which card it is. Without them it draws on the CPU (llvmpipe).
+    desktop+=(--dev-bind-try /dev/dri /dev/dri --ro-bind-try /sys /sys)
   '' else ''
     desktop=()
   '') + (if nixStore then ''
@@ -128,6 +131,8 @@ pkgs.writeShellApplication {
     # GYM_EDITOR=hx nix run ... makes helix the editor that crontab -e, git commit,
     # visudo and the like open. Without it they open what they always do.
     [ -z "''${GYM_EDITOR:-}" ] || vars+=(--setenv EDITOR "$GYM_EDITOR" --setenv VISUAL "$GYM_EDITOR")
+    # GYM_SOFTWARE_GL=1 nix run ... draws the graphics drills on the CPU.
+    [ -z "''${GYM_SOFTWARE_GL:-}" ] || vars+=(--setenv GYM_SOFTWARE_GL "$GYM_SOFTWARE_GL")
     # Keep the terminal's truecolor support visible, or helix falls back to its
     # 16-color theme, which paints every space and line end grey.
     [ -z "''${COLORTERM:-}" ] || vars+=(--setenv COLORTERM "$COLORTERM")

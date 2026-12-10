@@ -1,6 +1,7 @@
 # Tools for the graphics drills (raylib in C, GLSL shaders). Programs open a
-# window on your desktop, with OpenGL from Mesa's llvmpipe, on the CPU, so no
-# GPU setup is needed. A drill adds them with
+# window on your desktop, with OpenGL from the gym's own Mesa: on your GPU when
+# Mesa has a driver for it (Intel, AMD), else on the CPU (llvmpipe). Set
+# GYM_SOFTWARE_GL=1 to force the CPU. A drill adds them with
 #   tools = pkgs: import ../../lib/graphics pkgs ./.;
 #   display = true;
 # where ./. is its folder: start/ plus solution.sh make the official program.
@@ -58,7 +59,6 @@ let
       GYM_GL_LIBS = "${pkgs.mesa}/lib";
       # Window decorations (on Wayland) look up fonts; give them a config.
       FONTCONFIG_FILE = "${pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; }}";
-      LIBGL_ALWAYS_SOFTWARE = "1";
       LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
       __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";
     };

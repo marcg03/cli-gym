@@ -37,6 +37,8 @@ case $target in
     program=("./$(basename "$target")") ;;
 esac
 cd "$(dirname "$target")"  # so it finds its files, such as textures
+# The GPU, unless GYM_SOFTWARE_GL=1 asks for the CPU (llvmpipe).
+[ "${GYM_SOFTWARE_GL:-}" = 1 ] && export LIBGL_ALWAYS_SOFTWARE=1
 preload=
 [ -n "${GYM_WINDOW_TITLE:-}" ] && preload=$GYM_WINDOW
 LD_PRELOAD=$preload LD_LIBRARY_PATH="$GYM_GL_LIBS" exec "${program[@]}"
