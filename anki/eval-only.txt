@@ -79,7 +79,6 @@ luks-04-format
 luks-05-add-key
 luks-06-cipher
 luks-07-discards
-lvm-01-list
 lvm-02-pv
 lvm-03-vg
 lvm-04-lv
