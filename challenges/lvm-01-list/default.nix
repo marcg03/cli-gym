@@ -14,10 +14,14 @@
       path = with pkgs; [ kmod e2fsprogs lvm2 cryptsetup mdadm util-linux coreutils systemd iproute2 nftables procps ];
       serviceConfig.Type = "oneshot";
       script = ''
-        vgcreate -q data /dev/vda /dev/vdb
+        vgcreate -q data /dev/vda
         lvcreate -q -L 40M -n web data
-        lvcreate -q -L 60M -n db data
-        vgcreate -q -f spare /dev/vdb 2>/dev/null || true
+        lvcreate -q -L 40M -n db data
+        lvcreate -q -L 20M -n cache data
+        vgcreate -q backup /dev/vdb
+        lvcreate -q -L 40M -n archive backup
+        lvcreate -q -L 20M -n logs backup
+        lvcreate -q -L 20M -n scratch backup
       '';
     };
   };
