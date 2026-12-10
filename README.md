@@ -1373,6 +1373,9 @@ glsl-37-neighbour              read a neighbour texel
 glsl-38-life                   step the game of life
 glsl-39-heat                   diffuse heat
 glsl-40-particles              keep particles in a texture
+glsl-41-front-facing           color the back of a face
+glsl-42-vertex-id              number the vertices
+glsl-43-instance-id            spread instances apart
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
