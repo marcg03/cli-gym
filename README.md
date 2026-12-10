@@ -1330,6 +1330,10 @@ raylib-44-camera-rotation      turn the view with a camera
 raylib-45-zoom-mouse           zoom toward the mouse
 raylib-46-orthographic         use an orthographic camera
 raylib-47-update-camera        let raylib move the camera
+raylib-48-texture-mode         draw into a render texture
+raylib-49-pingpong             swap the ping-pong textures
+raylib-50-same-texture         don't read the texture you write
+raylib-51-float-target         store state in float texels
 glsl-01-solid-color            paint one color
 glsl-02-gradient               fade across the window
 glsl-03-circle                 draw a circle
@@ -1365,6 +1369,10 @@ glsl-33-vertex-move            move a shape in the vertex shader
 glsl-34-vertex-wave            wave a mesh
 glsl-35-vertex-rotate          rotate with a mat2
 glsl-36-es-vertex              WebGL 1: write a vertex shader
+glsl-37-neighbour              read a neighbour texel
+glsl-38-life                   step the game of life
+glsl-39-heat                   diffuse heat
+glsl-40-particles              keep particles in a texture
 ```
 
 Either way you are root in `/root`, and the task is shown when you arrive:
