@@ -6,3 +6,16 @@ raylib-11-line
 raylib-13-alpha
 raylib-14-camera
 glsl-07-orbit
+lvm/col-lsize
+lvm/col-pool
+lvm/col-origin
+lvm/col-data-meta
+lvm/col-move-log
+lvm/col-cpy-convert
+lvm/attr-read
+lvm/attr-type
+lvm/attr-perm-alloc
+lvm/attr-state
+lvm/attr-target-zero
+lvm/attr-health
+lvm/attr-skip

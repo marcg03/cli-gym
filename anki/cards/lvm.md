@@ -81,87 +81,79 @@ How do you see an LV's type?
 `lvs -o +segtype` (linear, striped, raid1, thin-pool, thin, cache...);
 `-o +devices` shows which PVs and extents it uses.
 
-## col-lsize
-In `lvs`, what is `LSize`?
+## thin-full (medium, react)
+What happens when a thin pool fills up?
 ---
-The LV's size. For a thin LV, its virtual size, not the space it uses.
+Writes to its thin LVs block, then fail (`--errorwhenfull`), and
+filesystems on them can be damaged. The pool has two parts that can fill:
+data and metadata. Watch both, grow the pool (`lvextend`), or let
+`thin_pool_autoextend_threshold` grow it automatically.
 
-## col-pool (medium)
-In `lvs`, what is `Pool`?
+## snapshot-full (medium, react)
+What happens when a classic snapshot runs out of space?
 ---
-For thin, cache and VDO LVs, the pool LV they live in. Empty for plain LVs.
+It becomes invalid and is useless from then on: the origin keeps working,
+but the snapshot must be removed. Size it for all the changes the origin
+will see while you keep it, or grow it in time.
 
-## col-origin (medium)
-In `lvs`, what is `Origin`?
+## snapshot-merge (hard)
+How do you roll an LV back to a snapshot?
 ---
-For a snapshot, the LV it is a snapshot of. For a cached LV, the original
-slow LV. Empty otherwise.
+`lvconvert --merge vg/snap`: the origin returns to the snapshot's content
+and the snapshot goes away. If the origin is in use, the merge waits until
+its next activation.
 
-## col-data-meta (medium)
-In `lvs`, what are `Data%` and `Meta%`?
+## raid-sync (medium)
+Why is a new raid1 LV busy right after creation?
 ---
-How full it is. `Data%`: a snapshot's COW space, or a thin or cache pool's
-data (or a thin LV's share of its pool). `Meta%`: a thin or cache pool's
-metadata. A pool at 100% stops or errors writes: watch both.
+Its legs start out different, so LVM copies one onto the other in the
+background (initial sync). Until it is in sync, a lost disk can lose data.
+`--nosync` skips it for empty volumes.
 
-## col-move-log (hard)
-In `lvs`, what are `Move` and `Log`?
+## raid-repair (hard, react)
+A disk under a raid1 LV failed. How does LVM fix it?
 ---
-`Move`: the source PV while `pvmove` is moving the LV's extents. `Log`: for
-a `--type mirror` LV, the LV holding its sync log.
+The LV keeps running on the other leg, marked partial. Add a new PV to the
+VG, then `lvconvert --repair vg/lv` rebuilds the missing leg on it. After a
+transient error, `lvchange --refresh` retries the old device.
 
-## col-cpy-convert (hard)
-In `lvs`, what are `Cpy%Sync` and `Convert`?
+## pvmove (medium)
+What does `pvmove` do?
 ---
-`Cpy%Sync`: how far a raid, mirror, cache or `pvmove` copy is in sync (100
-= done). `Convert`: the temporary LV `lvconvert` uses while converting.
+Moves the extents off a PV onto other PVs of the same VG while the LVs stay
+in use. Then `vgreduce` takes the emptied PV out of the VG: how you replace a
+disk without downtime.
 
-## attr-read (medium)
-How do you read an `lv_attr` such as `-wi-a-----`?
+## lvconvert (medium)
+What is `lvconvert` for?
 ---
-Ten positions, one letter each, `-` for none: 1 type, 2 permissions,
-3 allocation policy, 4 fixed minor, 5 state, 6 open, 7 target type, 8 zero,
-9 health, 10 skip activation. `-wi-a-----` = plain LV, writable, inherited
-allocation, active, not open.
+Changing an LV's type in place: linear to raid1 (`-m 1`) and back, adding
+a cache, turning an LV into a thin pool, merging a snapshot. Bigger changes
+run in the background through a temporary LV.
 
-## attr-type (medium)
-`lv_attr` position 1, the volume type: what do `-`, `r`, `t`, `V`, `s`, `o`,
-`C` mean?
+## activation
+What does it mean for an LV to be active?
 ---
-`-` plain (linear or striped), `r` raid (`R` not yet synced), `m` mirror,
-`t` thin pool, `V` thin volume, `s` snapshot, `o` origin of a snapshot,
-`C` cached. Hidden parts: `i` raid/mirror image, `e` metadata, `T` pool data.
+Its device-mapper device exists, so `/dev/vg/lv` is usable. `vgchange -ay`
+or `lvchange -ay` activates; `-an` deactivates (only if not in use).
+Inactive LVs exist only in the metadata.
 
-## attr-perm-alloc (hard)
-`lv_attr` positions 2 and 3?
+## open (medium, react)
+`lvremove` or `lvchange -an` says the LV is in use. Why?
 ---
-2, permissions: `w` writable, `r` read-only. 3, allocation policy: `i`
-inherited (from the VG, normally), `n` normal, `c` contiguous, `l` cling, `a`
-anywhere; capital while locked (during `pvmove`).
+Its device is open: mounted, used by swap, LUKS or another LV, or held by a
+process. `findmnt`, `lsblk` and `fuser -m` show who.
 
-## attr-state (medium)
-`lv_attr` positions 5 and 6?
+## partial (medium, react)
+What is a partial LV?
 ---
-5, state: `a` active (has a device-mapper device), `-` inactive, `s`
-suspended, `I` invalid snapshot. 6: `o` open, the device is in use (mounted,
-or held by a process).
+One whose VG is missing a PV it uses. LVM refuses to activate it unless
+told to (`--activationmode partial`, or degraded for raid);
+`vgreduce --removemissing` drops the missing PV for good.
 
-## attr-target-zero (hard)
-`lv_attr` positions 4, 7 and 8?
+## allocation (hard)
+What are LVM's allocation policies?
 ---
-4: `m` fixed minor number. 7, kernel target type: `r` raid, `t` thin, `s`
-snapshot, `m` mirror, `C` cache, `-` plain linear/striped. 8: `z` new blocks
-are zeroed before use (thin pools).
-
-## attr-health (medium, react)
-`lv_attr` position 9 shows `p`, `r` or `D`. What's wrong?
----
-`p` partial: a PV it uses is missing. `r` (raid) refresh or repair needed
-after write errors. `D` (thin pool) out of data space; `F` failed, `M`
-metadata read-only.
-
-## attr-skip (hard)
-`lv_attr` position 10 shows `k`. What does it mean?
----
-Skip activation: the LV isn't activated with its VG (thin snapshots have it
-by default); `lvchange -ay -K` activates it anyway.
+Where new extents may go: `normal` (default: no two raid/mirror legs on the
+same PV), `contiguous` (one unbroken run), `cling` (on PVs the LV already
+uses), `anywhere` (anything, even legs on the same PV). LVs inherit the VG's.
