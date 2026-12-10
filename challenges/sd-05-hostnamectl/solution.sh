@@ -1,1 +1,1 @@
-hostnamectl hostname --transient lab
+hostnamectl hostname lab

@@ -8,5 +8,7 @@
   machine = import ../../lib/systemd-drill.nix {
     units = { pkgs, script }: {
     };
+    # a plain file, not a link into the read-only store, so hostnamectl can write it
+    config.environment.etc.hostname.mode = "0644";
   };
 }

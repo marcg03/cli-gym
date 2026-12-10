@@ -1,2 +1,2 @@
-Change this machine's hostname to `lab`, for now (until reboot), with
-hostnamectl.
+Change this machine's hostname to `lab` with hostnamectl, so that it is
+kept across reboots.
