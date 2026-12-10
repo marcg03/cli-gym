@@ -1,1 +1,2 @@
-Save the names of the files in `box`, biggest first, to `out.txt`.
+Save the names of the entries in `box`, hidden ones excluded, biggest first, to
+`out.txt`.
