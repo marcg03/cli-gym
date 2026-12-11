@@ -1,0 +1,4 @@
+uses nsjail
+setup mkdir -p /root/work
+ok head -c 5000000 /dev/zero > /root/work/big
+fail head -c 20000000 /dev/zero > /root/work/big
