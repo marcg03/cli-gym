@@ -1,0 +1,2 @@
+uses setpriv
+out echo $USER => nobody
