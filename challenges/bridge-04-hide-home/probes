@@ -1,0 +1,8 @@
+boxes unshare.sh bwrap.sh systemd.sh nsjail.sh
+uses unshare.sh unshare
+uses bwrap.sh bwrap
+uses systemd.sh systemd-run
+uses nsjail.sh nsjail
+setup touch /home/alice/.gym-probe
+fail test -e /home/alice/.gym-probe
+ok cat /etc/hostname
