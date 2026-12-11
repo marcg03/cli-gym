@@ -1,0 +1,4 @@
+uses nsjail
+setup mkdir -p /srv
+ok touch /srv/.gym-probe
+host test -e /srv/.gym-probe
