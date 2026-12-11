@@ -1,0 +1,6 @@
+uses bwrap
+setup for n in ipc uts net pid; do readlink /proc/self/ns/$n > /tmp/.gym-ns-$n; done
+fail [ "$(readlink /proc/self/ns/ipc)" = "$(cat /tmp/.gym-ns-ipc)" ]
+fail [ "$(readlink /proc/self/ns/uts)" = "$(cat /tmp/.gym-ns-uts)" ]
+fail [ "$(readlink /proc/self/ns/net)" = "$(cat /tmp/.gym-ns-net)" ]
+fail [ "$(readlink /proc/self/ns/pid)" = "$(cat /tmp/.gym-ns-pid)" ]
