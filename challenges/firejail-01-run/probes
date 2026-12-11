@@ -1,0 +1,2 @@
+uses firejail
+out echo $container => firejail
