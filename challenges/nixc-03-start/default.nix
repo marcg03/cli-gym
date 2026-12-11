@@ -11,12 +11,13 @@
       autoStart = true;
       config = { pkgs, ... }: {
         system.stateVersion = "25.11";
+        nix.enable = false;
         environment.etc."gym-token".text = "tok-7f3a91c2";
       };
     };
     containers.db = {
       autoStart = false;
-      config = { pkgs, ... }: { system.stateVersion = "25.11"; };
+      config = { pkgs, ... }: { system.stateVersion = "25.11"; nix.enable = false; };
     };
   };
 }
