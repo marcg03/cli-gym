@@ -1,0 +1,3 @@
+uses systemd-nspawn
+fail touch /tmp/f && chown 1 /tmp/f
+ok touch /tmp/f
