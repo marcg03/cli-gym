@@ -29,3 +29,11 @@ A file is `644` but `cat` says Permission denied. What else is checked?
 ---
 Every folder on the path needs `x` for you: the kernel checks search
 permission on each one during lookup.
+
+## class-order (medium, react)
+A file is `0060`, owned by alice, group `devs`, and alice is in `devs`. Can
+she read it?
+---
+No: the kernel picks one class and uses only its bits. Owner match (fsuid ==
+file uid) means the owner bits decide, here none; group bits are never
+consulted. Group bits are for non-owners in the group, other bits for the rest.
