@@ -1,0 +1,5 @@
+uses firejail
+setup touch /root/.gym-host
+fail test -e /root/.gym-host
+ok touch /root/.gym-probe
+host test ! -e /root/.gym-probe
