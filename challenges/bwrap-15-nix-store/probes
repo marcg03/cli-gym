@@ -1,0 +1,5 @@
+uses bwrap
+ok echo hi
+ok ls /tmp
+fail test -e /root/box.sh
+fail test -e /etc/hostname
