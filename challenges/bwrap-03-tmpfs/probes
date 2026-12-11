@@ -1,0 +1,5 @@
+uses bwrap
+setup touch /tmp/.gym-host
+fail test -e /tmp/.gym-host
+ok touch /tmp/.gym-probe
+host test ! -e /tmp/.gym-probe
