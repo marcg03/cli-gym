@@ -1,1 +1,1 @@
-grep -o '^#[0-9a-f]*' theme.txt > out.txt
+grep -o '^[a-z]*' settings.conf > out.txt

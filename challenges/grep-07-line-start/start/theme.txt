@@ -1,6 +1,0 @@
-#ff8800 accent, text on it is #ffffff
-#1e1e2e background
-border uses #333333
-#cdd6f4 text
-links are #89b4fa when hovered
-#f38ba8 errors, outline #000000
