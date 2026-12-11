@@ -22,6 +22,13 @@ What are cpio's three modes?
 copy-in: unpack from stdin. `-p` pass-through: copy the named files into a
 folder, like `cp -a` driven by `find`.
 
+## blocks
+cpio prints "128459 blocks" when it finishes. What is that, and where does it go?
+---
+cpio's own report of how much it copied, in 512-byte blocks (128459 blocks is
+about 63 MiB uncompressed). It goes to stderr, so it never lands in a pipe or
+a `>` file. `--quiet` turns it off.
+
 ## newc (medium)
 Which cpio format does the kernel read for an initramfs?
 ---
