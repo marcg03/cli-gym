@@ -69,7 +69,7 @@ AREAS = {
     "Terminal": "tty vt term stty tput infocmp tic esc locale scriptcmd foot",
     "Docs": "man info manpage",
     "Text": "grep sed awk head tail wc cut tr sort uniq paste comm seq tac cat diff sum",
-    "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip perm",
+    "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip zstd cpio perm",
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
     "Git": "git",
     "Nix": "nix nixcli nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc nixdocs",
@@ -176,6 +176,7 @@ def load(dir, id):
         "task": open(f"{dir}/task.md").read(),
         "answer": readme[:m.start()] if m else readme,
         "remember": m.group(1).strip() if m else "",
+        "prereqs": re.findall(r'"([^"]+)"', (re.search(r"^  prereqs = \[([^]]*)\]", nix, re.M) or [None, ""])[1]),
     }
 
 def load_concepts(dir):
@@ -242,7 +243,27 @@ def order(drills):
         ds = sorted(ds, key=lambda d: (not d.get("concept"), d.get("index", 0),
                                        number_of(d["id"]), d["id"]))
         out += zip(ps, ds)
-    return sorted(out, key=lambda pd: (pd[0], pd[1]["id"]))
+    return sorted(after_prereqs(out), key=lambda pd: (pd[0], pd[1]["id"]))
+
+def after_prereqs(placed):
+    """A drill with `prereqs = [ "zstd" "cpio" ];` in its default.nix uses those
+    tools without teaching them: it moves to just after the last card of those
+    tools in its stage or an earlier one, unless it already comes later. So the
+    tools' basics come first, and their harder cards don't drag it to a later
+    stage."""
+    last = {}
+    for p, d in placed:
+        s = p // STAGE_SPAN
+        last[(d["tool"], s)] = max(last.get((d["tool"], s), 0), p)
+    out = []
+    for p, d in placed:
+        for t in d.get("prereqs", []):
+            if not any(tool == t for tool, _ in last):
+                sys.exit(f"{d['id']}: prereqs {t}, which has no drills or cards")
+        s = p // STAGE_SPAN
+        before = [q for (t, st), q in last.items() if t in d.get("prereqs", []) and st <= s]
+        out.append((max([p] + [q + 1 for q in before]), d))
+    return out
 
 def ids_in(path):
     if not os.path.exists(path):

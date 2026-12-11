@@ -114,6 +114,12 @@ flags (easy drills), use cases (medium drills), situations (react drills); the
 stages put them in that order. The
 list and the share are at the top of `gen.py`.
 
+A drill that uses other tools without teaching them, such as reading the
+initrd with zstd and cpio, names them in its `default.nix`: `prereqs = [ "zstd"
+"cpio" ];`. It then comes right after the last card of those tools in its own
+stage or an earlier one, so their basics are done first. Unlike the fixed
+places above, this place moves when those tools get new cards.
+
 Tags: `tool::<tool>`, `area::<area>`, `kind::<kind>`, `difficulty::<level>`,
 and `foundational` or `other`, for filtered decks such as `tag:kind::react`.
 Drills listed in `anki/eval-only.txt` (they build, but nobody has played them
