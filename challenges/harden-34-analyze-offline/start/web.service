@@ -1,0 +1,8 @@
+[Unit]
+Description=web server
+
+[Service]
+ExecStart=/run/current-system/sw/bin/sleep infinity
+DynamicUser=yes
+PrivateNetwork=yes
+ProtectHome=yes
