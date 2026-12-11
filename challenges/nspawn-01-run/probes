@@ -1,0 +1,4 @@
+uses systemd-nspawn
+out cat /etc/hostname => ct
+out hostname => ct
+fail test -e /root/box.sh
