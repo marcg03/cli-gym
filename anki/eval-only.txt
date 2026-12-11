@@ -25,7 +25,6 @@ dbus-03-call
 dm-01-table
 dm-02-linear
 dm-03-io-error
-dmesg-01-level
 dmesg-02-oom
 drv-01-lspci
 drv-02-block-driver

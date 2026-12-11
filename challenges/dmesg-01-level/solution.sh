@@ -1,1 +1,1 @@
-dmesg --level=emerg,alert,crit,err,warn > out.txt
+dmesg --level=warn+ > out.txt
