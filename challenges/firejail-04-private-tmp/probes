@@ -1,0 +1,3 @@
+uses firejail
+setup touch /tmp/.gym-host
+fail test -e /tmp/.gym-host
