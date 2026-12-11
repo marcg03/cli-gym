@@ -1,0 +1,17 @@
+#!/bin/sh
+case $1 in
+  --help)
+    echo "Usage: greet [OPTION]... NAME"
+    echo "Say hello to NAME."
+    echo
+    echo "  -l, --loud     shout the greeting"
+    echo "      --help     display this help and exit"
+    echo "      --version  output version information and exit"
+    ;;
+  --version)
+    echo "greet 1.2"
+    ;;
+  *)
+    echo "Hello, $1"
+    ;;
+esac
