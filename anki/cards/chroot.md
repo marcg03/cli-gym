@@ -25,7 +25,8 @@ What must hold for `pivot_root` to work?
 ---
 NEW must be a mount point (bind it onto itself), neither NEW nor the current
 root may be shared mounts, and PUT_OLD must be under NEW. It doesn't work on an
-initramfs root (rootfs): there, `switch_root` deletes and moves instead.
+initramfs root (rootfs) before Linux 7.0: there, `switch_root` deletes and
+moves instead. Since 7.0 rootfs sits on nullfs, so `pivot_root` works too.
 
 ## readlink-root
 How can you tell a process's root folder?
