@@ -136,8 +136,30 @@ man page.
 `man cd` shows a page about all shell builtins, or nothing. Where is the help
 for `cd`?
 ---
-In bash itself: `help cd` (or the SHELL BUILTIN COMMANDS part of `man bash`).
-Builtins are not programs, so they have no page of their own.
+In the shell itself: bash `help cd` (or SHELL BUILTIN COMMANDS in `man bash`);
+zsh `man zshbuiltins` or `run-help cd`. Builtins are not programs, so they have
+no page of their own.
+
+## builtin-or-program (medium)
+How do you tell whether a command is a builtin, an alias, a function or a
+program?
+---
+`type NAME` (bash and zsh; `type -a` lists every match), zsh also `whence -w
+NAME`. Only programs have their own man page.
+
+## zsh-docs (medium)
+Where are zsh's builtins and features documented?
+---
+Split man pages: `zshbuiltins` (builtins), `zshoptions`, `zshexpn`
+(expansion), `zshparam`, `zshzle` (line editor), `zshmisc`; `zshall` is all
+of them in one, `zshroadmap` the guide. Also `info zsh` where installed.
+
+## run-help (hard)
+What is zsh's `run-help`, and why does it often just run man?
+---
+A function (bound to Alt-H) that shows help for the command on the line: the
+builtin's section of zshbuiltins, or the man page. Many setups alias it to
+man; `unalias run-help; autoload -Uz run-help` enables the real one.
 
 ## where
 How do you print the file behind a man page instead of showing it?
