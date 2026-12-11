@@ -1,0 +1,2 @@
+uses bwrap
+out [ "$(ps -o sid= -p $$)" -eq $$ ] && echo leader => leader
