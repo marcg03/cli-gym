@@ -1,0 +1,11 @@
+uses bwrap
+uses die-with-parent
+setup mkdir -p /root/work
+out pwd => /root/work
+ok touch .gym-probe
+fail test -e /etc/hostname
+fail test -e /root/box.sh
+ok ls /tmp
+out ip -o link | wc -l => 1
+fail grep -q systemd /proc/1/comm
+host test -e /root/work/.gym-probe
