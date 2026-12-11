@@ -1,0 +1,4 @@
+uses bwrap
+out cat /etc/app.conf => port=8080
+fail sh -c 'echo x >> /etc/app.conf'
+host test ! -e /etc/app.conf
