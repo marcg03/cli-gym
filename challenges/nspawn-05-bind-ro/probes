@@ -1,0 +1,4 @@
+uses systemd-nspawn
+setup mkdir -p /srv/data && echo hi > /srv/data/note
+out cat /data/note => hi
+fail touch /data/.gym-probe
