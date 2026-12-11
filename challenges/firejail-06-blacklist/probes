@@ -1,0 +1,4 @@
+uses firejail
+setup echo hunter2 > /srv/secret
+fail grep -q hunter2 /srv/secret
+ok cat /etc/hostname
