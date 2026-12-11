@@ -1,0 +1,5 @@
+uses firejail
+setup mkdir -p /root/jail-home; touch /root/.gym-host
+fail test -e /root/.gym-host
+ok touch /root/.gym-probe
+host test -e /root/jail-home/.gym-probe
