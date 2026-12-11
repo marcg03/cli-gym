@@ -1,21 +1,23 @@
 # Loads every challenges/<id>/ folder and builds, for each one, the playable runner
 # (players), the microVM (vms) and the self-test (tests). See README.md for the
 # challenge format.
-{ lib, pkgs, nixpkgs, microvm, challengeDir, build ? { rev = "unknown"; date = ""; } }:
+# src is the flake's own source in the store, which a rebuild drill's VM evaluates.
+{ lib, pkgs, nixpkgs, microvm, challengeDir, src ? null, build ? { rev = "unknown"; date = ""; } }:
 let
   ids = lib.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir challengeDir));
   load = id: import (challengeDir + "/${id}");
 
-  # A challenge with a machine or disks needs a real system, so it runs in the microVM.
-  # One with only files and start runs in the instant sandbox.
-  needsVm = id: let c = load id; in c ? machine || c ? disks;
+  # A challenge with a machine, disks or rebuild needs a real system, so it runs in
+  # the microVM. One with only files and start runs in the instant sandbox.
+  needsVm = id: let c = load id; in c ? machine || c ? disks || c ? rebuild;
 
   # Blank disks: `disks = [ 512 512 ];` attaches /dev/vda, /dev/vdb... of that many MiB.
   # They are new and empty on every boot, so gym restart starts over from blank disks.
   disks = c: c.disks or [ ];
   letter = i: builtins.elemAt lib.strings.lowerChars i;
   # Storage needs more memory: LUKS alone takes a few hundred MiB to open a volume.
-  mem = c: if disks c == [ ] then 512 else 1024;
+  # Evaluating NixOS in the VM (a rebuild drill) takes over a GiB.
+  mem = c: if c ? rebuild then 3072 else if disks c == [ ] then 512 else 1024;
 
   # The usual storage tools, for challenges with disks. LVM comes with NixOS.
   storageTools = with pkgs; [
@@ -164,36 +166,48 @@ let
     exit 1
   '';
 
+  # Everything of challenge id's microVM but microvm.nix's module itself.
+  vmModules = id:
+    let c = load id;
+    in [
+      (guest id)
+      {
+        microvm = {
+          hypervisor = "qemu";
+          mem = mem c;
+          vcpu = 1;
+          interfaces = [ ];
+          socket = null;
+          # Images in the launcher's folder, which it fills with blank ones before each boot.
+          volumes = lib.imap0 (i: size: {
+            image = "disk-${letter i}.img";
+            inherit size;
+            autoCreate = false;
+            mountPoint = null;
+          }) (disks c);
+          shares = [{ proto = "9p"; tag = "ro-store"; source = "/nix/store"; mountPoint = "/nix/.ro-store"; }];
+          qemu.extraArgs = lib.optionals pkgs.stdenv.hostPlatform.isx86
+            [ "-device" "isa-debug-exit,iobase=0xf4,iosize=0x04" ];
+        };
+      }
+    ];
+
+  # A rebuild drill's VM, where nixos-rebuild works: see rebuild-vm.nix.
+  rebuildVm = id: import ./rebuild-vm.nix {
+    inherit id src;
+    nixpkgs = nixpkgs.outPath;
+    microvm = microvm.outPath;
+    system = pkgs.stdenv.hostPlatform.system;
+  };
+
   # `nix run .#<id>`: boots the challenge in a qemu microVM on your terminal, and
   # boots it again, fresh, after gym restart.
   vm = id:
     let
       c = load id;
-      runner = (nixpkgs.lib.nixosSystem {
+      runner = if c ? rebuild then (rebuildVm id).runner else (nixpkgs.lib.nixosSystem {
         system = pkgs.stdenv.hostPlatform.system;
-        modules = [
-          microvm.nixosModules.microvm
-          (guest id)
-          {
-            microvm = {
-              hypervisor = "qemu";
-              mem = mem c;
-              vcpu = 1;
-              interfaces = [ ];
-              socket = null;
-              # Images in the launcher's folder, which it fills with blank ones before each boot.
-              volumes = lib.imap0 (i: size: {
-                image = "disk-${letter i}.img";
-                inherit size;
-                autoCreate = false;
-                mountPoint = null;
-              }) (disks c);
-              shares = [{ proto = "9p"; tag = "ro-store"; source = "/nix/store"; mountPoint = "/nix/.ro-store"; }];
-              qemu.extraArgs = lib.optionals pkgs.stdenv.hostPlatform.isx86
-                [ "-device" "isa-debug-exit,iobase=0xf4,iosize=0x04" ];
-            };
-          }
-        ];
+        modules = [ microvm.nixosModules.microvm ] ++ vmModules id;
       }).config.microvm.declaredRunner;
       blankDisks = lib.concatImapStringsSep "\n" (i: size:
         let img = "disk-${letter (i - 1)}.img";
@@ -342,6 +356,7 @@ let
   };
 in
 {
+  inherit vmModules rebuildVm;
   players = lib.genAttrs ids (id: if needsVm id then vm id else sandbox id);
   vms = lib.genAttrs ids vm;
   # selfTest = false skips a challenge the Nix build sandbox can't run, such as gdb

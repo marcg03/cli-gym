@@ -1429,6 +1429,8 @@ challenges/<id>/
   selfTest = false;               # optional: skip the self-test (only when Nix's build sandbox can't run it)
   machine = import ./machine.nix; # optional: extra NixOS config (services, mounts, packages)
   disks = [ 512 512 ];            # optional: blank disks /dev/vda, /dev/vdb... in MiB
+  rebuild.prebuilt = [ ./solved.nix ];  # optional: a NixOS VM where nixos-rebuild works
+  rebuild.generations = [ ./gen1.nix ]; # optional: older system generations in that VM
   display = true;                 # optional: the sandbox gets your desktop, for windows;
                                   # the self-test then only builds the tools
   env = { TERM = "xterm-kitty"; }; # optional: variables set in your shell, over the gym's own
@@ -1445,7 +1447,13 @@ See `challenges/deleted-file-disk-full/machine.nix` for an example.
 mdadm, mkfs...), for challenges about partitions, filesystems, LVM, RAID and LUKS.
 The disks are temporary files, new and empty on every boot and after `gym restart`.
 
-The runner follows from that: a challenge with a `machine` or `disks` boots the microVM, one
+`rebuild` boots a NixOS VM with Nix, a writable store and `start/configuration.nix`
+(moved to /etc/nixos by the drill's init), where `nixos-rebuild switch`, `test`,
+`boot` and `--rollback` really change the running system, offline: the systems
+the drill expects (`prebuilt`) and its older generations are built on the host
+beforehand. See `lib/rebuild-vm.nix`.
+
+The runner follows from that: a challenge with a `machine`, `disks` or `rebuild` boots the microVM, one
 without runs in the sandbox. The sandbox has the same base tools as the VM, no
 network, and nothing of your computer but a read-only `/nix/store`.
 

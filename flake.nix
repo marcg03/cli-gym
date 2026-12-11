@@ -21,6 +21,7 @@
           inherit nixpkgs microvm;
           pkgs = nixpkgs.legacyPackages.${system};
           challengeDir = ./challenges;
+          src = self.outPath;
           # the commit the Anki deck is built from, shown in Anki
           build = {
             rev = self.shortRev or self.dirtyShortRev or "unknown";
