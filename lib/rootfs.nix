@@ -1,9 +1,10 @@
 # A tiny root filesystem for the container drills, built at boot in a folder:
 # busybox with its Nix closure, every busybox applet in /bin, an os-release and
-# a hostname file. extra is more shell run after it, config more NixOS config.
+# a hostname file. extra is more shell run after it, with tools on its PATH,
+# config more NixOS config.
 #
 #   machine = import ../../lib/rootfs.nix { path = "/srv/ct"; };
-{ path ? "/srv/ct", extra ? "", config ? { } }:
+{ path ? "/srv/ct", extra ? "", tools ? (p: [ ]), config ? { } }:
 { pkgs, ... }:
 let closure = pkgs.closureInfo { rootPaths = [ pkgs.busybox ]; };
 in {
@@ -12,7 +13,7 @@ in {
     wantedBy = [ "multi-user.target" ];
     before = [ "getty.target" ];
     serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
-    path = [ pkgs.coreutils pkgs.findutils ];
+    path = [ pkgs.coreutils pkgs.findutils ] ++ tools pkgs;
     script = ''
       mkdir -p ${path}/bin ${path}/nix/store ${path}/etc ${path}/proc ${path}/sys ${path}/dev ${path}/tmp ${path}/root
       xargs -I{} cp -a {} ${path}/nix/store/ < ${closure}/store-paths
