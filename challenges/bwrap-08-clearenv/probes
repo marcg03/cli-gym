@@ -1,0 +1,4 @@
+uses bwrap
+setup true
+out printenv HOME => 
+ok cat /etc/hostname
