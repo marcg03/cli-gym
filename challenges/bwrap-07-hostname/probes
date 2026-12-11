@@ -1,0 +1,3 @@
+uses bwrap
+out hostname => box
+host test "$(hostname)" != box
