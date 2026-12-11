@@ -1,0 +1,8 @@
+boxes unshare.sh bwrap.sh systemd.sh podman.sh
+uses unshare.sh unshare
+uses bwrap.sh bwrap
+uses systemd.sh systemd-run
+uses podman.sh podman
+fail touch /gym-probe
+ok cat /etc/hostname
+host test ! -e /gym-probe
