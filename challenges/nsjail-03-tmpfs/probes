@@ -1,0 +1,4 @@
+uses nsjail
+setup touch /tmp/.gym-host
+fail test -e /tmp/.gym-host
+ok touch /tmp/.gym-probe
