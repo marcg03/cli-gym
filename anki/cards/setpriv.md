@@ -15,10 +15,11 @@ then execs a command. No PAM, no shell, no password.
 sandboxes, and runs as root to switch users.
 
 ## groups (medium)
-Why does `setpriv --reuid=nobody cmd` refuse to run?
+Why does `setpriv --reuid=nobody --regid=nogroup cmd` refuse to run?
 ---
-It won't silently keep root's supplementary groups: add `--clear-groups`,
-`--keep-groups`, `--init-groups` (from `/etc/group`) or `--groups=a,b`.
+Changing the gid needs a choice for the supplementary groups: add
+`--clear-groups`, `--keep-groups`, `--init-groups` (from `/etc/group`) or
+`--groups=a,b`. With `--reuid` alone it runs, but keeps root's gid and groups.
 
 ## dump
 What does `setpriv -d` show?
