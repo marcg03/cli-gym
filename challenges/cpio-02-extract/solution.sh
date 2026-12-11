@@ -1,0 +1,1 @@
+cpio -id < site.cpio
