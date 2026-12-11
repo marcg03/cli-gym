@@ -1,4 +1,4 @@
-In `settings.conf`, a comment is a line whose first character is `#`. Other
-lines can have a `#` later on, like a colour (`accent = #ff8800`).
+Some lines in `theme.txt` start with a colour like `#ff8800`. Other colours
+appear later in lines.
 
-Save only the comment lines to `out.txt`.
+Save only the colours that start a line to `out.txt`, one per line.
