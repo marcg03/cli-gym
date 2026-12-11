@@ -1,0 +1,2 @@
+uses bwrap
+out echo $$ => 1
