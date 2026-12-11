@@ -1,0 +1,3 @@
+uses systemd-run
+ok [ "$(id -u)" -ge 61184 ]
+fail touch /var/.gym-probe
