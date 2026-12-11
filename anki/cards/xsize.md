@@ -54,9 +54,3 @@ gives `1.5Mi`. `numfmt --from=iec 2G` gives bytes. `--field 2` picks a column,
 1024-based: systemd sizes with `K M G T` are powers of 1024. `MemoryMax=` also
 takes a percent of RAM (`80%`) or `infinity`.
 
-## nix-sizes (hard)
-`nix-collect-garbage --max-freed 1G`, `nix-store --gc --max-freed`, `min-free`
-in nix.conf: units?
----
-Nix size options take a plain number of bytes or a `K M G T` suffix, 1024-based.
-`nix path-info -S` prints bytes; `-h` prints human sizes.
