@@ -1,0 +1,5 @@
+OPTIONS
+     -l     Shout the greeting.
+
+     -n count
+            Greet count times.
