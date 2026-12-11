@@ -1,0 +1,5 @@
+ERROR a
+INFO b
+ERROR c ERROR d
+WARN e
+ERROR f
