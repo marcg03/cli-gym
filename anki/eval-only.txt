@@ -371,3 +371,9 @@ runc-01-run
 skopeo-01-inspect
 skopeo-02-copy-oci
 skopeo-03-copy-storage
+nixsb-01-look-inside
+nixsb-02-impure-path
+nixsb-03-sandbox-off
+nixsb-04-no-chroot
+nixsb-05-extra-sandbox-paths
+nixsb-06-sandbox-paths

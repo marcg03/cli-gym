@@ -88,7 +88,7 @@ AREAS = {
     "Network": "net nft",
     "Processes": "fork exec dup wait sig pgrp fds cred maps clone errno poll pthread omp",
     "Platform": "dbus polkit pam nss logind sudo",
-    "Sandboxing": "ns userns chroot pivot prop landlock seccomp harden bwrap setpriv capsh sdrun firejail nsjail ovl nspawn crun runc podman skopeo nixc",
+    "Sandboxing": "ns userns chroot pivot prop landlock seccomp harden bwrap setpriv capsh sdrun firejail nsjail ovl nspawn crun runc podman skopeo nixc nixsb beyond",
     "Graphics": "raylib glsl uv gpgpu",
     "Cross-tool": " ".join(sorted(CROSS | CROSS_FLAG)),
 }
