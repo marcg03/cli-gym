@@ -17,7 +17,8 @@ let
   letter = i: builtins.elemAt lib.strings.lowerChars i;
   # Storage needs more memory: LUKS alone takes a few hundred MiB to open a volume.
   # Evaluating NixOS in the VM (a rebuild drill) takes over a GiB.
-  mem = c: if c ? rebuild then 3072 else if disks c == [ ] then 512 else 1024;
+  # A challenge can ask for more with `mem = 1536;` (containers).
+  mem = c: c.mem or (if c ? rebuild then 3072 else if disks c == [ ] then 512 else 1024);
 
   # The usual storage tools, for challenges with disks. LVM comes with NixOS.
   storageTools = with pkgs; [
