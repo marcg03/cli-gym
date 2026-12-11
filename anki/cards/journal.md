@@ -91,3 +91,10 @@ appear?
 Under the service's: journald sets `_SYSTEMD_UNIT` from the cgroup of the
 process that logged, and children stay in the service's cgroup. So `-u`
 shows the service's own lines, its children's, and systemd's lines about it.
+
+## since-format (medium)
+Which time grammar do `journalctl --since` and `--until` take?
+---
+systemd timestamps (systemd.time(7)): `'2026-01-31 14:00'`, `today`,
+`yesterday`, `'-1h'`, `'10 min ago'`, `@EPOCH`. Test with `systemd-analyze
+timestamp`.

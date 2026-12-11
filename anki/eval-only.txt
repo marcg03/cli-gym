@@ -207,3 +207,5 @@ vt-02-chvt
 vt-03-openvt
 vt-04-getty
 vt-05-serial-console
+nixdocs-01-man-cache
+nixdocs-02-man-pages

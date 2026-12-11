@@ -33,7 +33,8 @@ FOUNDATIONAL = set("""
     shell redirect pipe expand quote flow script env job hist rl bash zsh
     grep sed awk cut sort uniq tr head tail wc find xargs perm user proc git ssh
     svc unit timer journal sd store gen registry rebuild cache
-    tty vt term stty tput infocmp tic esc locale scriptcmd foot""".split())
+    tty vt term stty tput infocmp tic esc locale scriptcmd foot
+    man info""".split())
 EARLY = 0.7
 
 # Packaging combines language tooling with Nix, so it comes after that tooling:
@@ -66,21 +67,22 @@ STAGES = [
 AREAS = {
     "Shell": "bash zsh redirect pipe expand quote flow script env job hist rl shell path echo",
     "Terminal": "tty vt term stty tput infocmp tic esc locale scriptcmd foot",
+    "Docs": "man info manpage",
     "Text": "grep sed awk head tail wc cut tr sort uniq paste comm seq tac cat diff sum",
     "Files": "ls cp mv rm mkdir ln touch truncate stat file du df find xargs tar gzip perm",
     "Search and data": "rg fd fzf ast-grep jq yq sqlite",
     "Git": "git",
-    "Nix": "nix nixcli nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc",
+    "Nix": "nix nixcli nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc nixdocs",
     "Packaging": "deriv cpkg pypkg",
     "Secrets": "gpg age sops ssh-to-age pass openssl",
-    "System": "user proc ps kill svc unit timer journal sd ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
+    "System": "user proc ps kill svc unit timer journal sd sdtime ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
     "Editors and TUIs": "vim nvim helix lazygit yazi",
     "Build": "gcc make cmake pkgconf meson autotools",
     "Debug": "gdb core strace ltrace valgrind perf bisect",
     "Binaries": "readelf objdump nm ldd xxd hexdump od strings asm patchelf addr2line size objcopy cxxfilt ld",
     "Python": "py pip pyproj pytest uvpy ruff mypy",
-    "Automation": "timeout flock parallel hyperfine watch entr cron",
+    "Automation": "sleep timeout flock parallel hyperfine watch entr cron",
     "Storage": "part fs lvm luks swap raid imp dm blk vfs",
     "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
     "Network": "net nft",
