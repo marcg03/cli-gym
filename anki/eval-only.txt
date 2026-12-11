@@ -377,3 +377,7 @@ nixsb-03-sandbox-off
 nixsb-04-no-chroot
 nixsb-05-extra-sandbox-paths
 nixsb-06-sandbox-paths
+bridge-01-no-network
+bridge-02-read-only
+bridge-03-memory
+bridge-04-hide-home
