@@ -1,0 +1,3 @@
+uses systemd-nspawn
+fail grep -q 4294967295 /proc/self/uid_map
+out id -u => 0
