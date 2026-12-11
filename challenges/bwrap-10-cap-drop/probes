@@ -1,0 +1,3 @@
+uses bwrap
+out awk '/^CapEff/ { print $2 }' /proc/self/status => 0000000000000000
+out id -u => 0
