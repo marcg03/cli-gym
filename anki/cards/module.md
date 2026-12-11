@@ -66,6 +66,15 @@ What does `lib.mkEnableOption "foo"` declare?
 A `bool` option defaulting to false, described as "Whether to enable foo."
 The `enable` of every NixOS service.
 
+## enable-pattern (medium)
+Why does a NixOS service have `enable` next to settings that would imply it?
+---
+Every option always has a value (its default if nobody set it), and
+modules don't tell "set" from "default" apart, so a setting can't switch
+the feature on by itself. `enable` is the one switch; the settings only
+say how. That lets a shared module set the settings everywhere while each
+host decides whether to turn it on (`services.foo.enable = true;`).
+
 ## assertions (medium)
 What is the difference between `assertions` and `warnings`?
 ---
