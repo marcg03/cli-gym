@@ -1,0 +1,1 @@
+sed -i 's|  system.stateVersion|  security.pam.services.su.rules.session.su-log = {\n    order = config.security.pam.services.su.rules.session.unix.order + 10;\n    control = "optional";\n    modulePath = "${pkgs.linux-pam}/lib/security/pam_exec.so";\n    args = [ "type=open_session" "/etc/su-log" ];\n  };\n&|' configuration.nix
