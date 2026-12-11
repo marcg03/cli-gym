@@ -1,0 +1,3 @@
+uses nsjail
+ok for i in $(seq 3 40); do eval "exec $i</dev/null" || exit 1; done
+out ulimit -n => 1024
