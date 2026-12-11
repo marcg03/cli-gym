@@ -1,0 +1,3 @@
+uses systemd-nspawn
+fail touch /root/.gym-probe
+ok cat /etc/os-release
