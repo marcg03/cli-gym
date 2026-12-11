@@ -1,0 +1,6 @@
+uses systemd-run
+out ip -o link | wc -l => 1
+setup touch /tmp/.gym-host /root/.gym-host
+fail test -e /tmp/.gym-host
+fail test -e /root/.gym-host
+ok grep -q '^NoNewPrivs:[[:space:]]*1' /proc/self/status
