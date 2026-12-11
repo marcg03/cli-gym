@@ -1,0 +1,7 @@
+boxes cgroup.sh scope.sh systemd.sh podman.sh
+uses cgroup.sh mkdir
+uses scope.sh systemd-run
+uses systemd.sh systemd-run
+uses podman.sh podman
+ok echo hi
+fail head -c 100000000 /dev/zero | tail -n 1 > /dev/null
