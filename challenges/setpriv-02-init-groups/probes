@@ -1,0 +1,3 @@
+uses setpriv
+out id -un => alice
+ok id -Gn | grep -qw video
