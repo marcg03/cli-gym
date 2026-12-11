@@ -1,0 +1,7 @@
+uses landlock
+setup mkdir -p /root/work
+ok touch /root/work/.gym-probe
+ok rm /root/work/.gym-probe
+ok touch /root/work/.gym-probe
+fail touch /root/.gym-probe
+host test -e /root/work/.gym-probe
