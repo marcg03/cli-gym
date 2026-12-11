@@ -57,7 +57,6 @@ fw-02-path
 hang-01-unkillable
 imp-01-binds
 imp-02-not-persisted
-initrd-01-modules
 kern-01-cmdline
 kern-02-dmesg-denied
 kern-03-inotify
