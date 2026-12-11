@@ -1,0 +1,2 @@
+uses systemd-nspawn
+out hostname => web
