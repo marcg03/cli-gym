@@ -1,0 +1,4 @@
+uses setpriv
+out id -u => 65534
+out id -g => 65534
+out id -G => 65534
