@@ -1,0 +1,3 @@
+uses nsjail
+out id -u => 99999
+out id -g => 99999
