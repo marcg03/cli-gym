@@ -43,7 +43,17 @@ LATE = ["deriv", "cpkg", "pypkg"]
 BEFORE_LATE = set(("gcc make cmake pkgconf meson autotools ld ldd readelf nm objcopy patchelf gdb core "
                    "py pip pyproj pytest uvpy ruff mypy").split())
 LATE_SPAN = 0.12
-STAGE_SPAN = 100000  # positions per stage: 100000 to 499999
+STAGE_SPAN = 100000  # positions per stage: 100000 to 699999
+
+# Cross-tool layer: comparisons of one idea across tools, played only once
+# every tool's own drills are done. Same idea, different grammar (A) and same
+# intent, different flag (B) take stage 5; same flag, different meaning (C)
+# takes stage 6, since it needs each tool known well. Inside these stages,
+# easy comes before medium before hard.
+CROSS = set("""
+    xtime xpat xsize xrange xnull xpath xopt xexit xnix
+    xpager xhead xplain xjson xcol xsort xcolor xquiet xdry xyes xfollow xdepth""".split())
+CROSS_FLAG = set(["xflag"])
 
 # Progression: stages of (kind, difficulty), played in this order.
 STAGES = [
@@ -77,6 +87,7 @@ AREAS = {
     "Processes": "fork exec dup wait sig pgrp fds cred maps clone errno poll pthread omp",
     "Platform": "dbus polkit pam nss logind sudo",
     "Graphics": "raylib glsl uv gpgpu",
+    "Cross-tool": " ".join(sorted(CROSS | CROSS_FLAG)),
 }
 AREA = {tool: area for area, tools in AREAS.items() for tool in tools.split()}
 
@@ -203,7 +214,10 @@ def position(d):
     if stage is None:
         sys.exit(f"unknown kind or difficulty: {d['id']}")
     h = zlib.crc32(d["id"].encode()) / 2**32
-    if d["tool"] in FOUNDATIONAL:
+    if d["tool"] in CROSS or d["tool"] in CROSS_FLAG:
+        stage = len(STAGES) + (d["tool"] in CROSS_FLAG)
+        h = (["easy", "medium", "hard"].index(d["difficulty"]) + h) / 3
+    elif d["tool"] in FOUNDATIONAL:
         h *= EARLY
     elif d["tool"] in LATE:
         i = LATE.index(d["tool"])

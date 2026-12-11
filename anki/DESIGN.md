@@ -78,6 +78,18 @@ progression, set by the generator:
 2. remember, medium + react, easy
 3. remember, hard + react, medium
 4. react, hard
+5. cross-tool, kinds A and B (easy, then medium, then hard)
+6. cross-tool, kind C (easy, then medium, then hard)
+
+Stages 5 and 6 are the cross-tool layer, after every tool's own drills: the
+same concept seen across tools, so a habit from one doesn't misfire in another.
+A: same idea, different grammar (time specs, patterns, sizes, ranges, null
+lists, paths, option syntax, exit codes, legacy vs new Nix CLI). B: same
+intent, different flag (pager, headers, plain output, JSON, columns, sort,
+color, quiet, dry run, assume yes, follow, depth). C: same flag, different
+meaning (-h, -n, -i, ...). Each family is its own tool, named x<family>
+(`xtime`, `xpager`; kind C is `xflag`), listed in `CROSS` and `CROSS_FLAG` at
+the top of `gen.py`; its cards are in `anki/cards/x<family>.md`.
 
 Each drill says its kind and difficulty in `default.nix`: `difficulty = "easy"`
 (easy, medium or hard) and `kind = "react"` for a gotcha or symptom drill
