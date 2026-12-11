@@ -129,7 +129,8 @@ let
       imports = [ (c.machine or { }) ];
       networking.hostName = "gym";
       system.stateVersion = "25.11";
-      documentation.enable = false;
+      # The documentation drills turn it back on.
+      documentation.enable = lib.mkDefault false;
       nix.enable = false;
 
       services.getty.autologinUser = "root";
