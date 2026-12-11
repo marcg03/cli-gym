@@ -1,0 +1,3 @@
+uses systemd-run
+out ip -o link | wc -l => 1
+out echo hi => hi
