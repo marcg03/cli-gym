@@ -1,0 +1,2 @@
+uses firejail
+out ip -o link | wc -l => 1
