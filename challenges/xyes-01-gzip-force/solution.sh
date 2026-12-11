@@ -1,0 +1,1 @@
+gzip -f data.txt
