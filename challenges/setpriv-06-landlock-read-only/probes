@@ -1,0 +1,7 @@
+uses setpriv
+uses landlock
+ok cat /etc/hostname
+ok ls /
+fail touch /tmp/.gym-probe
+fail mkdir /tmp/.gym-dir
+host test ! -e /tmp/.gym-probe
