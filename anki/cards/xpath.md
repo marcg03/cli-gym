@@ -58,3 +58,11 @@ leading `/' from member names"), so extraction is relative to where you are
 ---
 `basename` and `dirname` ignore a trailing slash: `b` and `/a`. The bash
 expansion doesn't: `${p##*/}` is empty. Strip it first: `p=${p%/}`.
+
+## compressor-symlink (medium, react)
+`zstd -dc link.zst` prints "is a symbolic link, ignoring". Why, and do gzip and xz do the same?
+---
+Compressors refuse symlinked file arguments so they never replace or delete a
+link's target. zstd refuses even with `-c`; `gzip -dc` and `xz -dc` follow the
+link and only refuse when they would write next to it (`gzip -d link.gz`).
+Fix: read it on stdin (`zstd -dc < link.zst`), `-f`, or `readlink -f` it.
