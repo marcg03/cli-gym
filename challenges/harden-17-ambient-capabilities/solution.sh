@@ -1,0 +1,5 @@
+mkdir -p /etc/systemd/system/app.service.d
+printf '[Service]\nAmbientCapabilities=CAP_NET_BIND_SERVICE\n' > /etc/systemd/system/app.service.d/override.conf
+systemctl daemon-reload
+systemctl restart app
+sleep 3
