@@ -1,0 +1,2 @@
+FROM localhost/gym-app:1
+RUN echo yes > /built
