@@ -84,11 +84,11 @@ AREAS = {
     "Python": "py pip pyproj pytest uvpy ruff mypy",
     "Automation": "sleep timeout flock parallel hyperfine watch entr cron",
     "Storage": "part fs lvm luks swap raid imp dm blk vfs",
-    "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg ns cap seccomp mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
+    "Kernel": "mod drv udev kern log oom oops hang fw initrd boot cg cap mem sched uring kvm bpf ftrace trace elf sym fhs tmpfiles",
     "Network": "net nft",
     "Processes": "fork exec dup wait sig pgrp fds cred maps clone errno poll pthread omp",
     "Platform": "dbus polkit pam nss logind sudo",
-    "Sandboxing": "harden bwrap setpriv capsh sdrun firejail nsjail",
+    "Sandboxing": "ns userns chroot pivot prop landlock seccomp harden bwrap setpriv capsh sdrun firejail nsjail",
     "Graphics": "raylib glsl uv gpgpu",
     "Cross-tool": " ".join(sorted(CROSS | CROSS_FLAG)),
 }
