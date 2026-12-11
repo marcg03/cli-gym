@@ -1,1 +1,1 @@
-nix-collect-garbage --max-freed 2M >/dev/null 2>&1
+nix store gc --max 2M >/dev/null 2>&1

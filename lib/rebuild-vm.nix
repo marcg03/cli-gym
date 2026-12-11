@@ -46,6 +46,7 @@ let
     nix.enable = lib.mkForce true;
     nix.nixPath = [ "nixpkgs=${nixpkgs}" "nixos-config=/etc/nixos/gym-entry.nix" ];
     nix.settings.substituters = lib.mkForce [ ];
+    nix.settings.experimental-features = [ "nix-command" "flakes" ];
     environment.etc."nixos/gym-entry.nix".text = entry;
     # The store: the host's, read-only, under a tmpfs where builds go.
     microvm.writableStoreOverlay = "/nix/.rw-store";

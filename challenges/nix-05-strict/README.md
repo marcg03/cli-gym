@@ -1,10 +1,13 @@
-# Answer: Force a whole value with nix-instantiate
+# Answer: Evaluate a whole value
 
 ```sh
-nix-instantiate --eval --strict config.nix > out.txt
+nix eval -f config.nix > out.txt
 ```
 
-- Nix is lazy: values are computed only when needed. `--eval` stops at the top
-  level, `--strict` forces everything. `nix eval` always forces what it prints.
+- Nix is lazy: values are computed only when needed. `nix eval` forces
+  everything it prints. An error deep inside shows up in place as
+  `«error: ...»`, with exit code 0.
+- Legacy: `nix-instantiate --eval --strict config.nix`. Without `--strict`
+  it stops at the top level and prints `<CODE>` for the inner values.
 
-**Remember:** `nix-instantiate --eval --strict`.
+**Remember:** `nix eval -f file.nix` = the whole value.

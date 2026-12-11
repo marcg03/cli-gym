@@ -1,5 +1,5 @@
 {
-  title = "Force a whole value with nix-instantiate";
+  title = "Evaluate a whole value";
   difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;

@@ -1,11 +1,12 @@
 # Answer: List a closure
 
 ```sh
-nix-store -qR ./result > out.txt
+nix path-info -r ./result > out.txt
 ```
 
-- `-qR` (`--query --requisites`) is the closure: the path and everything it
-  refers to, recursively. `nix path-info -r ./result` prints the same.
-- `nix-store -q --tree ./result` shows it as a tree.
+- `-r` (`--recursive`) is the closure: the path and everything it refers to,
+  recursively. Add `-S` for closure sizes.
+- Legacy: `nix-store -qR ./result` (`--query --requisites`) prints the same, in
+  dependency order; `nix-store -q --tree ./result` shows it as a tree.
 
-**Remember:** `nix-store -qR` = everything a path needs.
+**Remember:** `nix path-info -r` = everything a path needs.

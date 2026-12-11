@@ -1,1 +1,1 @@
-nix-store -qR ./result > out.txt
+nix path-info -r ./result > out.txt

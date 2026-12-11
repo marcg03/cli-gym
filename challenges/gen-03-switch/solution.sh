@@ -1,1 +1,1 @@
-nix-env -p system --switch-generation 2 >/dev/null 2>&1
+nix profile rollback --profile ./system --to 2 >/dev/null 2>&1

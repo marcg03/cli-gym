@@ -1,1 +1,1 @@
-nix-env -p system --rollback >/dev/null 2>&1
+nix profile rollback --profile ./system >/dev/null 2>&1

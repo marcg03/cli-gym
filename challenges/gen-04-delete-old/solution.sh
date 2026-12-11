@@ -1,1 +1,1 @@
-nix-env -p system --delete-generations old >/dev/null 2>&1
+nix profile wipe-history --profile ./system >/dev/null 2>&1
