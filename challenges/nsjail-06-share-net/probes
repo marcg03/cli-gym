@@ -1,0 +1,3 @@
+uses nsjail
+setup readlink /proc/self/ns/net > /tmp/.gym-ns-net
+ok [ "$(readlink /proc/self/ns/net)" = "$(cat /tmp/.gym-ns-net)" ]
