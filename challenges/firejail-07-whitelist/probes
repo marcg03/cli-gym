@@ -1,0 +1,5 @@
+uses firejail
+setup mkdir -p /root/work; touch /root/.gym-host
+fail test -e /root/.gym-host
+ok touch /root/work/.gym-probe
+host test -e /root/work/.gym-probe
