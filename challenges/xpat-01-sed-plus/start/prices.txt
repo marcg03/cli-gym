@@ -1,0 +1,4 @@
+apple 3
+bread 120
+milk 1+1 offer
+tea 45 or 450
