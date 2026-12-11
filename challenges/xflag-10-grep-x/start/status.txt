@@ -1,0 +1,6 @@
+ok
+not ok
+ok
+okay
+ ok
+ok
