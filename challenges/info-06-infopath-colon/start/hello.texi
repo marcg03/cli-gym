@@ -1,0 +1,24 @@
+\input texinfo
+@setfilename hello.info
+@settitle Hello
+
+@dircategory Gym
+@direntry
+* Hello: (hello).               Say hello to someone.
+@end direntry
+
+@node Top
+@top Hello
+
+@command{hello} greets people.
+
+@menu
+* Usage::       How to run it.
+@end menu
+
+@node Usage
+@chapter Usage
+
+Run @command{hello @var{name}}.
+
+@bye
