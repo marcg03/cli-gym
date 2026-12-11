@@ -1,0 +1,8 @@
+pear
+apple
+fig
+apple
+kiwi
+pear
+apple
+lime
