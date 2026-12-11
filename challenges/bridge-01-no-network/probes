@@ -1,0 +1,7 @@
+boxes unshare.sh bwrap.sh systemd.sh podman.sh
+uses unshare.sh unshare
+uses bwrap.sh bwrap
+uses systemd.sh systemd-run
+uses podman.sh podman
+out grep -c : /proc/net/dev => 1
+ok echo hi
