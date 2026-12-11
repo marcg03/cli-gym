@@ -1,2 +1,2 @@
-`su alice` fails, even run by root, which never needs her password. Find why and
-let her log in again.
+`su alice` fails for everyone but root, even with her right password (`alice`).
+Find why and let her log in again.

@@ -2,5 +2,5 @@
 # Runs in /root. Exit 0 = solved.
 fail() { echo "failed: $1"; exit 1; }
 
-su alice -s /bin/sh -c true </dev/null >/dev/null 2>&1 || fail "su alice still fails"
+gym-try-su bob alice alice >/dev/null || fail "su alice still fails with her password"
 echo right
