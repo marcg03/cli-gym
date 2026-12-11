@@ -1,0 +1,2 @@
+uses nsjail
+ok cat /etc/hostname
