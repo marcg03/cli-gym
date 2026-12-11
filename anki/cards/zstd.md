@@ -1,0 +1,34 @@
+# zstd
+
+## what
+What is zstd, and where does a Linux system use it?
+---
+Zstandard: a fast compressor (Facebook, 2016, RFC 8878) that beats gzip on
+both speed and ratio, `.zst` files. Kernel modules (`.ko.zst`), initrds,
+journald files, btrfs and squashfs compression, Nix binary caches and
+Arch packages use it.
+
+## keeps-source
+`zstd file` and `gzip file`: what happens to `file`?
+---
+zstd keeps it and writes `file.zst` beside it; gzip (and xz, bzip2) replace
+it. `zstd --rm` deletes the source, `gzip -k` keeps it.
+
+## levels (medium)
+What are zstd's compression levels?
+---
+1 to 19, default 3; `--ultra -20` to `-22` for more, at a memory cost on both
+sides; `--fast=N` for negative, faster levels. Decompression speed stays about
+the same at every level.
+
+## frames (medium)
+`cat a.zst b.zst > c.zst`: is `c.zst` valid?
+---
+Yes: a zstd file is a sequence of frames, and decompressing it gives `a`
+then `b`, as with gzip and xz. `zstd -l` lists the frames and the ratio.
+
+## symlink (react)
+`zstd -dc link.zst` prints "is a symbolic link, ignoring". Why?
+---
+zstd skips symlinked file arguments, even with `-c`. Read it on stdin
+(`zstd -dc < link.zst`), force it with `-f`, or resolve it with `readlink -f`.
