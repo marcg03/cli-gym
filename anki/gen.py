@@ -52,7 +52,7 @@ STAGE_SPAN = 100000  # positions per stage: 100000 to 699999
 # takes stage 6, since it needs each tool known well. Inside these stages,
 # easy comes before medium before hard.
 CROSS = set("""
-    xtime xpat xsize xrange xnull xpath xopt xexit xnix
+    xtime xpat xsize xrange xnull xpath xopt xexit xnix xnixopt
     xpager xhead xplain xjson xcol xsort xcolor xquiet xdry xyes xfollow xdepth""".split())
 CROSS_FLAG = set(["xflag"])
 
