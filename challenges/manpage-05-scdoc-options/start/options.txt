@@ -1,0 +1,3 @@
+OPTIONS
+     -l
+         Shout the greeting.
