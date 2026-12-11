@@ -1,0 +1,2 @@
+uses firejail
+ok grep -q '^Seccomp:[[:space:]]*2' /proc/self/status
