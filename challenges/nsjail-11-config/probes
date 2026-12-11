@@ -1,0 +1,4 @@
+uses nsjail
+out hostname => box
+ok cat /etc/hostname
+fail touch /var/.gym-probe
