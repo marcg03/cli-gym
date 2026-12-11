@@ -1,0 +1,1 @@
+zstd --rm big.log
