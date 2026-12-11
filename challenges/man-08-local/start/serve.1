@@ -1,0 +1,19 @@
+.TH SERVE 1 2026-01-10 "serve 2.1" "User Commands"
+.SH NAME
+serve \- share a folder over HTTP
+.SH SYNOPSIS
+.B serve
+.RB [ \-p
+.IR port ]
+.RI [ folder ]
+.SH DESCRIPTION
+.B serve
+shares
+.I folder
+(the current folder by default) read-only.
+.SH OPTIONS
+.TP
+.BI \-p " port"
+Listen on
+.IR port .
+The default port is 8137.
