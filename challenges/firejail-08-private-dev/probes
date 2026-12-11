@@ -1,0 +1,3 @@
+uses firejail
+fail test -e /dev/kmsg
+ok test -c /dev/null
