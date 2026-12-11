@@ -1,0 +1,4 @@
+uses firejail
+setup mkdir -p /srv/data
+fail touch /srv/data/.gym-probe
+ok touch /tmp/.gym-probe
