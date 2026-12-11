@@ -15,7 +15,7 @@ let
   # keeps them.
   withMan = with p; [
     coreutils-full findutils gnused gnugrep gawk diffutils less gnutar gzip file
-    tree procps util-linux bashInteractive man-db texinfoInteractive groff man-pages
+    tree procps util-linux bashInteractive zsh man-db texinfoInteractive groff man-pages
     systemd nix
   ];
   withInfo = with p; [
