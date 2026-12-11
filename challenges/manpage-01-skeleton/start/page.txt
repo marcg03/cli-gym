@@ -1,0 +1,6 @@
+GREET(1)                    General Commands Manual                    GREET(1)
+
+NAME
+     greet - say hello to someone
+
+                                                                       GREET(1)
