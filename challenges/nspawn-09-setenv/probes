@@ -1,0 +1,3 @@
+uses systemd-nspawn
+out echo $MODE => test
+out pwd => /tmp
