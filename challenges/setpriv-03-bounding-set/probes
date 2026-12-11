@@ -1,0 +1,4 @@
+uses setpriv
+out awk '/^CapBnd/ { print $2 }' /proc/self/status => 0000000000000000
+out awk '/^CapEff/ { print $2 }' /proc/self/status => 0000000000000000
+out id -u => 0
