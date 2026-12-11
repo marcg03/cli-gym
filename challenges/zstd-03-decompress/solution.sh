@@ -1,0 +1,1 @@
+unzstd data.csv.zst
