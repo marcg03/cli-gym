@@ -1,0 +1,4 @@
+git push --force
+git push
+rm -rf --force-ish
+apt install -y
