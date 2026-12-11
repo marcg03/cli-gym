@@ -4,7 +4,8 @@
 # the drill's want/ folder of expected files, then compares every file there with
 # the file of the same name in the current folder (/root when you play). A file of
 # start/ that is missing there must be gone too. With a file named unordered in the
-# drill, line order doesn't count. Files inside .git folders are not compared.
+# drill, line order doesn't count. With a file named plain, color codes (ANSI SGR
+# escapes) in your files are ignored. Files inside .git folders are not compared.
 # Exit 0 = solved.
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -25,18 +26,20 @@ first_difference() {
     END { if (!found) { n++; e = "(the file ends here)"; if ((getline g < got) <= 0) exit }
           printf "  line %d\n  expected: %s\n  got:      %s\n", n, e, g }' "$1"
 }
+# The player's file as compared: color codes dropped when the drill has a plain file.
+mine() { if [ -e "$CHALLENGE/plain" ]; then sed 's/\x1b\[[0-9;]*m//g' "$1"; else cat "$1"; fi; }
 status=0
 while IFS= read -r f; do
   if [ ! -f "$f" ]; then
     echo "failed: $f does not exist yet"; status=1
   elif [ -e "$CHALLENGE/unordered" ]; then
-    if ! cmp -s <(sort "$work/$f") <(sort "$f"); then
+    if ! cmp -s <(sort "$work/$f") <(mine "$f" | sort); then
       echo "failed: $f is not right yet (any line order is fine; compared sorted)"
-      first_difference <(sort "$work/$f") <(sort "$f"); status=1
+      first_difference <(sort "$work/$f") <(mine "$f" | sort); status=1
     fi
-  elif ! cmp -s "$work/$f" "$f"; then
+  elif ! cmp -s "$work/$f" <(mine "$f"); then
     echo "failed: $f is not right yet"
-    first_difference "$work/$f" "$f"; status=1
+    first_difference "$work/$f" <(mine "$f"); status=1
   fi
 done < <(cd "$work" && find . -name .git -prune -o -type f -printf '%P\n' | sort)
 while IFS= read -r f; do
