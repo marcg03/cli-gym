@@ -1,0 +1,3 @@
+uses nsjail
+ok echo hi
+fail head -c 200000000 /dev/zero | tail -c 1
