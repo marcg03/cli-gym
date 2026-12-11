@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly export
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/export
+RuntimeMaxSec=5M
