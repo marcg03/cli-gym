@@ -1,0 +1,4 @@
+uses nsjail
+out hostname => NSJAIL
+fail touch /var/.gym-probe
+out ip -o link | wc -l => 1
