@@ -1,0 +1,37 @@
+# Machine config for the podman and skopeo drills, which run offline: podman, a
+# small image built by Nix (busybox, a /msg file, Cmd /bin/sh) as a docker
+# archive in /srv/images/gym-app.tar, loaded for root as gym-app:1 if load is
+# true. alice gets subordinate ids for rootless containers. extra is more shell
+# run at boot after the load, with podman on its PATH.
+#
+#   machine = import ../../lib/podman.nix { };
+{ load ? true, extra ? "", config ? { } }:
+{ pkgs, ... }:
+let
+  image = pkgs.dockerTools.buildImage {
+    name = "gym-app";
+    tag = "1";
+    copyToRoot = pkgs.buildEnv {
+      name = "gym-app-root";
+      paths = [ pkgs.busybox ];
+      pathsToLink = [ "/bin" ];
+    };
+    extraCommands = "echo 'hello from the image' > msg";
+    config.Cmd = [ "/bin/sh" ];
+  };
+in {
+  imports = [ config ];
+  virtualisation.podman.enable = true;
+  users.users.alice = { isNormalUser = true; autoSubUidGidRange = true; };
+  systemd.services.gym-images = {
+    wantedBy = [ "multi-user.target" ];
+    before = [ "getty.target" ];
+    serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
+    path = [ pkgs.podman pkgs.coreutils ];
+    script = ''
+      mkdir -p /srv/images
+      cp ${image} /srv/images/gym-app.tar
+      chmod 644 /srv/images/gym-app.tar
+    '' + (if load then "podman load -q -i /srv/images/gym-app.tar\n" else "") + extra;
+  };
+}
