@@ -1,0 +1,4 @@
+uses systemd-run
+out echo hi => hi
+fail false
+ok grep -q 'run-' /proc/self/cgroup
