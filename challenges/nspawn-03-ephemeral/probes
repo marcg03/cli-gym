@@ -1,0 +1,3 @@
+uses systemd-nspawn
+ok touch /root/.gym-probe
+host test ! -e /srv/ct/root/.gym-probe
