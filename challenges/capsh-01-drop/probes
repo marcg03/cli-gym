@@ -1,0 +1,5 @@
+uses capsh
+setup touch /tmp/.gym-own
+fail chown nobody /tmp/.gym-own
+ok touch /tmp/.gym-probe
+ok m=$(awk '/^CapBnd/ { print $2 }' /proc/self/status); [ $((0x$m & 3)) = 2 ]
