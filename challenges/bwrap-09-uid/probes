@@ -1,0 +1,3 @@
+uses bwrap
+out id -u => 1000
+out id -g => 1000
