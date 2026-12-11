@@ -36,3 +36,24 @@ What do the sticky bit and setgid do on a folder?
 ---
 Sticky (`/tmp`, `t`): only a file's owner may delete or rename it. Setgid (`s` on
 the group): new files take the folder's group, for shared project folders.
+
+## no-users (medium)
+Does the kernel know about users?
+---
+No user objects or names: only numbers. Each process has a `struct cred`
+with uids and gids, supplementary groups and capabilities. Names live in
+userspace (`/etc/passwd`, LDAP...) and are looked up through NSS.
+
+## cred-fields (medium)
+What does a process's `struct cred` hold?
+---
+Real, effective, saved and filesystem uids (and the same four gids), the
+supplementary groups, the capability sets, the user namespace, and LSM
+labels. `/proc/PID/status` shows `Uid:`, `Gid:`, `Groups:`, `Cap*:`.
+
+## per-user (hard)
+What does the kernel track per uid, if users aren't objects?
+---
+Counters per uid (and user namespace): processes, inotify watches, message
+queues, locked memory. `RLIMIT_NPROC` is checked against the count of all
+processes of that real uid, across every login and session.
