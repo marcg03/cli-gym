@@ -1,0 +1,8 @@
+[Unit]
+Description=Send the daily report
+
+[Timer]
+OnCalendar=Mon..Fri 08:00,18:00
+
+[Install]
+WantedBy=timers.target
