@@ -92,6 +92,23 @@ How do you manage per-user packages with `nix profile`?
 `nix profile rollback`, `nix profile history`. It replaces `nix-env`; on
 NixOS, prefer `environment.systemPackages` or home-manager.
 
+## profile-history-color (medium, react)
+`nix profile history | grep ...` gives lines full of `^[[1m`. How do you get
+plain text?
+---
+You can't switch it off: `nix profile history` writes its color codes even into
+a pipe, and `NO_COLOR`, `TERM=dumb` and `--log-format` change only Nix's log
+messages. Strip them: `sed 's/\x1b\[[0-9;]*m//g'`, or use
+`nix-env -p PROFILE --list-generations` for plain output.
+
+## eval-nested-errors (medium, react)
+`nix eval -f eval.nix` exits 0 and prints `«error: attribute 'sops' missing»`
+inside the value. Why, and how do you get the full error?
+---
+`nix eval` prints an error in a nested value in place and carries on, without
+the trace. `nix-instantiate --eval --strict eval.nix` (or `nix eval --json`)
+fails on it and shows where it came from, so use those to debug.
+
 ## flake-metadata (easy)
 How do you see where a flake comes from, its revision and its locked inputs?
 ---
