@@ -12,7 +12,7 @@
         Description=drill service
 
         [Service]
-        ExecStart=${script "app" (builtins.readFile ./app.sh)}
+        ExecStart=${pkgs.coreutils}/bin/sleep infinity
 
 
         [Install]
