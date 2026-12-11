@@ -1,0 +1,3 @@
+uses bwrap
+fail grep -q systemd /proc/1/comm
+ok test -e /proc/self/status
