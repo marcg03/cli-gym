@@ -1,0 +1,4 @@
+uses bwrap
+ok cat /etc/hostname
+fail touch /root/.gym-probe
+host test ! -e /root/.gym-probe
