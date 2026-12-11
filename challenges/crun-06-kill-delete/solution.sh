@@ -1,0 +1,1 @@
+crun delete -f demo
