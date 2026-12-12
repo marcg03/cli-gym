@@ -110,7 +110,6 @@ net-07-veth
 net-08-bridge
 net-09-listening
 net-10-unreachable
-nft-01-tables
 nft-02-ruleset
 nft-03-add-table
 nft-04-delete-table
