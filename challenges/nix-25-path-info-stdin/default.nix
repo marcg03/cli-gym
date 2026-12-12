@@ -1,5 +1,5 @@
 {
-  title = "Read the expression from stdin";
+  title = "Read the Nix file from stdin";
   difficulty = "easy";
   task = ./task.md;
   answer = ./README.md;

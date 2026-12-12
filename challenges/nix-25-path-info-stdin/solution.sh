@@ -1,1 +1,1 @@
-sh gen-pkgs.sh | nix path-info -f - zlib > out.txt
+sh gen-pkgs.sh | nix eval --raw -f - zlib.outPath > out.txt
