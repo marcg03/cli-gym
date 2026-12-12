@@ -156,6 +156,15 @@ So:
 - Anki recognizes a note by its GUID, made from the drill id. **A drill id must
   never be renamed**: a renamed drill is a new card, and the old one keeps the
   history alone.
+- A drill id is `<tool>-<NN>` (`store-03`), with no slug: a slug named the
+  flag or command to type, which gave the answer away on the card and in the
+  gym. `gen.py` refuses an id with a slug. On 2026-12-12 every drill lost its
+  slug; `anki/legacy-ids.txt` maps each new id to its old one, and `gen.py`
+  makes the GUID and the position from the old id, so those notes kept their
+  history and their place. That file is frozen: new drills need no line.
+- A title says the goal, never the flag, option, command or function you are
+  meant to type (not "Force a value" for `lib.mkForce`). Naming the tool being
+  drilled, or something the task itself already names, is fine.
 - The note type's id, name and field list are fixed in `gen.py`. **Never
   change the fields**: Anki then reports the notes as conflicting, doesn't
   update them, and makes a copy of the note type. Templates and CSS can change.
@@ -194,6 +203,7 @@ On the repo side:
   replaces its card with a "Retired" stub tagged `retired`, so step 5 finds it.
 - A drill that was never booted goes in `anki/eval-only.txt`; take it out once
   it has been played and works.
+- A new drill's id is `<tool>-<next number>`, with no slug.
 - Never rename a drill id or a concept card id, never change the note types'
   fields or the ids in `gen.py`.
 

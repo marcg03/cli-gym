@@ -11,7 +11,7 @@ disk) keep the VM.
 
 ## Recommendation: a bubblewrap sandbox
 
-`nix run .#grep-01-search` drops you into a shell that looks like the VM (root in
+`nix run .#grep-01` drops you into a shell that looks like the VM (root in
 `/root`, the same tools, `gym task|check|answer`), but it is a bubblewrap sandbox
 instead of a VM. It starts in milliseconds; the only wait left is flake evaluation.
 

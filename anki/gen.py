@@ -5,7 +5,8 @@
 Everything Anki uses to recognize a note stays fixed between builds, so
 importing a new build updates the cards and keeps the review history (see
 DESIGN.md): the note GUID comes from the drill id only, and the note type,
-its fields and the deck have fixed ids.
+its fields and the deck have fixed ids. A drill renamed to its plain
+<tool>-<NN> id keeps its old id as its key (legacy-ids.txt).
 """
 import os, re, sys, zlib
 import genanki, markdown
@@ -26,6 +27,9 @@ CONCEPT_MODEL_ID = 1764547202
 CONCEPT_FIELDS = ["Order", "Id", "Front", "Back", "Tool", "Kind", "Difficulty", "Extra"]
 # Drills never booted or played yet: tagged eval-only, with a note on the card.
 EVAL_ONLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval-only.txt")
+# Old ids of renamed drills, "<new> <old>" per line: the GUID and the position
+# hash use the old id, so Anki keeps the notes' history. Frozen.
+LEGACY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "legacy-ids.txt")
 
 # Foundational tools come in the first EARLY of each stage, other tools spread
 # over all of it.
@@ -152,13 +156,23 @@ CONCEPT_MODEL = genanki.Model(
 def html(text):
     return markdown.markdown(text, extensions=["fenced_code"])
 
+# Drill ids are <tool>-<NN>; retired ids may still carry the old -<slug>.
 def number_of(id):
-    m = re.match(r"^.*?-(\d{2,3})-", id)
+    m = re.match(r"^.*?-(\d{2,3})(-|$)", id)
     return int(m.group(1)) if m else 0
 
 def tool_of(id):
-    m = re.match(r"^(.*?)-\d{2,3}-", id)
+    m = re.match(r"^(.*?)-\d{2,3}(-|$)", id)
     return m.group(1) if m else "challenge"
+
+def legacy_ids():
+    out = {}
+    if os.path.exists(LEGACY):
+        for l in open(LEGACY):
+            l = l.split("#")[0].split()
+            if l:
+                out[l[0]] = l[1]
+    return out
 
 def attr(text, name, default):
     m = re.search(rf'\b{name} = "([^"]*)"', text)
@@ -170,8 +184,10 @@ def load(dir, id):
     readme = re.sub(r"^# Answer:.*\n", "", readme)
     m = re.search(r"\n\*\*Remember:\*\* (.*)\s*$", readme, re.S)
     tool = tool_of(id)
+    if re.match(r"^.*?-\d{2,3}-", id):
+        sys.exit(f"{id}: a drill id is <tool>-<NN>, with no slug: a slug gives the answer away")
     return {
-        "id": id, "tool": tool, "title": attr(nix, "title", ""),
+        "id": id, "key": LEGACY_IDS.get(id, id), "tool": tool, "title": attr(nix, "title", ""),
         "kind": attr(nix, "kind", "remember"), "difficulty": attr(nix, "difficulty", "easy"),
         "task": open(f"{dir}/task.md").read(),
         "answer": readme[:m.start()] if m else readme,
@@ -217,7 +233,7 @@ def position(d):
     stage = next((i for i, st in enumerate(STAGES) if (d["kind"], d["difficulty"]) in st), None)
     if stage is None:
         sys.exit(f"unknown kind or difficulty: {d['id']}")
-    h = zlib.crc32(d["id"].encode()) / 2**32
+    h = zlib.crc32(d.get("key", d["id"]).encode()) / 2**32
     if d["tool"] in CROSS or d["tool"] in CROSS_FLAG:
         stage = len(STAGES) + (d["tool"] in CROSS_FLAG)
         h = (["easy", "medium", "hard"].index(d["difficulty"]) + h) / 3
@@ -243,7 +259,7 @@ def order(drills):
         ds = sorted(ds, key=lambda d: (not d.get("concept"), d.get("index", 0),
                                        number_of(d["id"]), d["id"]))
         out += zip(ps, ds)
-    return sorted(after_prereqs(out), key=lambda pd: (pd[0], pd[1]["id"]))
+    return sorted(after_prereqs(out), key=lambda pd: (pd[0], pd[1].get("key", pd[1]["id"])))
 
 def after_prereqs(placed):
     """A drill with `prereqs = [ "zstd" "cpio" ];` in its default.nix uses those
@@ -279,7 +295,7 @@ def note(d, pos, rev, untested):
         fields=[f"{pos:06d}", d["id"], d["title"], html(d["task"]), html(d["answer"]),
                 html("**Remember:** " + d["remember"]) if d["remember"] else "",
                 "", tool, d["kind"], d["difficulty"], extra],
-        guid=genanki.guid_for(ROOT, d["id"]),
+        guid=genanki.guid_for(ROOT, d["key"]),
         due=pos,
         tags=[f"tool::{tool}", "area::" + AREA.get(tool, "other").replace(" ", "_").lower(),
               f"kind::{d['kind']}", f"difficulty::{d['difficulty']}",
@@ -312,7 +328,9 @@ def retired_note(id, pos, rev):
         fields=[f"{pos:06d}", id, f"Retired: {id}",
                 "<p>This drill was removed from the gym. Delete this note.</p>",
                 "", "", "", tool_of(id), "", "", ""],
-        guid=genanki.guid_for(ROOT, id), due=pos, tags=["retired", f"build::{rev}"])
+        guid=genanki.guid_for(ROOT, LEGACY_IDS.get(id, id)), due=pos, tags=["retired", f"build::{rev}"])
+
+LEGACY_IDS = legacy_ids()
 
 def main():
     src, out, *prefixes = sys.argv[1:]
@@ -331,6 +349,7 @@ def main():
                       else note(d, pos, rev, d["id"] in untested))
     retired = ids_in(RETIRED)
     retired = [id for id in retired if id and id not in ids
+               and id not in LEGACY_IDS.values()  # renamed, not retired
                and id not in {c["id"] for c in concepts}
                and (not prefixes or id.startswith(tuple(prefixes)))]
     for pos, id in enumerate(retired, 900000):
