@@ -1,1 +1,1 @@
-nix-store -q --referrers "$(nix path-info -f pkgs.nix zlib)" > out.txt
+nix-store -q --referrers "$(nix eval --raw -f pkgs.nix zlib.outPath)" > out.txt
