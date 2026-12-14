@@ -43,3 +43,33 @@ In which time zone does cron read the times?
 The system's local time (cronie also takes `CRON_TZ=` in the crontab).
 Around DST changes, jobs in the skipped or repeated hour may run zero or two
 times.
+
+## user-crontabs (medium)
+Does every user have their own crontab? How is it edited, and where is it
+stored?
+---
+Yes, one per user, and the cron daemon (userspace) runs its jobs as that
+user. `crontab -e`, `-l`, `-r` act on your own; root uses `-u alice` for
+someone else's (others get "must be privileged to use -u"). The file sits in
+a spool directory that depends on the implementation (cronie
+`/var/spool/cron/<user>`, Debian `/var/spool/cron/crontabs/<user>`, NixOS
+`/var/cron/tabs/<user>`). Don't edit it by hand: `crontab` checks the syntax
+before installing.
+
+## system-crontab (medium)
+How do `/etc/crontab` and `/etc/cron.d/*` differ from a user crontab?
+---
+They are system crontabs: five time fields, then a **user** field, then the
+command. Root edits them directly, not with `crontab`. On NixOS,
+`/etc/crontab` is generated from `services.cron.systemCronJobs`, and its cron
+(ISC cron 4.1) has no `/etc/cron.d`.
+
+## user-field (hard, react)
+What happens when you copy a crontab line between a system crontab and a user
+crontab?
+---
+It breaks without a warning when installed. In a user crontab (root's too),
+the user name runs as a command (`root: not found`, only visible in the
+mailed output). In a system crontab, the first word of the command is taken as
+the user: cronie logs `getpwnam() failed - user unknown` at each run, or runs
+it as that user if one has that name.
