@@ -22,6 +22,12 @@ boot a small NixOS microVM.
 nix run .#sed-fix-config
 ```
 
+Garbage collection keeps what most challenges share (the sandbox's base tools, the
+VM's base system, kernel and qemu) as long as the repo's dev shell is rooted: allow
+the `.envrc` once with direnv and nix-direnv (`direnv allow`), or root it by hand
+with `nix build .#infra -o .gym-infra`. Each challenge then only rebuilds its own
+small additions after a collection.
+
 Challenges:
 
 ```

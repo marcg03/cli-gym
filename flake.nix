@@ -32,9 +32,10 @@
     in
     {
       # <id>: the sandbox, or the VM if the challenge has a machine. <id>-vm: always the VM.
+      # infra: what most challenges share, kept from GC by the dev shell (see README).
       packages = forAllSystems (gym:
         gym.players // nixpkgs.lib.mapAttrs' (id: vm: nixpkgs.lib.nameValuePair "${id}-vm" vm) gym.vms
-        // { anki-deck = gym.ankiDeck; });
+        // { anki-deck = gym.ankiDeck; inherit (gym) infra; });
       checks = forAllSystems (gym: gym.tests);
       devShells = forAllSystems (gym: { default = gym.shell; });
     };

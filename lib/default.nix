@@ -123,22 +123,28 @@ let
       '' + builtins.readFile ./gym.sh;
     };
 
+  # The NixOS config every challenge's VM starts from, whatever its challenge.
+  guestBase = {
+    networking.hostName = "gym";
+    system.stateVersion = "25.11";
+    # The documentation drills turn it back on.
+    documentation.enable = lib.mkDefault false;
+    nix.enable = false;
+
+    services.getty.autologinUser = "root";
+    programs.bash.loginShellInit = "cd /root; gym task";
+    # Save each command to ~/.bash_history right away, so checks can see it.
+    programs.bash.interactiveShellInit = historyNow;
+    environment.variables = editorEnv;
+    environment.systemPackages = baseTools;
+  };
+
   # NixOS config shared by the playable microVM and the self-test VM.
   guest = id:
     let c = load id;
     in {
-      imports = [ (c.machine or { }) ];
-      networking.hostName = "gym";
-      system.stateVersion = "25.11";
-      # The documentation drills turn it back on.
-      documentation.enable = lib.mkDefault false;
-      nix.enable = false;
-
-      services.getty.autologinUser = "root";
-      programs.bash.loginShellInit = "cd /root; gym task";
-      # Save each command to ~/.bash_history right away, so checks can see it.
-      programs.bash.interactiveShellInit = historyNow;
-      environment.variables = editorEnv // (c.env or { });
+      imports = [ guestBase (c.machine or { }) ];
+      environment.variables = c.env or { };
 
       environment.systemPackages = tools c ++ [ (gym id "poweroff to leave" vmRestart) ]
         ++ lib.optionals (disks c != [ ]) storageTools;
@@ -173,13 +179,10 @@ let
     let c = load id;
     in [
       (guest id)
+      microvmBase
       {
         microvm = {
-          hypervisor = "qemu";
           mem = mem c;
-          vcpu = 1;
-          interfaces = [ ];
-          socket = null;
           # Images in the launcher's folder, which it fills with blank ones before each boot.
           volumes = lib.imap0 (i: size: {
             image = "disk-${letter i}.img";
@@ -187,12 +190,20 @@ let
             autoCreate = false;
             mountPoint = null;
           }) (disks c);
-          shares = [{ proto = "9p"; tag = "ro-store"; source = "/nix/store"; mountPoint = "/nix/.ro-store"; }];
-          qemu.extraArgs = lib.optionals pkgs.stdenv.hostPlatform.isx86
-            [ "-device" "isa-debug-exit,iobase=0xf4,iosize=0x04" ];
         };
       }
     ];
+
+  # microvm.nix settings every challenge's VM shares.
+  microvmBase.microvm = {
+    hypervisor = "qemu";
+    vcpu = 1;
+    interfaces = [ ];
+    socket = null;
+    shares = [{ proto = "9p"; tag = "ro-store"; source = "/nix/store"; mountPoint = "/nix/.ro-store"; }];
+    qemu.extraArgs = lib.optionals pkgs.stdenv.hostPlatform.isx86
+      [ "-device" "isa-debug-exit,iobase=0xf4,iosize=0x04" ];
+  };
 
   # A rebuild drill's VM, where nixos-rebuild works: see rebuild-vm.nix.
   rebuildVm = id: import ./rebuild-vm.nix {
@@ -356,6 +367,20 @@ let
       print(machine.succeed("gym check"))
     '';
   };
+
+  # What most challenges share: the sandbox's base tools and the VM's base system,
+  # kernel and qemu. Only the challenge's own additions are left for each run to
+  # build, and the dev shell keeps all this through garbage collection (see shell).
+  infra = pkgs.linkFarm "gym-infra" {
+    sandbox = pkgs.buildEnv {
+      name = "gym-sandbox-base";
+      paths = baseTools ++ (with pkgs; [ bashInteractive ncurses bubblewrap xauth python3 ]);
+    };
+    vm = (nixpkgs.lib.nixosSystem {
+      system = pkgs.stdenv.hostPlatform.system;
+      modules = [ microvm.nixosModules.microvm guestBase microvmBase ];
+    }).config.microvm.declaredRunner;
+  };
 in
 {
   inherit vmModules rebuildVm;
@@ -365,7 +390,13 @@ in
   # on a crashing program (it hangs there, but works in the gym's own sandbox).
   tests = lib.genAttrs (lib.filter (id: (load id).selfTest or true) ids)
     (id: if needsVm id then test id else if (load id) ? open then keyTest id else quickTest id);
-  shell = pkgs.mkShell { packages = [ pkgs.bashInteractive ]; };
+  inherit infra;
+  # The repo's .envrc loads this shell with nix-direnv, which keeps it, and so
+  # GYM_INFRA, from garbage collection.
+  shell = pkgs.mkShell {
+    packages = [ pkgs.bashInteractive ];
+    GYM_INFRA = infra;
+  };
   # nix build .#anki-deck: every drill as an Anki note, in result/cli-gym.apkg.
   ankiDeck = pkgs.runCommand "cli-gym-anki" {
     nativeBuildInputs = [ (pkgs.python3.withPackages (p: [ p.genanki p.markdown ])) ];
