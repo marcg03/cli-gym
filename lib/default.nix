@@ -368,10 +368,17 @@ let
     '';
   };
 
-  # What most challenges share: the sandbox's base tools and the VM's base system,
-  # kernel and qemu. Only the challenge's own additions are left for each run to
-  # build, and the dev shell keeps all this through garbage collection (see shell).
+  # What most challenges share: the sandbox's base tools, the VM's base system,
+  # kernel and qemu, and the tools of the big tracks (C, Nix, git, storage, docs,
+  # graphics). Only each challenge's own additions are left for a run to build,
+  # and the dev shell keeps all this through garbage collection (see shell).
+  # Tools used by only a few drills (containers, uv, cmake...) are left out.
   infra = pkgs.linkFarm "gym-infra" {
+    tools = pkgs.linkFarmFromDrvs "gym-shared-tools" (with pkgs; [
+      gcc gnumake binutils gdb git jq tmux openssh ripgrep gnupg
+      (import ./nix.nix pkgs) pkgsStatic.bash pkgsStatic.busybox (import ./docs.nix pkgs)
+      glslang mesa
+    ] ++ storageTools ++ lib.attrValues (import ./graphics/shared.nix pkgs));
     sandbox = pkgs.buildEnv {
       name = "gym-sandbox-base";
       paths = baseTools ++ (with pkgs; [ bashInteractive ncurses bubblewrap xauth python3 ]);
