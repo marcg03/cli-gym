@@ -25,8 +25,9 @@ nix run .#sed-fix-config
 Garbage collection keeps what most challenges share (base tools and editors, the
 VM's base system, the C, Nix, git, storage, docs and graphics tools, about 4 GiB)
 as long as the repo's dev shell is rooted: allow the `.envrc` once with direnv and
-nix-direnv (`direnv allow`), or root it by hand with `nix build .#infra -o .gym-infra`. Each challenge then only rebuilds its own
-small additions after a collection.
+nix-direnv (`direnv allow`), or root it by hand with
+`nix build .#infra -o .gym-infra`. Each challenge then only rebuilds its own small
+additions after a collection.
 
 Challenges:
 
