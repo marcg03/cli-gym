@@ -57,7 +57,7 @@ STAGE_SPAN = 100000  # positions per stage: 100000 to 699999
 # easy comes before medium before hard.
 CROSS = set("""
     xtime xpat xsize xrange xnull xpath xopt xexit xnix xnixopt
-    xpager xhead xplain xjson xcol xsort xcolor xquiet xdry xyes xfollow xdepth""".split())
+    xpager xhead xplain xjson xcol xsort xcolor xquiet xdry xyes xfollow xdepth xsh""".split())
 CROSS_FLAG = set(["xflag"])
 
 # Progression: stages of (kind, difficulty), played in this order.
