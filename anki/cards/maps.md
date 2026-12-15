@@ -26,6 +26,13 @@ Where do you read a process's RSS and VSZ, and in what unit?
 `/proc/PID/status`. All in KiB. The kernel keeps the counts; ps and top only
 read them from /proc.
 
+## size-units (medium, react)
+ps shows RSS 3624, VSZ 4744, SZ 1186; `/proc/PID/statm` starts `1186 906`. Units?
+---
+RSS and VSZ are KiB (as are `Vm*` lines in `/proc/PID/status`). SZ and
+`statm` are pages: with 4 KiB pages (`getconf PAGESIZE`), 1186 x 4 = 4744 =
+VSZ and 906 x 4 = 3624 = RSS. Never bytes.
+
 ## rss-parts (medium)
 What three parts make up VmRSS in `/proc/PID/status`?
 ---
