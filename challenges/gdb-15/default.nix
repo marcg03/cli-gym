@@ -8,4 +8,5 @@
   init = ./init.sh;
   tools = p: [ p.gcc p.gdb p.procps ];
   selfTest = false;
+  ptrace = true;
 }

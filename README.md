@@ -1445,6 +1445,8 @@ challenges/<id>/
   env = { TERM = "xterm-kitty"; }; # optional: variables set in your shell, over the gym's own
   tty = true;                     # optional: the drill works on its terminal (stty, tput), so
                                   # the self-test runs on a pseudo-terminal
+  ptrace = true;                  # optional: root in the sandbox may attach to processes it
+                                  # didn't start (gdb -p, gcore, strace -p, /proc/PID/mem)
 }
 ```
 

@@ -22,10 +22,11 @@ LSMs may restrict further. The same check guards `/proc/PID/mem` and
 `gdb -p PID`: `ptrace: Operation not permitted`, on your own process?
 ---
 Yama's `kernel.yama.ptrace_scope`: 0 = classic rules, 1 = only an ancestor
-may attach (so `gdb ./prog` works, `gdb -p` on an unrelated process doesn't),
-2 = only `CAP_SYS_PTRACE`, 3 = no attaching at all, not lowerable until
-reboot. Ubuntu and many kernels default to 1. A program can allow one tracer
-with `prctl(PR_SET_PTRACER, pid)`.
+or a holder of `CAP_SYS_PTRACE` may attach (so `gdb ./prog` works, `gdb -p` on
+an unrelated process doesn't, unless you are root), 2 = only `CAP_SYS_PTRACE`,
+3 = no attaching at all, not lowerable until reboot. Ubuntu and NixOS default
+to 1. A program can allow one tracer with `prctl(PR_SET_PTRACER, pid)`. Kernel
+side: an LSM on top of the classic ptrace check.
 
 ## breakpoints (hard)
 How does a software breakpoint work?

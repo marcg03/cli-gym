@@ -9,4 +9,5 @@
   init = ./init.sh;
   tools = p: [ p.binutils p.xxd p.procps (import ../../lib/crash-tools.nix p) ];
   selfTest = false;
+  ptrace = true;
 }

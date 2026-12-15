@@ -14,7 +14,14 @@
 #
 # With netAdmin (drills with iproute2), root in the sandbox may change addresses
 # and routes (CAP_NET_ADMIN), only in the sandbox's own network namespace.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv, shellEnv ? { }, tty ? false, netAdmin ? false }:
+#
+# With ptrace (drills that attach to a running process: gdb -p, gcore, strace -p,
+# /proc/PID/mem), root in the sandbox gets CAP_SYS_PTRACE. The target is started
+# by the drill's init, so it is not a descendant of your shell, and a host with
+# kernel.yama.ptrace_scope = 1 (the NixOS default) refuses the attach without it.
+# The capability is held in the sandbox's own user namespace, so it reaches only
+# the sandbox's processes, as root in a real machine would.
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv, shellEnv ? { }, tty ? false, netAdmin ? false, ptrace ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -142,7 +149,7 @@ pkgs.writeShellApplication {
     # Not exec: the trap above removes the X cookie copy afterwards.
     bwrap \
       --unshare-all --unshare-user --die-with-parent \
-      --uid 0 --gid 0 --hostname gym ${lib.optionalString netAdmin "--cap-add CAP_NET_ADMIN"} \
+      --uid 0 --gid 0 --hostname gym ${lib.optionalString netAdmin "--cap-add CAP_NET_ADMIN"} ${lib.optionalString ptrace "--cap-add CAP_SYS_PTRACE"} \
       "''${store[@]}" \
       --proc /proc --dev /dev --tmpfs /tmp --tmpfs /root \
       --dir /var/spool/cron \

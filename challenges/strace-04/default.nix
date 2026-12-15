@@ -8,4 +8,5 @@
   init = ./init.sh;
   tools = p: [ p.strace ];
   selfTest = false;
+  ptrace = true;
 }

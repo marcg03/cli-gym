@@ -270,6 +270,7 @@ let
     shellEnv = (load id).env or { };
     tty = (load id).tty or false;
     netAdmin = lib.any (t: (t.pname or "") == "iproute2") (tools (load id));
+    ptrace = (load id).ptrace or false;
   };
 
   # `nix flake check` for a sandbox challenge: the same assertions as the VM
