@@ -135,7 +135,12 @@ let
     programs.bash.loginShellInit = "cd /root; gym task";
     # Save each command to ~/.bash_history right away, so checks can see it.
     programs.bash.interactiveShellInit = historyNow;
-    environment.variables = editorEnv;
+    environment.variables = editorEnv // {
+      # The console is qemu's serial port, so getty says vt220 and helix falls back
+      # to its 16-color theme. The host terminal draws the colors: claim a modern one.
+      COLORTERM = lib.mkDefault "truecolor";
+    };
+    systemd.services."serial-getty@".environment.TERM = lib.mkDefault "xterm-256color";
     environment.systemPackages = baseTools;
   };
 
