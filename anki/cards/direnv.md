@@ -4,8 +4,8 @@
 What does direnv do when you `cd` into a folder with an `.envrc`, and when
 you leave it?
 ---
-The shell hook (`eval "$(direnv hook zsh)"`) runs before each prompt. On
-entering, it runs the nearest `.envrc` (a bash script) in a subshell and
+The shell hook (`eval "$(direnv hook zsh)"`) runs before each prompt (in
+zsh also on every `cd`). On entering, it runs the nearest `.envrc` (a bash script) in a subshell and
 applies the variables it exported to your shell; on leaving, it restores
 what was there before.
 
@@ -31,8 +31,9 @@ Your `.envrc` defines `alias k=kubectl` and a function `deploy() {...}`, but
 neither exists in your shell. Why?
 ---
 direnv only carries environment variables back to your shell, not aliases,
-functions or shell options (the `.envrc` runs in a separate bash). Put a
-script in a folder and `PATH_add` it instead.
+functions or shell options (the `.envrc` runs in a separate bash). A `cd`
+or `set -o` in it doesn't touch your shell either. Put a script in a folder
+and `PATH_add` it instead.
 
 ## nearest-only
 A folder and its subfolder both have an `.envrc`. Which runs inside the
@@ -210,3 +211,38 @@ direnv-instant cached, so a GC doesn't pull them away. Its hook replaces
 `eval "$(direnv hook ...)"`: never run both. Its home-manager module does
 it for you, forcing `programs.direnv.enableZshIntegration` (and bash, fish)
 to false.
+
+## export-mechanism (medium)
+What does the direnv hook actually run, and how does leaving a folder put
+your old values back?
+---
+It runs `direnv export zsh` (or `bash`, `fish`...). direnv runs the
+`.envrc` in a child `bash` with its stdlib loaded, compares the environment
+before and after, and prints shell code (`export` and `unset` lines) that
+your shell `eval`s. It also exports `DIRENV_DIFF` (the saved diff),
+`DIRENV_DIR`, `DIRENV_FILE` and `DIRENV_WATCHES`; on leaving, it uses
+`DIRENV_DIFF` to restore the exact old values. `direnv export json` shows
+the same diff as JSON. All of it is userspace: the kernel only sees
+processes.
+
+## why-eval (medium)
+Why can't direnv set variables in your shell by itself, without the hook's
+`eval`?
+---
+Kernel rule: a process gets a copy of its parent's environment at
+`execve` and can never change the parent's copy. So no program can set
+variables in the shell that started it; the shell has to run code itself.
+That's why direnv prints code for the shell to `eval`, why `cd` is a shell
+builtin, and why you `source` a script instead of running it.
+
+## when-loads (react, medium)
+In bash, `cd proj && echo $FOO` prints nothing, but `echo $FOO` on the next
+line prints the value. In zsh both print it. Why? And a script that `cd`s
+into `proj`?
+---
+The bash hook runs only before each prompt (`PROMPT_COMMAND`), so a command
+on the same line as the `cd` runs before the load. The zsh hook is in both
+`precmd_functions` and `chpwd_functions`, so it also loads on every `cd`,
+but only in an interactive top-level shell (not in `( ... )` subshells,
+`$ZSH_SUBSHELL`). Scripts never load anything: they have no hook. Use
+`direnv exec DIR cmd` there.
