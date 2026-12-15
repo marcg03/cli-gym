@@ -46,6 +46,7 @@ EARLY = 0.7
 # tooling they build on is kept out of it.
 LATE = ["deriv", "cpkg", "pypkg"]
 BEFORE_LATE = set(("gcc make cmake pkgconf meson autotools ld ldd readelf nm objcopy patchelf gdb core "
+                   "debuginfod ldso binpatch procmem link musl elf "
                    "py pip pyproj pytest uvpy ruff mypy").split())
 LATE_SPAN = 0.12
 STAGE_SPAN = 100000  # positions per stage: 100000 to 699999
@@ -87,8 +88,8 @@ AREAS = {
     "Remote and sessions": "ssh rsync tmux",
     "Editors and TUIs": "vim nvim helix lazygit yazi",
     "Build": "gcc make cmake pkgconf meson autotools",
-    "Debug": "gdb core strace ltrace valgrind perf bisect",
-    "Binaries": "readelf objdump nm ldd xxd hexdump od strings asm patchelf addr2line size objcopy cxxfilt ld",
+    "Debug": "gdb core debuginfod procmem strace ltrace valgrind perf bisect",
+    "Binaries": "readelf objdump nm ldd xxd hexdump od strings asm patchelf binpatch addr2line size objcopy cxxfilt ld ldso link musl",
     "Python": "py pip pyproj pytest uvpy ruff mypy",
     "Automation": "sleep timeout flock parallel hyperfine watch entr cron",
     "Storage": "part fs lvm luks swap raid imp dm blk vfs",
