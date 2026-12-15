@@ -1,2 +1,2 @@
-Save the path under `/dev/disk/by-uuid/` that points to the filesystem on
-`/dev/vda` to `out.txt`.
+Save the stable device path, built from its UUID, that points to the
+filesystem on `/dev/vda` to `out.txt` (the path, not the UUID).
