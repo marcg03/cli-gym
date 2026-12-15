@@ -1,0 +1,1 @@
+mv -T build release
