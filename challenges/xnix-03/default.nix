@@ -1,5 +1,5 @@
 {
-  title = "Read the environment from nix eval";
+  title = "Read the environment from Nix";
   difficulty = "medium";
   kind = "react";
   task = ./task.md;

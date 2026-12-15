@@ -1,2 +1,2 @@
-`visits.txt` is not sorted. Save each page once, with its count as `uniq -c`
-prints it, in alphabetical order, to `out.txt`.
+`visits.txt` is not sorted. Save each page once, preceded by its number of visits
+(like `      3 /about`), in alphabetical order, to `out.txt`.

@@ -1,1 +1,2 @@
-Save the system locale settings, as localectl's status shows them, to `out.txt`.
+Save the system locale settings (locale, console keymap, X11 layout), as
+systemd's locale tool reports them, to `out.txt`.

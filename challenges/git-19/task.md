@@ -1,2 +1,2 @@
-Save every line containing `TODO` in the tracked files, with file name and line
-number, as git grep prints them, to `out.txt`.
+Save every line containing `TODO` in the files git tracks (not in untracked
+files), each as `path:line-number:text`, to `out.txt`.

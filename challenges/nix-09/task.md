@@ -1,2 +1,1 @@
-Save the outputs of the flake in this folder, as `nix flake show` lists them in
-JSON, to `out.txt`.
+Save the outputs of the flake in this folder, as a JSON tree, to `out.txt`.

@@ -1,2 +1,2 @@
-Run `./hot` 5 times under `perf stat`, so it reports the mean and the variation,
-and save the summary to `out.txt`.
+Count the events of `./hot` with perf over 5 runs, so the summary reports the
+mean and the variation, and save the summary to `out.txt`.

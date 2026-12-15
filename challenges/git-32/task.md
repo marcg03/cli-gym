@@ -1,1 +1,2 @@
-Save the branch list, as git branch prints it, to `out.txt`.
+Save the list of local branches, in git's own format (the current branch
+marked with `*`), to `out.txt`.

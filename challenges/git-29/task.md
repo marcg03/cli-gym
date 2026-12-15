@@ -1,1 +1,2 @@
-A `git reset --hard` dropped the commit `Add billing`. Bring `main` back to it.
+`main` was moved back, and the commit `Add billing` is no longer on any
+branch. Bring `main` back to it.
