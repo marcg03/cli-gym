@@ -1,0 +1,3 @@
+GET /a 200 12ms
+POST /b 500 40ms
+GET /c 404 3ms
