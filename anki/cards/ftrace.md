@@ -158,3 +158,12 @@ The event is system-wide and fires for every successful exec, and
 starting `cat` is one. The shell forks, the child execs `cat`, the event
 fires, and that `cat` then reads its own record out of the buffer. Filter
 it out with the event's `filter` or `set_event_pid`.
+
+## pipe-one-reader (react, medium)
+A second `cat trace_pipe` fails with "Device or resource busy". Why?
+---
+`trace_pipe` takes events out of the buffer as it reads them, so the
+kernel lets only one process open it at a time (`EBUSY` for the next
+one). Read the non-consuming `trace` file instead, or one CPU's buffer each
+from `per_cpu/cpuN/trace_pipe`. `trace_pipe` also prints no header, only
+the event lines.
