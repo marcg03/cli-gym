@@ -1,0 +1,114 @@
+# ftrace
+
+## tracefs
+What is `/sys/kernel/tracing`?
+---
+`tracefs`, a virtual filesystem (like `/proc` and `/sys`): nothing is on
+disk, every file is a control of ftrace, the tracer built into the kernel.
+Read a file to see state, write a value into it to change what the kernel
+does. Files are root only (mode 0640). On older systems it's at
+`/sys/kernel/debug/tracing`; mounting debugfs still mounts the same tracefs
+there. Kernel side; no tool is needed.
+
+## tracepoint
+What is a trace event (tracepoint)?
+---
+A fixed hook compiled into kernel code at an interesting spot, with named
+fields, e.g. `sched_process_exec` (a program was exec'd) or
+`sched_switch`. Events are grouped by subsystem (`sched`, `syscalls`,
+`block`, `net`...); `available_events` lists them as `group:event`. When
+enabled, each hit writes one line into the trace buffer.
+
+## tracepoint-cost (medium)
+Are tracepoints on by default, and what do they cost when off?
+---
+Off (`enable` reads 0). An off tracepoint costs almost nothing: it sits
+behind a static key, a jump the kernel patches into a no-op, so the hot
+path doesn't even test a flag. That's why distros can ship thousands of
+them in production kernels.
+
+## event-dir
+What's in `events/<group>/<event>/`?
+---
+`enable` (write 1 or 0), `filter` (an expression on the event's fields),
+`format` (the fields and print format), `id` (the number perf and BPF
+attach by) and `trigger`. `events/<group>/enable` and `events/enable`
+switch a whole group or everything; they read `X` when mixed.
+
+## set-event (react, medium)
+You enable two events with `echo sched:sched_process_exec > set_event`,
+then `echo sched:sched_process_fork > set_event`. Only fork is on. Why?
+---
+`set_event` is the list of enabled events, and `>` truncates it: writing
+replaces the whole list. Use `>>` to add one; `echo > set_event` turns
+every event off. Writing `events/<group>/<event>/enable` has the same
+effect for one event.
+
+## ring-buffer (medium)
+Where do enabled events go, and what happens when nobody reads them?
+---
+Into a per-CPU ring buffer in kernel memory (`buffer_size_kb` per CPU).
+When it's full, the oldest entries are overwritten (`options/overwrite`
+is 1). So ftrace is lossy by design: fine for debugging, not a record you
+can rely on.
+
+## trace-vs-pipe (react)
+You `cat trace_pipe`, then `cat trace`, and the events are gone from
+`trace`. Why?
+---
+`trace_pipe` is a consuming read: what it shows is removed from the
+buffer, and it blocks waiting for more. `trace` is a snapshot that leaves
+the buffer as it is; `echo > trace` clears it.
+
+## tracing-on (react)
+An event's `enable` is 1, but `trace` stays empty. What else switches
+recording?
+---
+`tracing_on`, the master switch for the buffer: at 0, enabled events
+record nothing. `echo 1 > tracing_on` turns recording back on (it's 1 at
+boot).
+
+## system-wide (medium)
+Does an enabled event trace one process? How do you narrow it?
+---
+No, events are system-wide: every process that hits it. Narrow with the
+event's `filter` (e.g. `filename ~ "*echo*"`, fields from `format`) or
+with `set_event_pid`. `set_event_pid` doesn't follow children unless
+`options/event-fork` is 1, so a shell's PID alone catches nothing it
+starts.
+
+## sudo-redirect (react)
+As a normal user, `sudo echo 1 > /sys/kernel/tracing/tracing_on` says
+"Permission denied". Why?
+---
+The `>` is done by your own shell, as you, before `sudo` runs; only `echo`
+gets root. Use `echo 1 | sudo tee FILE` or `sudo sh -c 'echo 1 > FILE'`.
+Userspace (shell) rule, not a tracefs one.
+
+## users (medium)
+How do trace-cmd, perf and bpftrace relate to tracefs?
+---
+All use the same kernel tracepoints (userspace front ends, kernel hooks).
+`trace-cmd` drives the tracefs files and buffer. `perf` and `bpftrace`
+attach to a tracepoint by its `id` through `perf_event_open` or BPF and
+collect into their own buffers. tracefs is the bare interface underneath,
+needing only `echo` and `cat`.
+
+## vs-audit (medium)
+ftrace events vs the Linux audit system: when do you want which?
+---
+ftrace: debugging and performance, lossy overwriting buffer, nothing kept
+across reboots. Audit: security records. The kernel audit subsystem
+emits events for rules set with `auditctl` (syscalls, file watches), and
+the userspace `auditd` writes them to `/var/log/audit/audit.log`. It is
+built not to lose records silently: a full backlog is counted, and with
+`auditctl -f 2` the kernel panics instead.
+
+## function-tracer (medium)
+Trace events vs the function tracer?
+---
+Events are fixed tracepoints with fields. A tracer, chosen in
+`current_tracer` (`available_tracers` lists them), instruments code
+instead: `function` records every kernel function entry (patched in at
+run time), `function_graph` entries and exits with durations. Narrow it
+with `set_ftrace_filter`; `nop` turns it off.
