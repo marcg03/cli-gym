@@ -112,3 +112,49 @@ Events are fixed tracepoints with fields. A tracer, chosen in
 instead: `function` records every kernel function entry (patched in at
 run time), `function_graph` entries and exits with durations. Narrow it
 with `set_ftrace_filter`; `nop` turns it off.
+
+## trace-line (medium)
+Read this `trace_pipe` line:
+`cat-543 [000] .l... 169.689843: sched_process_exec: filename=/run/current-system/sw/bin/cat pid=543 old_pid=543`
+---
+`cat-543`: the task's name (`comm`) and PID when the event fired. `[000]`:
+the CPU. `.l...`: five flag columns (next card). `169.689843`: timestamp
+in seconds, from `trace_clock` (default `local`, roughly time since
+boot). Then the event name and its fields, printed by the event's own
+format. The header of the `trace` file labels every column.
+
+## trace-flags (hard)
+What do the five flag columns (`.l...`) in a trace line mean?
+---
+In order: irqs-off (`d`, or BH disabled), need-resched (`n` reschedule
+wanted, `N` urgent, `l` only a lazy reschedule pending on kernels with
+lazy preemption), hardirq/softirq (`h` hard irq, `s` softirq, `z` NMI),
+preempt-depth (a number), migrate-disable. `.` means not set or zero.
+Mostly for kernel developers: `.....` is an ordinary task.
+
+## format-file (medium)
+Where do you see which fields an event has, and how it prints them?
+---
+`events/<group>/<event>/format`: the common fields (`common_pid`...),
+the event's own fields with types, and the `print fmt` that makes the text
+line. Filters use these field names, and perf and bpftrace read the same
+file to decode the raw records.
+
+## exec-fields (medium)
+`sched_process_exec` prints `filename`, `pid` and `old_pid`. What are they,
+and when does it fire?
+---
+After a successful `execve` has loaded the new program (failed execs don't
+fire). `filename`: the path that was exec'd, as passed to `execve`.
+`pid`: the task now. `old_pid`: its PID before the exec. They differ only
+when a non-main thread execs: the kernel gives it the thread group
+leader's PID.
+
+## self-exec (react)
+Your first `cat trace_pipe` with `sched_process_exec` on shows a line for
+`cat` itself. Why?
+---
+The event is system-wide and fires for every successful exec, and
+starting `cat` is one. The shell forks, the child execs `cat`, the event
+fires, and that `cat` then reads its own record out of the buffer. Filter
+it out with the event's `filter` or `set_event_pid`.
