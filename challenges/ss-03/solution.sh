@@ -1,0 +1,1 @@
+ss -Hlun > out.txt
