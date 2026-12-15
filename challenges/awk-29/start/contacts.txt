@@ -1,0 +1,11 @@
+Ann Lee
+ann@x.example
++1 555
+
+Bob Ray
+bob@y.example
+
+
+Cid Fox
+cid@z.example
+note: vip
