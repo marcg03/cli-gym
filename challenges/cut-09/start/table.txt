@@ -1,0 +1,3 @@
+ann    paris   40
+bob    rome    30
+cid    lima    20
