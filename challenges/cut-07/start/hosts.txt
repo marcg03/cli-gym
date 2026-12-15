@@ -1,0 +1,5 @@
+# web servers
+web1:10.0.0.1
+web2:10.0.0.2
+no colon here
+db:10.0.0.9
