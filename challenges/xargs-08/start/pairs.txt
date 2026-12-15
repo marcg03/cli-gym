@@ -1,0 +1,3 @@
+a.txt a.bak
+b.txt b.bak
+a.txt copy-of-a
