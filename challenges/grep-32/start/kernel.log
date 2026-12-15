@@ -1,0 +1,11 @@
+boot
+mount /
+usb attach
+oom
+panic: out of memory
+reboot
+ok
+ok
+wifi up
+load driver
+panic: bad driver
