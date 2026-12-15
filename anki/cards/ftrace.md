@@ -126,11 +126,17 @@ format. The header of the `trace` file labels every column.
 ## trace-flags (hard)
 What do the five flag columns (`.l...`) in a trace line mean?
 ---
-In order: irqs-off (`d`, or BH disabled), need-resched (`n` reschedule
-wanted, `N` urgent, `l` only a lazy reschedule pending on kernels with
-lazy preemption), hardirq/softirq (`h` hard irq, `s` softirq, `z` NMI),
-preempt-depth (a number), migrate-disable. `.` means not set or zero.
-Mostly for kernel developers: `.....` is an ordinary task.
+In order, `.` meaning not set or zero:
+1. irqs-off: `d` interrupts off, `b` softirqs (bottom halves) off, `D` both.
+2. need-resched: a reschedule is pending. `n` normal, `l` lazy (waits for
+   the next tick or return to userspace), `p` preempt flag only; `N`, `L`,
+   `b`, `B` are combinations.
+3. context: `h` hard IRQ, `s` softirq, `H` hard IRQ inside a softirq,
+   `z` NMI, `Z` NMI inside a hard IRQ.
+4. preempt-depth: how many times preemption is disabled (hex).
+5. migrate-disable: how many times the task is pinned to this CPU.
+
+`.....` is an ordinary task in process context.
 
 ## format-file (medium)
 Where do you see which fields an event has, and how it prints them?
@@ -167,3 +173,35 @@ kernel lets only one process open it at a time (`EBUSY` for the next
 one). Read the non-consuming `trace` file instead, or one CPU's buffer each
 from `per_cpu/cpuN/trace_pipe`. `trace_pipe` also prints no header, only
 the event lines.
+
+## irq-context (medium)
+A trace line shows `h` in the context column. Whose line is it, and what
+was running?
+---
+An interrupt handler was running: a device (or timer) raised a hardware
+interrupt and the kernel ran its handler on this CPU, borrowing it from
+whatever task was there. The `comm-PID` is that interrupted task, a
+bystander. `s` is a softirq: deferred kernel work, run right after a hard
+IRQ or by `ksoftirqd`. All of it is kernel side.
+
+## irq-vs-signal (react, medium)
+"`h` means the process was handling a signal." What's wrong?
+---
+An interrupt and a signal are different things. An interrupt comes from
+hardware to the kernel, and its handler runs in kernel mode on a borrowed
+CPU, for no particular process. A signal is sent by the kernel or another
+process to one process. It is delivered when that process next returns to
+userspace, and its handler runs in user mode in the process's own context,
+so trace lines show `.` there. Signal events: `events/signal/` (`signal_generate`,
+`signal_deliver`).
+
+## preempt-gap (hard)
+A trace line shows `n` (reschedule pending) with preempt-depth `1`. What
+does that tell you?
+---
+The scheduler wants this CPU for another task, but the current code has
+preemption disabled (a spinlock, `preempt_disable()`), so the switch must
+wait until the depth drops to 0. That wait is scheduling latency.
+Latency tracers (`preemptoff`, `irqsoff`, `wakeup`, when built into the
+kernel) measure these gaps.
+
