@@ -173,7 +173,6 @@ ssh-20
 ssh-21
 ssh-22
 ssh-23
-sudo-01
 sudo-02
 sudo-03
 sudo-04
