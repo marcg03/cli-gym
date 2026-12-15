@@ -1,0 +1,1 @@
+ss -Hltn > out.txt
