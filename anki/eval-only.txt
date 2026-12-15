@@ -83,7 +83,6 @@ lvm-05
 lvm-06
 lvm-07
 lvm-08
-mem-01
 mem-02
 mem-03
 mem-04
