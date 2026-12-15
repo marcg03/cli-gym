@@ -84,7 +84,8 @@ let
   isKeyName = w:
     builtins.elem w [ "Enter" "Escape" "Space" "Tab" "BSpace" "Up" "Down" "Left" "Right"
                       "Home" "End" "PageUp" "PageDown" "DC" "IC" ]
-    || builtins.match "[CM]-.+" w != null;
+    || builtins.match "[CM]-.+" w != null
+    || builtins.match "F[0-9]+" w != null;
   intendedKeys = c: lib.foldl' (n: w: n + (if isKeyName w then 1 else lib.stringLength w)) 0 c.keys;
   # For the self-test: other words are typed as text (send-keys -l, or f3 would be
   # F3), and tmux reads a word ending in ; as the end of its command unless escaped.

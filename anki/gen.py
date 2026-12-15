@@ -79,7 +79,7 @@ AREAS = {
     "Nix": "nix nixcli nixlang module flake overlay nixos facter direnv store gen registry rebuild cache pkgs rfc nixdocs",
     "Packaging": "deriv cpkg pypkg",
     "Secrets": "gpg age sops ssh-to-age pass openssl",
-    "System": "user proc ps kill svc unit timer journal sd sdtime ulimit sysctl findmnt free vmstat top dmesg lsblk date sys",
+    "System": "user proc ps kill svc unit timer journal sd sdtime ulimit sysctl findmnt free vmstat top htop btop dmesg lsblk date sys",
     "Remote and sessions": "ssh rsync tmux",
     "Editors and TUIs": "vim nvim helix lazygit yazi",
     "Build": "gcc make cmake pkgconf meson autotools",
