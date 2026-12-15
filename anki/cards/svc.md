@@ -131,3 +131,112 @@ LOAD: was the unit file loaded (`loaded`, `not-found`, `masked`...).
 ACTIVE: the high-level state (`active`, `inactive`, `failed`, `activating`,
 `deactivating`, `reloading`). SUB: the low-level state, by unit type
 (`running`, `exited`, `dead`, `listening`, `mounted`...).
+
+## status-output
+How do you read `systemctl status UNIT`?
+---
+`Loaded:` unit file path, enabled state and vendor preset (drop-ins listed
+below it). `Active:` state, sub-state and since when. `Main PID`, `Tasks`,
+`Memory`, `CPU`, then the `CGroup` tree with every process, then the last
+10 journal lines (`-n 30` for more, `-l` for full lines). `status PID`
+finds the unit a process belongs to.
+
+## try-restart
+`restart` vs `try-restart`?
+---
+`restart` stops and starts, starting the unit even if it was stopped.
+`try-restart` (`condrestart`) only restarts units that are running, so a
+stopped service stays stopped. `try-reload-or-restart` combines it with a
+reload where supported.
+
+## edit-cmd
+What does `systemctl edit UNIT` do?
+---
+Opens an editor on a new drop-in, `/etc/systemd/system/UNIT.d/override.conf`,
+then runs daemon-reload when you save. `--full` edits a full copy of the
+unit in /etc instead, `--runtime` writes under /run (gone at reboot),
+`--drop-in=NAME` picks the file name. Restart the unit to apply it.
+
+## revert
+What does `systemctl revert UNIT` undo?
+---
+All local changes: drop-ins in /etc and /run, a copy in /etc overriding the
+vendor unit (in /usr or, on NixOS, the store), and a mask. A unit that only
+exists in /etc is kept. It reloads systemd; restart the unit afterwards.
+
+## set-property (medium)
+How do you change a service's resource limits live?
+---
+`systemctl set-property worker MemoryMax=200M CPUQuota=50%`: applies to the
+running cgroup at once and persists in `/etc/systemd/system.control/`.
+`--runtime` puts it in `/run/systemd/system.control/` instead, until reboot.
+Only resource-control settings work this way.
+
+## reverse-deps (medium)
+How do you find what would go down with a unit?
+---
+`systemctl list-dependencies --reverse UNIT`: units that require or want
+it. Without `--reverse` you get what UNIT pulls in; `--all` expands every
+unit, not just targets; `--plain` drops the tree glyphs.
+
+## show-props
+How do you read unit properties in scripts?
+---
+`systemctl show UNIT` dumps every property as `Key=value`. `-p A,B` (or
+`-p A -p B`) picks some, `--value` prints only values, `-P A` is short for
+`-p A --value`. Names differ from the unit file at times (`ExecMainPID`,
+`ActiveEnterTimestamp`, `NRestarts`, `MemoryCurrent`).
+
+## output-flags
+Which systemctl options make its output script-friendly?
+---
+`--no-pager` (or `SYSTEMD_PAGER=`), `--no-legend` (no header or footer),
+`--plain` (no tree glyphs, no `●`), `-l`/`--full` (don't cut columns), `-q`
+(quiet, for `is-*` tests), `-o json` with some list commands, `--value`
+with show.
+
+## is-tests
+What do `is-active`, `is-enabled`, `is-failed` print and return?
+---
+They print the state (`active`, `enabled`, `failed`...) for each unit and
+exit 0 only if the answer is yes for all of them (any, for `is-failed`).
+`-q` prints nothing: `systemctl is-active -q nginx || alert`.
+
+## jobs (medium)
+What are systemd jobs, and what does `--no-block` change?
+---
+A start or stop request becomes a job in the manager's queue; `systemctl
+start` waits until the job finishes (up to the unit's timeout).
+`--no-block` queues it and returns at once. `systemctl list-jobs` shows what
+is queued: a job stuck there explains a hanging boot or command.
+
+## remote (medium)
+How do you run systemctl against another machine or container?
+---
+`-H user@host` over ssh (systemd must run there), `-M container` for a local
+container (nspawn, machinectl), `--user` for your own user manager, and
+`--root=DIR` (or `--image`) for offline commands like enable on a mounted
+system.
+
+## power
+Which systemctl commands change the system state?
+---
+`poweroff`, `reboot`, `halt`, `suspend`, `hibernate`, `hybrid-sleep`,
+`rescue` (single user, mounts kept), `emergency` (minimal, root read-only),
+`soft-reboot` (restart userspace, keep the kernel). `reboot --firmware-setup`
+reboots into the UEFI setup.
+
+## freeze (hard)
+What do `systemctl freeze` and `thaw` do?
+---
+Freeze every process of a unit through the cgroup freezer (kernel side:
+`cgroup.freeze`): they stop running without a signal they could notice,
+unlike SIGSTOP. `thaw` lets them continue. Handy to pause a runaway job
+while you look at it.
+
+## clean (medium)
+What does `systemctl clean UNIT` remove?
+---
+The directories systemd manages for the unit: `--what=state` (StateDirectory,
+under /var/lib), `cache`, `logs`, `runtime`, `configuration`, `fdstore`, or
+`all`. The unit must be stopped. A clean slate for a service's data.

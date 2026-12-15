@@ -98,3 +98,81 @@ Which time grammar do `journalctl --since` and `--until` take?
 systemd timestamps (systemd.time(7)): `'2026-01-31 14:00'`, `today`,
 `yesterday`, `'-1h'`, `'10 min ago'`, `@EPOCH`. Test with `systemd-analyze
 timestamp`.
+
+## end-follow
+Which journalctl options jump to the end or follow?
+---
+`-e` opens the pager at the end (with `-n 1000` lines by default), `-f`
+follows new messages like `tail -f` (last 10 first), `-n N` limits to the
+last N entries, `-r` newest first. `-fu nginx` follows one unit.
+
+## identifier
+How do you show messages of a script or a tag rather than a unit?
+---
+`-t ID` (`--identifier`): entries with `SYSLOG_IDENTIFIER=ID`, the tag set by
+`logger -t ID` and `systemd-cat -t ID` (programs default to their name).
+`-T ID` excludes one. Cron jobs and shell scripts often log without a unit
+of their own, so `-u` doesn't find them.
+
+## grep-case (medium, react)
+Is `journalctl -g error` case-sensitive?
+---
+Smart case: a pattern in lower case matches any case, a pattern with a
+capital letter is case-sensitive (like less `-i`). `--case-sensitive=true`
+or `false` forces it. The pattern is a PCRE2 regex on MESSAGE.
+
+## priority-range (medium)
+How do you show a range of priorities with journalctl?
+---
+`-p err` means err and worse (emerg..err); `-p warning..err` shows only
+those levels; names or numbers (0 emerg ... 7 debug) both work. Messages
+from a service's stdout are `info` unless prefixed like `<3>` or using
+SyslogLevel.
+
+## timestamps
+How do you change the timestamps journalctl prints?
+---
+`-o short-iso` (`2026-12-15T10:02:00+0000`), `short-precise` (microseconds),
+`short-monotonic` (seconds since boot), `short-unix`, `--utc` for UTC. `-o
+cat` drops them. Time filters `-S`/`--since` and `-U`/`--until` take
+`2026-12-15 10:00`, `yesterday`, `-1h`, `@EPOCH`.
+
+## other-journals (medium)
+How do you read journal files that aren't the running system's?
+---
+`-D DIR` (`--directory`) reads the journal files in DIR, `--file GLOB` given
+files, `-m` (`--merge`) all journals including remote ones, `--root DIR` the
+journal of a system mounted at DIR (a rescue disk), `-M machine` a
+container's. Files live in `/var/log/journal/MACHINE-ID/` (persistent) or
+`/run/log/journal/` (volatile).
+
+## user-journal (medium)
+How do you read the logs of user services?
+---
+`journalctl --user` (your user journal) or `--user-unit=NAME` for one of
+your `systemctl --user` services. As root, `_UID=1000` matches everything
+a user's processes logged.
+
+## vacuum-more (medium)
+Which options trim the journal on disk?
+---
+`--vacuum-size=500M`, `--vacuum-time=2weeks`, `--vacuum-files=5`: delete the
+oldest archived files until the limit is met (the active file is untouched;
+`--rotate` archives it first). For a permanent limit, `SystemMaxUse=` in
+`journald.conf`.
+
+## cursor (hard)
+How does a script read only the journal entries it hasn't seen yet?
+---
+Every entry has a cursor (`-o json` shows `__CURSOR`). `--cursor-file=FILE`
+starts after the cursor saved in FILE and saves the last one back, so each
+run prints only new entries. `--after-cursor=C` / `--cursor=C` do it by hand,
+`--show-cursor` prints the last one.
+
+## verify (hard)
+What does `journalctl --verify` check?
+---
+The consistency of the journal files (corruption after a crash or full
+disk) and, with Forward Secure Sealing set up (`--setup-keys`), that nobody
+altered old entries. Corrupt files are renamed `*.journal~` by journald and
+can still be read.
