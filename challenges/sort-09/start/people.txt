@@ -1,0 +1,6 @@
+bob paris 30
+ann paris 40
+cid rome 20
+dee paris 10
+eve lima 50
+abe rome 60
