@@ -1,0 +1,1 @@
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -keyout cert.key -out cert.pem -days 365 -subj /CN=shop.gym -addext 'subjectAltName=DNS:shop.gym,DNS:www.shop.gym,IP:127.0.0.1' 2>/dev/null
