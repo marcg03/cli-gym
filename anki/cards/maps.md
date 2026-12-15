@@ -10,14 +10,56 @@ address for different data.
 ## rss-vsz
 RSS vs VSZ?
 ---
-VSZ: all the address space mapped, used or not. RSS: the part in RAM now.
-A process can have a huge VSZ and a small RSS.
+VSZ: all the address space mapped, used or not. RSS (resident set size):
+the part in physical RAM now. A process can have a huge VSZ and a small RSS.
 
 ## pss (medium)
 What is PSS?
 ---
 Proportional set size: RSS with each shared page divided among the processes
 sharing it. Sums correctly across processes; `smaps_rollup` shows it.
+
+## rss-where
+Where do you read a process's RSS and VSZ, and in what unit?
+---
+`ps -o rss,vsz` (top: RES, VIRT) or `VmRSS`, `VmSize` in
+`/proc/PID/status`. All in KiB. The kernel keeps the counts; ps and top only
+read them from /proc.
+
+## rss-parts (medium)
+What three parts make up VmRSS in `/proc/PID/status`?
+---
+`RssAnon` (heap, stack, private anonymous), `RssFile` (mapped files: the
+program, libraries) and `RssShmem` (shared memory, tmpfs). VmRSS is their sum.
+
+## lazy-rss (medium, react)
+A program mallocs 1 GiB and touches 256 MiB of it. What do VSZ and RSS show?
+---
+VSZ jumps by 1 GiB at the malloc; RSS grows only by the 256 MiB touched.
+The kernel maps a page into RAM on its first access (page fault), not at
+allocation.
+
+## rss-sum (medium, react)
+Why does adding up RSS over all processes give more than the RAM in use?
+---
+Shared pages (libc, the program's own code) count in full in every RSS that
+maps them. Five `sleep`s: about 8.6 MiB summed RSS, 1.2 MiB summed PSS. Sum
+`ps -o pss` instead.
+
+## uss (medium)
+USS vs PSS vs RSS?
+---
+RSS: every resident page mapped. PSS: shared pages split among their users.
+USS (unique set size): only private pages, what killing the process frees.
+`ps -o rss,pss,uss`; in `smaps_rollup`, USS is `Private_Clean +
+Private_Dirty`.
+
+## rss-swap (medium, react)
+A process's RSS drops though it freed nothing. Why could that be?
+---
+The kernel swapped some of its pages out (or reclaimed file pages): RSS
+counts only pages in RAM. Swapped anonymous memory shows as `VmSwap` in
+`/proc/PID/status`; it comes back on next access.
 
 ## layout (medium)
 What are a process's main memory areas?
