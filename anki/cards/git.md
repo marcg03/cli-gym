@@ -367,3 +367,245 @@ Which dates do `git log --since` and `--until` take?
 Git's loose "approxidate" grammar: `'2 weeks ago'`, `2.weeks.ago`,
 `yesterday`, `'last friday'`, `noon`, `2026-01-31`. Unknown words are
 ignored rather than rejected, so check the result.
+
+## log-graph
+How do you see the shape of a repository's history?
+---
+`git log --graph --oneline --all`: every branch and tag as a text graph.
+`--decorate` shows ref names (default on a terminal), `--simplify-by-decoration`
+keeps only labeled commits, `--date-order` / `--topo-order` choose the
+ordering.
+
+## log-files
+Which `git log` options show what each commit changed?
+---
+`--stat` (files with +/- bars), `--shortstat` (one total line),
+`--numstat` (numbers for scripts), `--name-only`, `--name-status` (A M D R
+letters), `-p` (full patch). They work for `git show` too.
+
+## log-filters
+Which `git log` options limit which commits show?
+---
+`-n 5` (or `-5`), `--since`/`--until`, `--author`, `--grep` (`-i`, `--all-match`),
+`-S`/`-G` (changes matching), `--first-parent`, `--merges` / `--no-merges`,
+`--diff-filter=ADMR`, `-- PATH`, `--reverse` (oldest first), `--all`, `A..B`.
+
+## log-format (medium)
+Which `--format` placeholders do you use most?
+---
+`%h`/`%H` short/full hash, `%s` subject, `%b` body, `%an`/`%ae` author name
+and email, `%cn` committer, `%ad` author date (style with `--date=short`,
+`iso`, `relative`, `format:%Y-%m`), `%ar` relative date, `%d` ref names,
+`%p` parent hashes, `%n` newline.
+
+## diff-forms
+What does each form of `git diff` compare?
+---
+- `git diff`: work tree vs index (unstaged changes).
+- `--staged` (`--cached`): index vs HEAD.
+- `git diff HEAD`: work tree vs HEAD (both).
+- `git diff A B` or `A..B`: the two commits.
+- `git diff A...B`: merge base of A and B vs B (what B changed).
+- `-- PATH` limits any of them.
+
+## diff-output
+Which options change what `git diff` prints?
+---
+`--stat`, `--name-only`, `--name-status`, `--word-diff` (words in lines),
+`-w` (ignore whitespace), `--check` (whitespace errors, non-zero exit), `-U0` (no
+context), `--color-moved` (moved lines in another color), `-M` (find
+renames), `--diff-algorithm=histogram`.
+
+## status-flags
+Which `git status` options matter?
+---
+`-s` short (two columns: index, work tree; `??` untracked), `-b` the branch
+line with ahead/behind, `--porcelain=v2` stable format for scripts, `-uno`
+hide untracked files (fast on huge repos), `--ignored` show ignored files.
+
+## add-flags
+`git add -A` vs `-u` vs `-p` vs `-N`?
+---
+- `-A` (`--all`): stage everything, new and deleted files too.
+- `-u`: only already-tracked files (changes and deletions, no new files).
+- `-p`: choose hunks one by one (`y` `n` `s` split `e` edit `q`).
+- `-N`: record a new path without content (intent to add), so `git diff`
+  shows it.
+
+## commit-a (react)
+`git commit -a` left a new file out. Why?
+---
+`-a` stages changes to tracked files only (like `git add -u`) before
+committing. New files must be added with `git add` first.
+
+## commit-flags
+Which `git commit` options do you use most?
+---
+`-m msg` (repeat for paragraphs), `-a`, `--amend` (`--no-edit` keeps the
+message), `-v` (show the diff in the editor), `--fixup=COMMIT` (for
+autosquash), `--author='N <e>'`, `--allow-empty`, `-n`/`--no-verify` (skip
+pre-commit and commit-msg hooks), `-S` (sign).
+
+## branch-flags
+Which `git branch` options do you use most?
+---
+`-a` all (with remote-tracking), `-r` remote-tracking only, `-v`/`-vv` tip
+and upstream, `-m old new` rename, `-d` delete merged (`-D` force),
+`--contains C`, `--merged`/`--no-merged`, `--sort=-committerdate`, `-u
+origin/x` set upstream, `--show-current`.
+
+## switch-restore
+What did `git switch` and `git restore` split out of `checkout`?
+---
+`switch`: branches only (`-c new`, `-` previous, `--detach REV`, DWIM from a
+remote branch). `restore`: files only (`--staged` unstage, `--source=REV`
+another version, `-p` hunks, `--worktree` default). `checkout` still does both,
+which made `git checkout name` ambiguous.
+
+## merge-flags
+Which `git merge` options do you use most?
+---
+`--no-ff` (always a merge commit), `--ff-only` (refuse unless fast-forward),
+`--squash` (stage the combined changes, no merge commit), `--no-commit`,
+`--abort`, `--continue`, `-X ours`/`-X theirs` (pick a side in conflicting
+hunks only), `-m msg`, `--no-edit`.
+
+## squash-merge (medium, react)
+After `git merge --squash feature` and a commit, `git branch -d feature`
+refuses. Why?
+---
+A squash makes a new commit with the same changes; feature's commits aren't
+in main's history, so git sees feature as unmerged. Use `branch -D` once
+you're sure.
+
+## rebase-flags (medium)
+Which `git rebase` options do you use most?
+---
+`-i` (edit the todo list: pick, reword, edit, squash, fixup, drop, exec),
+`--onto NEW OLD`, `--autosquash` (place fixup! commits), `--autostash`,
+`-x CMD` (run tests after each commit), `--update-refs` (move stacked
+branches too), `--continue`, `--skip`, `--abort`, `--root`.
+
+## cherry-pick-flags
+Which `git cherry-pick` options matter?
+---
+`-x` (note the original hash in the message), `-n` (apply, don't commit),
+`A..B` (a range, A excluded), `-e` (edit message), `-m 1` (pick a merge
+commit), `--continue`/`--skip`/`--abort`.
+
+## revert-merge (hard)
+How do you revert a merge commit, and what is the catch?
+---
+`git revert -m 1 MERGE`: undo relative to the first parent (main's side).
+Catch: the branch's commits stay "merged", so merging the branch again
+brings nothing. To re-merge, revert the revert first.
+
+## stash-cmds
+Which `git stash` commands and options do you use?
+---
+`push -m msg [-- paths]`, `-u` (untracked), `-k` (keep the index), `-p`
+(hunks), `list`, `show -p stash@{1}`, `apply` (keep) vs `pop` (drop after),
+`drop`, `clear`, `branch NAME` (new branch from a stash).
+
+## tag-kinds
+Annotated vs lightweight tags?
+---
+Annotated (`git tag -a v1 -m msg`): an object with tagger, date, message,
+optionally signed (`-s`). Lightweight (`git tag v1`): just a ref to a commit.
+Releases use annotated; `git describe` ignores lightweight unless `--tags`.
+`git tag -l 'v1.*'`, `-d` delete, `git push origin v1` or `--tags`.
+
+## push-flags
+Which `git push` options do you use most?
+---
+`-u origin br` (push and set upstream), `--force-with-lease` (force, unless
+the server moved since your fetch), `--tags` / `--follow-tags` (annotated tags
+on pushed commits), `--delete br` (or `:br`), `origin HEAD` (current branch),
+`-n` dry run. `push.autoSetupRemote true` makes `-u` automatic.
+
+## fetch-pull-flags
+Which `git fetch` and `git pull` options do you use?
+---
+fetch: `--prune` (drop deleted remote branches), `--all` (every remote),
+`--tags`, `--depth`/`--unshallow`. pull: `--rebase` (rebase instead of merge),
+`--ff-only` (refuse to create a merge), `--autostash`. Set the default with
+`pull.rebase true` or `pull.ff only`.
+
+## remote-cmds
+Which `git remote` commands do you use?
+---
+`git remote -v` (URLs), `add NAME URL`, `set-url NAME URL` (`--push` for a
+separate push URL), `rename`, `remove`, `show NAME` (branches, tracking),
+`prune NAME`, `get-url`. `git ls-remote NAME` lists the server's refs
+without fetching.
+
+## clone-flags
+Which `git clone` options matter?
+---
+`--branch B` (check out B; also a tag), `--single-branch`, `--depth N`
+(shallow), `--filter=blob:none` (partial), `--recurse-submodules`, `--bare`
+(no work tree, for servers), `--mirror` (bare plus all refs, for backups),
+`-o NAME` (remote name), `--sparse`.
+
+## clean-flags
+Which `git clean` options decide what gets deleted?
+---
+`-n` dry run, `-f` required to delete, `-d` folders too, `-x` ignored files
+as well, `-X` only ignored files, `-i` interactive, `-e PATTERN` exclude.
+`git clean -ndx` first, then `-fdx`, for a pristine tree.
+
+## describe (medium)
+What does `git describe` print?
+---
+The nearest annotated tag reachable from a commit, the number of commits
+since it, and `g` + the short hash: `v1.2-14-g2a3b4c5`. `--tags` includes
+lightweight tags, `--always` falls back to the hash, `--dirty` marks local
+changes, `--abbrev=0` gives the tag only. Build scripts use it for versions.
+
+## grep-flags
+Which `git grep` options do you use?
+---
+`-n` line numbers, `-i` ignore case, `-w` whole words, `-l` file names only,
+`-c` counts, `-e A --and -e B` (both on a line), `-p` show the function,
+`REV` search another commit (`git grep TODO v1.0`), `-- '*.py'` limit paths.
+Searches tracked files only; `--untracked` adds others.
+
+## config-useful (medium)
+Which git settings do many people turn on?
+---
+`init.defaultBranch main`, `pull.rebase true`, `push.autoSetupRemote true`,
+`fetch.prune true`, `rebase.autoStash true`, `rebase.autoSquash true`,
+`merge.conflictStyle zdiff3` (base shown in conflicts), `diff.algorithm
+histogram`, `rerere.enabled true`, `branch.sort -committerdate`,
+`help.autocorrect prompt`.
+
+## config-cmds
+How do you read and write git settings?
+---
+`git config --global key value` (`--local` default, `--system`),
+`git config --get key`, `--list --show-origin` (where each comes from),
+`--unset key`, `-e` (edit the file). Files: `/etc/gitconfig`,
+`~/.gitconfig` or `~/.config/git/config`, `.git/config`.
+
+## bisect-cmds
+Which `git bisect` commands do you use?
+---
+`start BAD GOOD`, `good`, `bad` (or `old`/`new`), `skip` (untestable commit),
+`run ./test.sh` (exit 0 good, 125 skip, other 1-127 bad), `log`, `reset` (back to
+where you started). It halves the range each step: 1000 commits take ~10
+tests.
+
+## mv-rm
+What do `git mv` and `git rm` do?
+---
+`git mv old new`: rename and stage both sides. `git rm file`: delete and
+stage; `--cached` untrack but keep the file; `-r` folders. Git stores no
+renames; it detects them by content when diffing (`-M`, `--follow`).
+
+## archive (medium)
+How do you export a commit's files without `.git`?
+---
+`git archive --prefix=app-1.0/ -o app-1.0.tar.gz v1.0` (format from the
+extension, or `--format=zip`). Timestamps come from the commit, so the
+archive is reproducible; `export-ignore` in `.gitattributes` leaves files
+out.
