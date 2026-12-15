@@ -1,0 +1,3 @@
+apple kg 120
+pear kg 90
+fig box 300
