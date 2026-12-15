@@ -37,3 +37,49 @@ she read it?
 No: the kernel picks one class and uses only its bits. Owner match (fsuid ==
 file uid) means the owner bits decide, here none; group bits are never
 consulted. Group bits are for non-owners in the group, other bits for the rest.
+
+## chmod-symbolic
+How do symbolic chmod modes work?
+---
+`[ugoa][+-=][rwxXst]`, comma-separated: `u+x`, `go-w`, `a=r`, `u=rwx,go=`.
+`u` owner, `g` group, `o` others, `a` all (the default, filtered by umask).
+`=` sets exactly; an empty right side (`go=`) clears.
+
+## chmod-capital-x (medium)
+What does capital `X` do in chmod?
+---
+Adds execute only for folders and for files that already have an execute bit
+for someone. `chmod -R a+rX dir` makes a tree browsable without making data
+files executable.
+
+## chmod-options (medium)
+`chmod -R`, `--reference`, `-v`, `-c`?
+---
+`-R` recursive; `--reference=F` copy F's mode; `-v` report every file, `-c`
+only the ones changed. Symlinks are never changed themselves (their mode is
+meaningless).
+
+## chown-syntax
+`chown user`, `user:group`, `user:`, `:group`?
+---
+- `chown ann f`: owner only.
+- `chown ann:dev f`: owner and group.
+- `chown ann: f`: owner, and group set to ann's login group.
+- `chown :dev f`: group only (like `chgrp dev f`).
+
+Only root (CAP_CHOWN) may give a file away; an owner may change its group to
+one of their own groups.
+
+## chown-options (medium)
+`chown -R`, `-h`, `--from`, `--reference`?
+---
+`-R` recursive; `-h` change a symlink itself, not its target; `--from=ann`
+change only files currently owned by ann; `--reference=F` copy F's owner and
+group.
+
+## chown-clears-suid (hard, react)
+What happens to a setuid binary when you chown it?
+---
+The kernel clears the setuid and setgid bits on chown (as it does when a
+non-root process writes the file), so a privilege doesn't move to the new
+owner. Set the bits again after chown.
