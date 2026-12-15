@@ -1,0 +1,3 @@
+usr local bin
+home ann docs report
+etc nginx
