@@ -1,0 +1,6 @@
+host
+web1
+port
+8080
+mode
+prod
