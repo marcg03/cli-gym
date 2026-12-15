@@ -1,0 +1,5 @@
+from: ann@ok.example
+from: spam@bad.example
+from: xzy@evil.example
+from: x.y@evil.example
+from: bob@ok.example
