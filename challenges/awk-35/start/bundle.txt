@@ -1,0 +1,10 @@
+header
+BEGIN CERT
+AAA
+BBB
+END CERT
+middle
+BEGIN CERT
+CCC
+END CERT
+footer
