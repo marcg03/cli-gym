@@ -11,7 +11,10 @@
 # Nix can write to: an empty tmpfs that shows only the gym's own store paths
 # (read-only, registered and kept alive by a GC root), so what you build there
 # is a real path under /nix/store, and GC never touches your computer's store.
-{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv, shellEnv ? { }, tty ? false }:
+#
+# With netAdmin (drills with iproute2), root in the sandbox may change addresses
+# and routes (CAP_NET_ADMIN), only in the sandbox's own network namespace.
+{ pkgs, id, tools, setup, historyNow, nixStore ? false, nixBin ? { }, nixRoots ? [ ], display ? false, editorEnv, shellEnv ? { }, tty ? false, netAdmin ? false }:
 let
   inherit (pkgs) lib;
   env = pkgs.buildEnv {
@@ -139,7 +142,7 @@ pkgs.writeShellApplication {
     # Not exec: the trap above removes the X cookie copy afterwards.
     bwrap \
       --unshare-all --unshare-user --die-with-parent \
-      --uid 0 --gid 0 --hostname gym \
+      --uid 0 --gid 0 --hostname gym ${lib.optionalString netAdmin "--cap-add CAP_NET_ADMIN"} \
       "''${store[@]}" \
       --proc /proc --dev /dev --tmpfs /tmp --tmpfs /root \
       --dir /var/spool/cron \

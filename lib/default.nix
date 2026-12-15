@@ -269,6 +269,7 @@ let
     setup = copyStart "/root" (load id);
     shellEnv = (load id).env or { };
     tty = (load id).tty or false;
+    netAdmin = lib.any (t: (t.pname or "") == "iproute2") (tools (load id));
   };
 
   # `nix flake check` for a sandbox challenge: the same assertions as the VM
@@ -277,10 +278,13 @@ let
   # tools, which builds its official solution.
   # A challenge with cronie also needs a writable /var/spool/cron for crontab, as
   # in the gym: the test then runs in a bubblewrap sandbox inside the build.
+  # So does one with iproute2, which changes addresses and routes: as in the gym,
+  # it gets a network namespace of its own, where root may change them.
   quickTest = id:
     let
       c = load id;
       cron = lib.any (t: (t.pname or "") == "cronie") (tools c);
+      net = lib.any (t: (t.pname or "") == "iproute2") (tools c);
       body = ''
         export CHALLENGE=${challengeDir + "/${id}"} VIMINIT=${lib.escapeShellArg editorEnv.VIMINIT}
         ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=${lib.escapeShellArg v}\n") (c.env or { }))}
@@ -309,12 +313,12 @@ let
       [ "$rc" = 0 ]
       touch $out
     ''
-    else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional cron pkgs.bubblewrap; } ''
+    else pkgs.runCommand "test-${id}" { nativeBuildInputs = tools c ++ lib.optional (cron || net) pkgs.bubblewrap; } ''
       cp ${c.check} check
       chmod +x check
       patchShebangs check
-      ${if cron then ''
-        bwrap --unshare-user --uid 0 --gid 0 --ro-bind /nix /nix --ro-bind /etc /etc \
+      ${if cron || net then ''
+        bwrap --unshare-user ${lib.optionalString net "--unshare-net --cap-add CAP_NET_ADMIN"} --uid 0 --gid 0 --ro-bind /nix /nix --ro-bind /etc /etc \
           --bind "$PWD" "$PWD" --dev /dev --proc /proc --tmpfs /tmp --dir /var/spool/cron \
           --chdir "$PWD" -- ${pkgs.bash}/bin/bash ${script}
       '' else body}
