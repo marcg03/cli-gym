@@ -1,3 +1,3 @@
-Save the flake that the name `nixpkgs` points to in your flake registry, as
-`nix registry list` shows it, to `out.txt`.
-
+The short name `nixpkgs` (as in `nixpkgs#hello`) is mapped to a real flake
+somewhere on this machine. Save that flake reference, for example
+`github:owner/repo/branch`, to `out.txt`.
