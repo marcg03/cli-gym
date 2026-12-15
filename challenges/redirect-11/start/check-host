@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Pretends to check a host remotely. Like ssh, it reads all of its standard
+# input (to pass it on) unless that is a terminal.
+[ -t 0 ] || cat > /dev/null
+echo "$1: ok"
