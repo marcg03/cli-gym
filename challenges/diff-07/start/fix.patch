@@ -1,0 +1,7 @@
+diff --git a/src/app.c b/src/app.c
+--- a/src/app.c
++++ b/src/app.c
+@@ -1,2 +1,2 @@
+ int port = 80;
+-int debug = 1;
++int debug = 0;
