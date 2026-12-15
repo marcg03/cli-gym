@@ -201,3 +201,104 @@ A SIGSEGV whose backtrace has thousands of frames of one function?
 A stack overflow: runaway recursion ran past the stack limit (`ulimit -s`,
 8 MiB by default) into the guard page. Look at what repeats (`bt 10`,
 `bt -3`), not at the innermost frame.
+
+## core-prstatus (hard)
+Where are the registers in a core file?
+---
+In one `NT_PRSTATUS` note per thread (in the core's `PT_NOTE` segment), the
+crashing thread first. Its descriptor is `struct elf_prstatus`: siginfo,
+`pr_cursig` (the signal, at offset 12), pending/held masks, pids, times (112
+bytes on x86-64), then `pr_reg`, the registers in `user_regs_struct` order
+(r15 ... rdi, orig_rax, rip at index 16, cs, eflags, rsp at 19).
+`eu-readelf -n core` decodes it.
+
+## nt-file (hard)
+What is the `NT_FILE` note of a core?
+---
+The file-backed mappings when it crashed: a count, a page size, then
+`(start, end, file offset in pages)` for each, then all the paths
+NUL-separated in the same order. `readelf -n core` prints it; gdb's `info proc
+mappings` reads it. Kernel cores use page size 4096; gdb's own cores write 1
+(offsets in bytes).
+
+## core-build-ids (hard)
+How can a core tell the build ID of a binary that has since been deleted?
+---
+The kernel dumps the first page of every file mapping that starts with an ELF
+header (`coredump_filter` bit 4, on by default), and that page holds the
+binary's notes, build ID included. `eu-unstrip -n --core core` lists every
+module with its build ID; `coredumpctl info` shows them too.
+
+## build-id-tree (medium)
+What is the `.build-id` folder layout?
+---
+`<debug dir>/.build-id/ab/cdef0123....debug` for the debug file of the build
+whose ID starts with `ab`, and the same name without `.debug` as a link to the
+binary. gdb (`set debug-file-directory`, default `/usr/lib/debug`), elfutils
+(`--debuginfo-path`), perf and debuginfod clients all look files up that way.
+
+## debuglink (medium)
+What is `.gnu_debuglink`?
+---
+A section with a debug file's name and CRC, added with
+`objcopy --add-gnu-debuglink=prog.debug prog`. gdb looks for that name next to
+the binary, in a `.debug/` subfolder and under the debug directory. Older than
+build IDs, checked by CRC instead of by ID.
+
+## wrong-debug-file (medium, react)
+gdb shows real function names and lines, yet they make no sense for the crash?
+---
+Debug info from a different build: a debug file loaded by hand (`symbol-file`,
+`-s`) or a rebuilt binary. gdb doesn't check builds you give it explicitly, so
+addresses map to the wrong functions and lines. Compare build IDs
+(`eu-unstrip -n --core core` against `readelf -n file`).
+
+## module-offset (medium)
+Why turn a crash address into module + offset?
+---
+Libraries and PIE programs load at random bases (ASLR), so a raw address means
+nothing outside that one process. Offset = address - base of the module (the
+start of its mapping at file offset 0, from `info proc mappings`, `NT_FILE` or
+`eu-unstrip -n --core`); `addr2line -e`, `nm` and `objdump -d` of that file
+understand the offset.
+
+## small-fault-address (medium, react)
+SIGSEGV at address `0x18` or `0x40`?
+---
+A field read through a NULL pointer: the address is the field's offset in its
+struct (`&((struct s *)0)->field`). Find the struct with a field at that
+offset: `ptype/o struct s` in gdb, `pahole`, or `offsetof`.
+
+## heap-abort (medium, react)
+SIGABRT with `free(): double free detected` or `malloc(): corrupted top size`?
+---
+glibc's allocator (userspace) found its heap metadata broken and called
+`abort()`. The core shows where it noticed (the second `free`, or a later
+`malloc`), not where the damage was done. Find the cause with valgrind or
+`-fsanitize=address`, which report the first free and the bad write.
+
+## stack-protector (medium)
+What does `*** stack smashing detected ***` mean?
+---
+`-fstack-protector` put a random canary (from the kernel's `AT_RANDOM`)
+between a function's local buffers and its return address; the function
+overflowed a buffer, and at return the check failed, so `__stack_chk_fail`
+aborted. The culprit is the frame that called `__stack_chk_fail`. Without the
+protector, the crash address is made of the overflowing data.
+
+## optimized-out (medium, react)
+gdb prints `<optimized out>` for a variable?
+---
+With optimization the variable lived only in a register (or not at all) and
+the debug info has no location for it at that point. Not a gdb fault: read
+the disassembly and registers (`info registers`, `x/i $pc`) and rebuild the
+value, look in a caller's frame (`@entry` values), or debug an `-Og` build.
+
+## eu-tools (medium)
+Which elfutils tools help with crashes without gdb?
+---
+`eu-stack --core core -e prog` (backtrace), `eu-readelf -n core` (registers,
+signal, mappings decoded), `eu-unstrip -n --core core` (modules and build IDs;
+`eu-unstrip stripped debug -o full` merges files), `eu-addr2line --core core`
+(addresses to lines), `eu-readelf -w` (DWARF). They take `--debuginfo-path`
+and use debuginfod.
