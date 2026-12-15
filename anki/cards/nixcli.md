@@ -167,3 +167,204 @@ an expression with spaces, and how do you pin nixpkgs?
 double backticks: ``` #! nix shell --impure --expr ``(import <nixpkgs> {}).python3.withPackages (ps: [ ps.requests ])`` ```.
 Pin with a locked ref: `github:NixOS/nixpkgs/<rev>#jq` (nix-shell:
 `-I nixpkgs=https://.../<rev>.tar.gz`).
+
+## print-build-logs (medium)
+A build fails and Nix shows only its last few log lines. How do you see the
+whole log, live or afterwards?
+---
+- `-L` (`--print-build-logs`): stream every build's full output to stderr
+  while it runs, each line prefixed with the package name.
+- Without it, a failure shows only the last `log-lines` lines (25 by
+  default; `--log-lines 100` raises it).
+- Afterwards: `nix log DRV-OR-INSTALLABLE` prints the stored log, without
+  building again (the failure message names the `.drv`).
+
+## keep-going (medium, react)
+`nix build .#a .#b .#c`: `b` fails. What happens to `a` and `c`, with and
+without `--keep-going`?
+---
+- Without it, Nix stops at the first failure: builds still running are
+  killed, so `c` may never be built.
+- `--keep-going` builds everything that doesn't depend on the failed one,
+  then exits non-zero.
+- Either way, no `result` links are made: `nix build` creates the links
+  only when every installable succeeds. Find the built paths with
+  `nix path-info` or build the good ones again (nothing to do then).
+
+## dry-run (medium)
+How do you see what a `nix build` would build and what it would download,
+without doing either?
+---
+`--dry-run`: prints "these N derivations will be built" (the `.drv`s) and
+"these N paths will be fetched" with the download and unpacked sizes, then
+stops. Already valid paths are not listed, so empty output means nothing to
+do. Works for `nix build`, `nix-build`, `nixos-rebuild dry-build`.
+
+## max-jobs-cores (hard)
+`-j 4` vs `--cores 4` on a build?
+---
+- `-j N` (`--max-jobs`): how many derivations build at the same time
+  (default 1; `auto` = number of CPUs; `0` = only remote builders).
+- `--cores N`: what each build may use, given to it as
+  `NIX_BUILD_CORES` (`make -j$NIX_BUILD_CORES`); 0 (default) = all CPUs.
+- Total load can reach max-jobs x cores.
+
+## offline-refresh (medium)
+`--offline` vs `--refresh`?
+---
+- `--offline`: no substituters, and every file Nix downloaded before
+  counts as up to date, so nothing is fetched.
+- `--refresh`: every cached download counts as out of date, so unlocked
+  refs (`github:owner/repo` without a rev, `nix flake update`) and
+  `fetchTarball` URLs are fetched again.
+- In between, Nix reuses such downloads for `tarball-ttl` seconds
+  (3600 by default).
+
+## option-flags (medium)
+Three ways to change a Nix setting for one command?
+---
+- `--option NAME VALUE`: any setting, e.g. `--option substituters ''`.
+- `--NAME VALUE` (`--max-jobs 8`, `--log-lines 50`); booleans as
+  `--NAME` / `--no-NAME` (`--no-sandbox`), and `--extra-NAME` adds to a
+  list instead of replacing it (`--extra-substituters URL`).
+- `NIX_CONFIG='log-lines = 3'` in the environment, read like extra lines
+  of nix.conf (several settings: newline separated). Check the result with
+  `nix config show NAME`.
+- Settings like `substituters` are honoured only for trusted users or
+  trusted values; the daemon ignores the rest with a warning.
+
+## show-trace (medium, react)
+An evaluation error ends with "stack trace truncated; use '--show-trace'".
+What do you get with it?
+---
+By default Nix shows only the outermost and innermost frames ("while
+calling...", "while evaluating the attribute..."). `--show-trace` prints
+every frame from your command down to the error, with file, line and the
+code, so you can see which attribute and which call led there. It works on
+every command that evaluates (`nix eval`, `build`, `nixos-rebuild`,
+`nix-build`). Lazy values only record where they are evaluated, not where
+they were written: read the trace from the bottom up.
+
+## verbosity (medium)
+How do you make Nix say more or less, and change its log style?
+---
+- `-v` raises the level one step each time (`-vv`, `-vvv`: talkative,
+  chatty, debug); `--debug` jumps to debug. Shows fetches, store
+  queries, the commands run.
+- `--quiet` lowers it one step.
+- `--log-format`: `bar` (progress bar, the default on a terminal),
+  `bar-with-logs` (bar plus build logs, like `-L`), `raw` (plain lines),
+  `internal-json` (machine-readable events, used by nix-output-monitor:
+  `nix build --log-format internal-json -v |& nom --json`).
+
+## unfree (medium, react)
+"Refusing to evaluate package 'unrar' because it has an unfree license".
+How do you allow it for one command, with `-f '<nixpkgs>'` and with a
+flake ref?
+---
+- `NIXPKGS_ALLOW_UNFREE=1 nix build -f '<nixpkgs>' unrar`: old-style
+  files may read the environment.
+- With a flake (`nixpkgs#unrar`), evaluation is pure and can't see the
+  variable, so add `--impure`: `NIXPKGS_ALLOW_UNFREE=1 nix build --impure
+  nixpkgs#unrar`.
+- Same pattern: `NIXPKGS_ALLOW_INSECURE=1`, `NIXPKGS_ALLOW_BROKEN=1`.
+- For good: `nixpkgs.config.allowUnfree = true;` (or
+  `allowUnfreePredicate`) in NixOS, `import nixpkgs { config.allowUnfree =
+  true; }` in a flake, `~/.config/nixpkgs/config.nix` for old-style
+  commands. The check is nixpkgs code (`check-meta.nix`), not Nix.
+
+## lock-write-flags (medium)
+`--no-write-lock-file` vs `--no-update-lock-file`?
+---
+Both apply when the lock is missing an entry or an input changed:
+- `--no-write-lock-file`: lock in memory and go on, with a warning "not
+  writing modified lock file"; flake.lock stays as it was. For read-only
+  checkouts and quick tries.
+- `--no-update-lock-file`: refuse, "requires lock file changes but they're
+  not allowed". For CI, where the lock must already be complete.
+- `--commit-lock-file`: write it and git-commit it. `--output-lock-file
+  PATH` writes it elsewhere. `--recreate-lock-file` and `--update-input`
+  are deprecated: use `nix flake update [INPUT]`.
+
+## inputs-from (hard)
+`nix shell nixpkgs#jq` uses the registry's latest nixpkgs, not the one your
+project pins. How do you use the project's?
+---
+`nix shell --inputs-from . nixpkgs#jq`: the flake's inputs (`nixpkgs`,
+`home-manager`...) act as registry entries for this command, so
+`nixpkgs#` resolves to the revision in its flake.lock. Nothing new to
+download when the project is already built, and versions match.
+
+## develop-env (medium)
+`nix develop` flags `-i`, `-k VAR`, `-u VAR`?
+---
+- `-i` (`--ignore-env`): start from an empty environment; only the dev
+  shell's own variables exist.
+- `-k VAR` (`--keep-env-var`): with `-i`, let VAR through (repeat it:
+  `-k HOME -k TERM`).
+- `-u VAR` (`--unset-env-var`): keep everything except VAR.
+- `nix shell` takes the same three. Legacy: `nix-shell --pure`, which keeps
+  a few such as HOME and DISPLAY.
+
+## develop-phases (hard)
+How do you run a package's build phases by hand with `nix develop`?
+---
+- `nix develop .#pkg --unpack` (then `cd` into the source), `--configure`,
+  `--build`, `--check`, `--install`, `--installcheck`: run that phase of
+  the package's builder in the current directory; `--phase NAME` for any
+  other (`--phase fixup`).
+- Outputs go to `./outputs/out` instead of the store (`$out` points
+  there), so the phases can run as you.
+- Inside an interactive `nix develop`, the same is `runPhase buildPhase` or
+  `genericBuild` for all of them.
+- `--profile PATH` saves the environment as a profile (a GC root, reusable
+  offline); `--redirect INSTALLABLE DIR` points a store path at a working
+  copy.
+
+## run-program (medium)
+`nix run nixpkgs#hello -- --greeting hi`: which file runs, and what is `--`?
+---
+- For a package, `$out/bin/NAME` with NAME the first of `meta.mainProgram`,
+  `pname`, the name without its version. A flake's `apps.<system>.<name>`
+  wins over a package of the same name.
+- `--` ends Nix's own options: everything after goes to the program.
+  Without it, `--greeting` would be read as a Nix flag.
+- A package whose binary name differs (e.g. `nixpkgs#ripgrep` runs `rg`
+  through `mainProgram`); without `mainProgram` you get "unable to exec
+  '.../bin/NAME': No such file or directory": use `nix shell PKG -c PROGRAM` instead.
+
+## search-flags (medium)
+How does `nix search` match, and how do you list everything, exclude
+matches or script it?
+---
+- `nix search nixpkgs git 'frontend|gui'`: every regex must match the
+  attribute path, name or description (AND); case-insensitive.
+- `nix search nixpkgs ^`: every package (`^` matches at the start of
+  anything, and highlights nothing, unlike `.*`).
+- `-e REGEX` (`--exclude`, repeatable) drops matches.
+- `--json`: `{ "legacyPackages.x86_64-linux.git": { "pname", "version",
+  "description" } }`.
+- It searches `packages.<system>` or, recursively where allowed,
+  `legacyPackages.<system>`; nixpkgs evaluation is slow the first time,
+  then cached.
+
+## flake-prefetch-clone (hard)
+`nix flake prefetch REF` vs `nix flake clone REF`?
+---
+- `prefetch`: download the flake's source into the store and print its
+  store path and NAR hash (`--json` too), e.g. to fill in a hash or warm
+  the cache before going offline.
+- `clone REF --dest DIR` (`-f`): a git clone of the repository behind the
+  ref (`github:owner/repo` becomes a real clone) for hacking on it.
+- `nix flake prefetch-inputs` fetches all of a flake's inputs.
+
+## json-format (medium, react)
+Nix 2.35 warns "'--json' without '--json-format' is deprecated". What
+changed?
+---
+Some commands (e.g. `nix path-info --json`) gained a second JSON layout.
+`--json-format 1` keeps the old one, `--json-format 2` takes the new one;
+leaving it out still gives version 1, with the warning, and will become an
+error. In version 2 of `path-info`, paths sit under `"info"`, keyed by
+their hash part without `/nix/store/`, and references are written the same
+way. Scripts that parse `--json` should pin the version they expect.
