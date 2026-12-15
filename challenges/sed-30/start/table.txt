@@ -1,0 +1,4 @@
+total 60
+ann 10
+bob 20
+cid 30
