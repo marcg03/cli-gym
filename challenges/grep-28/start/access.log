@@ -1,0 +1,6 @@
+GET /a GET /b
+POST /c
+GET /d
+GET /e GET /f GET /g
+PUT /h
+GET /i
