@@ -1,0 +1,5 @@
+git push
+git push --force
+rm -rf build
+pip install --force-reinstall x
+ls -v
