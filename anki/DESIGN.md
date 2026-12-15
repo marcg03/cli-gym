@@ -78,7 +78,7 @@ progression, set by the generator:
 2. remember, medium + react, easy
 3. remember, hard + react, medium
 4. react, hard
-5. cross-tool, kinds A and B (easy, then medium, then hard)
+5. cross-tool, kinds A and B, and combo drills (easy, then medium, then hard)
 6. cross-tool, kind C (easy, then medium, then hard)
 
 Stages 5 and 6 are the cross-tool layer, after every tool's own drills: the
@@ -90,6 +90,11 @@ color, quiet, dry run, assume yes, follow, depth). C: same flag, different
 meaning (-h, -n, -i, ...). Each family is its own tool, named x<family>
 (`xtime`, `xpager`; kind C is `xflag`), listed in `CROSS` and `CROSS_FLAG` at
 the top of `gen.py`; its cards are in `anki/cards/x<family>.md`.
+
+Combo drills (`combo-NN`, tool `combo`, listed in `COMBO`) chain two or more
+staple tools in a proven idiom that neither tool teaches alone (`du | sort -h`,
+`git ls-files -z | xargs -0 sed -i`). They need each tool's own cards first, so
+they also take stage 5.
 
 Each drill says its kind and difficulty in `default.nix`: `difficulty = "easy"`
 (easy, medium or hard) and `kind = "react"` for a gotcha or symptom drill

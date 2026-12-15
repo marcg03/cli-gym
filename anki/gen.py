@@ -59,6 +59,10 @@ CROSS = set("""
     xtime xpat xsize xrange xnull xpath xopt xexit xnix xnixopt
     xpager xhead xplain xjson xcol xsort xcolor xquiet xdry xyes xfollow xdepth xsh""".split())
 CROSS_FLAG = set(["xflag"])
+# Combo drills chain staple tools (du | sort -h, git ls-files -z | xargs -0
+# sed -i...) in proven idioms. They need every tool's own cards first, so
+# they share stage 5 with the cross-tool layer.
+COMBO = set(["combo"])
 
 # Progression: stages of (kind, difficulty), played in this order.
 STAGES = [
@@ -95,6 +99,7 @@ AREAS = {
     "Sandboxing": "ns userns chroot pivot prop landlock seccomp harden bwrap setpriv capsh sdrun firejail nsjail ovl nspawn crun runc podman skopeo nixc nixsb bridge beyond",
     "Graphics": "raylib glsl uv gpgpu",
     "Cross-tool": " ".join(sorted(CROSS | CROSS_FLAG)),
+    "Combos": " ".join(sorted(COMBO)),
 }
 AREA = {tool: area for area, tools in AREAS.items() for tool in tools.split()}
 
@@ -234,7 +239,7 @@ def position(d):
     if stage is None:
         sys.exit(f"unknown kind or difficulty: {d['id']}")
     h = zlib.crc32(d.get("key", d["id"]).encode()) / 2**32
-    if d["tool"] in CROSS or d["tool"] in CROSS_FLAG:
+    if d["tool"] in CROSS or d["tool"] in CROSS_FLAG or d["tool"] in COMBO:
         stage = len(STAGES) + (d["tool"] in CROSS_FLAG)
         h = (["easy", "medium", "hard"].index(d["difficulty"]) + h) / 3
     elif d["tool"] in FOUNDATIONAL:
