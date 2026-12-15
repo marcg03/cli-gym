@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+echo "copied 412 files"
+echo "skipped photos/raw: permission denied" >&2
+echo "backup done"
