@@ -157,3 +157,156 @@ only stop it loading a `.ko` file; built-in code never goes through
 Even for loadable modules, `blacklist` only stops loading by alias
 (hardware, autoload): `modprobe foo` by name still loads it. To block that
 too: `install foo /bin/false`.
+
+## deps-symbols (medium)
+How does a module come to depend on another one?
+---
+Through symbols. Module code calls functions that the kernel image or other
+modules export. At build time `modpost` records which modules supply them
+in the module's modinfo (`depends: a,b`). At load time the kernel links each
+undefined symbol against exported symbols of the kernel and of modules
+already loaded; one missing: `Unknown symbol` in `dmesg`, load fails.
+
+- Kernel side: linking, refusal. It never loads the dependency itself.
+- Userspace side: loading `a` and `b` first (`modprobe`).
+
+## depmod (medium)
+What does `depmod` produce, and who reads it?
+---
+Userspace (kmod). It scans every `.ko` of one kernel version and writes, next
+to them: `modules.dep` (each module and what it needs), `modules.alias`
+(device and other aliases to module), `modules.symbols`, `modules.softdep`,
+`modules.devname`, `modules.builtin.bin`, plus `.bin` indexes that
+`modprobe` and `modinfo` actually read. The kernel never reads them.
+
+- Run after installing modules. NixOS runs it when it builds the system's
+  modules tree (`kmod` aggregator), so there's nothing to run by hand.
+
+## modprobe-insmod (medium)
+`insmod` vs `modprobe`: what does each do for you?
+---
+Both userspace. `insmod path/to/foo.ko args` hands that one file to the
+kernel: no dependencies, no config, no search. `modprobe foo` finds `foo`
+by name or alias in the depmod indexes, loads its dependencies first, and
+applies `/etc/modprobe.d` (options, install, softdep, blacklist).
+`rmmod foo` removes one module; `modprobe -r foo` also removes the
+dependencies nothing else uses.
+
+## softdep (hard)
+Module `a` needs module `b` at runtime but calls none of its symbols. How
+does `modprobe` know to load `b`?
+---
+A soft dependency: `softdep a pre: b` (or `post:`) in `/etc/modprobe.d`, or
+`MODULE_SOFTDEP("pre: b")` in `a`'s source, which `depmod` copies into
+`modules.softdep`. Userspace only: the kernel neither sees nor enforces it,
+and `insmod` ignores it. Typical: a driver that picks a crypto or PHY module
+by name at runtime.
+
+## export-gpl (hard)
+`EXPORT_SYMBOL` vs `EXPORT_SYMBOL_GPL`: what does `MODULE_LICENSE` change?
+---
+Kernel side, at load. A module whose `MODULE_LICENSE` isn't GPL-compatible
+(or is missing: "unspecified") taints the kernel `P` and can't link
+`EXPORT_SYMBOL_GPL` symbols: they count as missing (`Unknown symbol`).
+`EXPORT_SYMBOL` symbols are open to any module. Which one applies is the
+exporting code's choice.
+
+## symbol-ns (hard)
+A module fails with "uses symbol ... from namespace X, but does not import
+it". What is that?
+---
+Kernel side. Exports can sit in a namespace (`EXPORT_SYMBOL_NS(sym, "X")`)
+so only modules that declare `MODULE_IMPORT_NS("X")` (modinfo `import_ns`)
+may use them. Missing import: the kernel refuses the load (only a warning
+with `CONFIG_MODULE_ALLOW_MISSING_NAMESPACE_IMPORTS`). It keeps internal
+APIs (e.g. `USB_STORAGE`, imported by `uas`) private to the modules meant
+to use them.
+
+## init-exit (medium)
+What are `module_init` and `module_exit`, and what if a module has no exit?
+---
+The contract with the kernel. `module_init(fn)`: the kernel calls `fn`
+after loading; nonzero return means the load fails and the module is freed.
+`module_exit(fn)`: called on unload, must undo everything init did. A module
+with init but no exit can't be unloaded (`EBUSY`) unless the kernel allows
+forced unloading. Built in, the same init runs once at boot as an initcall
+and the exit code is dropped.
+
+## vermagic (hard)
+Why can't you load a `.ko` built for another kernel? Why must modules be
+rebuilt for every kernel?
+---
+Kernel side checks: the module's `vermagic` (release plus options like SMP,
+preempt, mod_unload) must equal the kernel's (`version magic '...' should be
+'...'`), and with `CONFIG_MODVERSIONS` each imported symbol's CRC must match
+(`disagrees about version of symbol`). Behind it: Linux has no stable
+in-kernel API or ABI; structs and functions change every release. So
+out-of-tree modules are rebuilt per kernel: DKMS, or on NixOS
+`boot.extraModulePackages` built from `config.boot.kernelPackages`.
+
+## signing (hard)
+How does module signing work, and what happens to an unsigned module?
+---
+Kernel side, `CONFIG_MODULE_SIG`. The build appends a signature to the end
+of each `.ko`; at load the kernel checks it against keys built into the
+kernel (or added to its secondary trusted keyring). Unsigned or unknown key: loaded
+anyway with taint `E`, unless enforcement is on (`CONFIG_MODULE_SIG_FORCE`,
+`module.sig_enforce=1`, or lockdown), then refused. `modinfo` shows
+`signer`/`sig_key` for signed modules.
+
+## unload (medium, react)
+`rmmod foo` fails with "Module foo is in use". What holds it?
+---
+Kernel side refusal. Either other modules depend on it (`lsmod`'s "Used
+by" names them, `/sys/module/foo/holders/`), or something holds a reference:
+an open device file, a mounted filesystem, a network interface, a socket
+(`refcnt` above 0 with no holders). Release that (close, umount, `ip link
+del`) or unload the dependents first (`modprobe -r` does).
+
+## syscalls (medium)
+Which syscalls load and unload modules, and who does the linking?
+---
+`init_module(image, len, params)` takes the module's bytes from memory;
+`finit_module(fd, params, flags)` takes a file descriptor, so the kernel
+knows the file (for signing policy and LSMs) and can decompress it
+(`MODULE_INIT_COMPRESSED_FILE`, used by recent kmod). `delete_module(name,
+flags)` unloads. All need `CAP_SYS_MODULE`. The kernel parses the ELF,
+relocates and links it itself; userspace only finds and reads the file and
+passes the parameter string.
+
+- `kernel.modules_disabled=1` (sysctl, one-way until reboot) refuses all
+  further loads and unloads.
+
+## modalias (medium)
+A USB stick is plugged in. How does its driver module get loaded?
+---
+- Kernel: the bus driver sees the device and sends a uevent with
+  `MODALIAS=usb:v...p...` describing it.
+- Module side: the driver's `MODULE_DEVICE_TABLE` becomes `alias` lines in
+  its modinfo, which `depmod` collects into `modules.alias`.
+- Userspace: udev's rule `ENV{MODALIAS}=="?*", RUN{builtin}+="kmod load"`
+  looks the alias up and loads the matching module(s) through libkmod.
+
+At boot, `udevadm trigger` replays uevents for devices found before udev
+started (coldplug).
+
+## request-module (hard)
+`mount -t ext4` or `ip link add type dummy` works although the module wasn't
+loaded. Who loaded it?
+---
+The kernel asked userspace: `request_module("fs-ext4")` or
+`"rtnl-link-dummy"` runs the program in `/proc/sys/kernel/modprobe` as
+`modprobe -q -- <name>`. The module declares the matching alias
+(`MODULE_ALIAS_FS("ext4")`, `MODULE_ALIAS_RTNL_LINK("dummy")`). On NixOS the
+`modprobe` activation step writes kmod's `modprobe` store path there.
+
+## modprobe-d (medium)
+What can `/etc/modprobe.d/*.conf` say?
+---
+Userspace only (`modprobe` reads it; the kernel and `insmod` don't):
+`options foo k=v` (parameters on every load), `alias name foo`,
+`blacklist foo` (ignore foo's own aliases), `install foo <cmd>` (run a
+command instead of loading), `remove foo <cmd>`, `softdep foo pre: bar`.
+`modprobe -c` prints the merged result. NixOS: `boot.extraModprobeConfig`,
+`boot.blacklistedKernelModules`, and Ubuntu's blacklist by default
+(`boot.modprobeConfig.useUbuntuModuleBlacklist`).
