@@ -105,3 +105,17 @@ Four places tell you about kernel modules. Which question does each answer?
 
 `modinfo` reads the disk side only: it prints the `.ko` path, or
 `(builtin)` for a built-in, but never says whether a module is loaded.
+
+## intree (medium, react)
+`modinfo` shows `intree: Y`. Does that mean the module is built into the
+kernel?
+---
+No. `intree` says where the code came from: the kernel's own source tree.
+The build adds it only to loadable in-tree modules (`.ko` files); a
+built-in's modinfo has no `intree` line at all. Built-in vs loadable is the
+`filename` line: `(builtin)` or a `.ko` path.
+
+- No `intree` on a `.ko`: an out-of-tree module (nvidia, zfs, your own
+  `make M=`). Loading it taints the kernel with `O`.
+- Out-of-tree code is always loadable: building it into the image means
+  adding it to the tree.
