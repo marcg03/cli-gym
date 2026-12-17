@@ -99,7 +99,9 @@ Four places tell you about kernel modules. Which question does each answer?
   parameter, a version or a registered driver). Live. Never a module that
   isn't loaded.
 - `modules.builtin`: every built-in module. A file written at kernel build
-  time.
+  time (`modules.builtin.modinfo` beside it holds their modinfo). The
+  running kernel has no complete list; `/proc/config.gz` shows `=y` options,
+  not module names.
 - the `.ko` files and `modules.dep`: which modules can be loaded, and what
   each pulls in. On disk, next to `modules.builtin`.
 
@@ -135,3 +137,23 @@ differently. Core code (scheduler, memory, LSMs) only offers `y` or `n`.
 - Loadable: `modprobe` reads the `.ko` from a filesystem and hands it to the
   kernel (`finit_module`); once loaded it lives in kernel memory, not in
   any filesystem.
+
+## blacklist-builtin (hard, react)
+You add `blacklist foo` to `/etc/modprobe.d/` (or boot with
+`modprobe.blacklist=foo`), reboot, and `foo` is still active. `lsmod` doesn't
+list it. Why, and what works?
+---
+`foo` is built in. Both blacklists are read by `modprobe` (userspace), and
+only stop it loading a `.ko` file; built-in code never goes through
+`modprobe`. Same for `module_blacklist=`, which the kernel checks when a
+`.ko` is loaded. For a built-in:
+
+- its own parameter, if it has one (`foo.enable=0` style), or
+- `initcall_blacklist=<function>` on the kernel command line: skips that
+  init function at boot. It takes the init function's name, not the module
+  name (find it with `initcall_debug`), and needs `CONFIG_KALLSYMS`
+  (default `y`, NixOS keeps it).
+
+Even for loadable modules, `blacklist` only stops loading by alias
+(hardware, autoload): `modprobe foo` by name still loads it. To block that
+too: `install foo /bin/false`.
