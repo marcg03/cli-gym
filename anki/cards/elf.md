@@ -225,3 +225,25 @@ In `e_ident[EI_DATA]`, the byte at offset 5 of the header: 1 = little-endian
 `readelf -h` ("Data: 2's complement, little endian"). Every multi-byte
 field after it is in that order. Offset 4 (EI_CLASS) is 1 for 32-bit, 2 for
 64-bit.
+
+## elf-byte-order (medium)
+Is ELF big-endian or little-endian?
+---
+Neither: each file uses its target's byte order and says which in EI_DATA
+(offset 5). x86, x86-64, RISC-V and almost all ARM/AArch64 Linux systems are
+little-endian; s390x, SPARC, classic PowerPC and some MIPS are big-endian;
+ppc64le is little. The 16 `e_ident` bytes are single bytes, so they read
+the same either way; every field after them is in EI_DATA's order.
+
+## ei-data-kernel (hard, react)
+You flip EI_DATA of an x86-64 binary to 2 (big-endian). `readelf` now shows
+garbage, but the program still runs. Why?
+---
+On x86 the kernel's `binfmt_elf` never reads EI_DATA: it checks the magic,
+`e_type` and `elf_check_arch`, which only compares `e_machine`
+(`EM_X86_64`) read in the CPU's own order; ld.so doesn't recheck the main
+program either. A really big-endian file fails anyway: its `e_machine`
+reads byte-swapped (0x3e00), so execve returns ENOEXEC ("Exec format
+error") before any ld.so runs. readelf trusts EI_DATA and decodes every
+field swapped. Some architectures (MIPS) also check EI_CLASS in
+`elf_check_arch`.
