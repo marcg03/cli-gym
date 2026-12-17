@@ -45,3 +45,32 @@ What is seccomp user notification?
 `SECCOMP_RET_USER_NOTIF`: the call is paused and a supervisor process gets it
 on a file descriptor, then decides or performs it for the sandboxed process.
 Containers use it to emulate `mount` or `mknod`.
+
+## sees (medium)
+What exactly can a seccomp filter look at?
+---
+Only `struct seccomp_data`: the syscall number (`nr`), the calling
+convention (`arch`, e.g. `AUDIT_ARCH_X86_64`), the instruction pointer and
+the six raw argument values. So it can filter on numbers and flags (allow
+`socket` only with `AF_UNIX`, forbid `clone` with `CLONE_NEWUSER`) but can't
+follow pointers: no filtering on a path or a buffer's content. That avoids
+races where memory changes after the check (TOCTOU); restrict paths with
+Landlock or mount namespaces instead.
+
+## actions (medium)
+The seccomp return actions, in precedence order?
+---
+KILL_PROCESS, KILL_THREAD (both: killed by SIGSYS, call not run), TRAP
+(SIGSYS the process can catch), ERRNO (call skipped, returns -1 with the
+errno you chose), USER_NOTIF (a supervisor decides), TRACE (ptrace tracer
+decides), LOG (allowed and logged), ALLOW. With several filters stacked,
+every one runs and the highest-precedence answer wins.
+
+## check-arch (hard, react)
+A filter denies `execve` by comparing `nr` to 59 only. How is it bypassed on
+x86-64?
+---
+Through another calling convention: a 32-bit `int 0x80` call uses i386
+numbers (execve is 11 there, and 59 is another call), x32 uses numbers with
+bit 30 set. The kernel docs' biggest pitfall: always check `arch` first and
+kill or deny unknown architectures; libseccomp does this for you.
