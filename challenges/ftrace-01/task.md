@@ -1,2 +1,3 @@
-Make the kernel record an event each time a program is started successfully,
-using only the kernel's own tracing (no extra tools).
+Make the kernel record its exec event, the one it emits each time a process
+successfully starts a new program, using only the kernel's own tracing (no
+extra tools).
