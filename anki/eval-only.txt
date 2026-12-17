@@ -51,7 +51,6 @@ fs-02
 fs-03
 fs-04
 fs-05
-ftrace-01
 fw-01
 fw-02
 hang-01
