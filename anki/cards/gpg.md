@@ -38,3 +38,34 @@ Why prefer `--passphrase-file` over `--passphrase`?
 ---
 A `--passphrase` argument shows up in `ps` and shell history. A file (mode
 600) or `--passphrase-fd` keeps it out of both.
+
+## import-secret (medium)
+You import a secret key export (`--export-secret-keys`). What ends up where?
+---
+Both halves: the export holds the public key too. The public key goes to
+`pubring.kbx` (`gpg -k`), the secret key to gpg-agent's store,
+`private-keys-v1.d/<keygrip>.key` (`gpg -K` shows `sec`), since GnuPG 2.1.
+The agent does the signing and decrypting; gpg never holds the key itself.
+If the public key was already there, the import merges ("not changed",
+then "secret key imported"). `gpg --show-keys file` shows `sec` without
+importing.
+
+## import-secret-prompt (medium, react)
+`gpg --import secret.asc` asks for the key's passphrase, or fails with "No
+pinentry" in a script, and only the public key arrives. Why?
+---
+Interactively, gpg 2.4 asks the agent for the passphrase while importing a
+protected secret key. With no pinentry it gives up on the secret part.
+`gpg --batch --import secret.asc` imports it without asking, still
+encrypted with the same passphrase, which you then need to use it. Exporting
+a secret key always needs the passphrase.
+
+## import-trust (medium, react)
+You moved your own key to a new machine with `--import`. Why does gpg show
+its uid as `[unknown]`, and how do you fix it?
+---
+Imported keys get no owner trust, even your own secret key; only keys you
+generate locally get ultimate trust automatically. Set it:
+`gpg --edit-key FPR trust` (5 = ultimate), or in a script
+`echo FPR:6: | gpg --import-ownertrust` (6 = ultimate in that file). Copy
+all trust settings with `gpg --export-ownertrust`.
