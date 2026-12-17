@@ -8,7 +8,8 @@ cat /sys/module/firmware_class/parameters/path > out.txt    # NixOS: /nix/store/
   file at runtime (NixOS does it at boot).
 
 - Drivers ask for firmware files (WiFi, GPUs, Bluetooth) by name. The kernel looks
-  in this path first, then `/lib/firmware/updates/` and `/lib/firmware/`.
+  in this path first, then `/lib/firmware/updates/<kver>/`, `/lib/firmware/updates/`,
+  `/lib/firmware/<kver>/` and `/lib/firmware/`. The file holds one path, not a list.
 - Most come from the `linux-firmware` package (NixOS: `hardware.firmware`,
   `hardware.enableRedistributableFirmware`).
 
