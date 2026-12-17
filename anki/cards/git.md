@@ -140,7 +140,9 @@ What is a tree-ish?
 ---
 Anything that resolves to a tree: a tree id, any commit-ish (it means the
 commit's root tree), or `<rev>:<dir>` (a subdirectory). `git ls-tree`,
-`git archive` and `git restore --source` take one.
+`git archive` and `git restore --source` take one. It is always a whole tree:
+to pick some files of it, add a pathspec after `--`
+(`git restore -s v1 -- '*.py'`).
 
 ## peel
 What does "peeling" mean, and what is `X^{type}`?
@@ -609,3 +611,49 @@ How do you export a commit's files without `.git`?
 extension, or `--format=zip`). Timestamps come from the commit, so the
 archive is reproducible; `export-ignore` in `.gitattributes` leaves files
 out.
+
+## restore-where (medium)
+`git restore FILE`, `git restore -S FILE`, `git restore -SW FILE`: what does
+each write, and where does the content come from without `--source`?
+---
+- Plain (`-W`, `--worktree`): the working tree only, from the index.
+- `-S` (`--staged`): the index only, from `HEAD` (unstaging); the
+  working tree is untouched.
+- `-S -W`: both, from `HEAD`.
+- `-s REV` (`--source=REV`) replaces the default source with any commit,
+  tag or tree, for whichever of the two is written: `git restore -s
+  HEAD~3 app.py` brings back an old version in the working tree only.
+- A path that the source doesn't have is deleted (no-overlay mode).
+
+## restore-vs-checkout (medium, react)
+`git checkout REV -- PATH` vs `git restore --source=REV PATH`: why aren't
+they the same?
+---
+- checkout writes the index and the working tree; plain restore
+  writes only the working tree, so `git status` shows ` M` instead of
+  `M ` (staged). `git restore -s REV -SW PATH` writes both.
+- checkout is overlay mode: it adds and overwrites but never deletes, so
+  files under PATH that REV doesn't have stay. restore deletes them
+  (`--overlay` / `checkout --no-overlay` switch modes).
+- A path missing in REV: checkout fails ("pathspec did not match"),
+  restore deletes the file.
+
+## pathspec-magic (medium)
+Name the pathspec magic words and their short forms.
+---
+- `:(exclude)PATH`, short `:!PATH` or `:^PATH`: drop matches
+  (`git diff -- . ':!*.lock'`). With only excludes, git adds `.`.
+- `:(top)PATH`, short `:/PATH`: from the repository root, wherever you are.
+- `:(icase)`: case-insensitive. `:(literal)`: `*` and `?` are plain
+  characters. `:(glob)`: shell-style, `*` stops at `/` and `**/` spans
+  folders.
+- Combine with commas: `':(top,icase)src/*'`. Quote them all: the shell
+  would expand `*` and `!`.
+
+## rev-path-relative (hard, react)
+In `src/`, `git show HEAD:a.py` fails with "path 'src/a.py' exists, but not
+'a.py'". Why, when `git log -- a.py` works there?
+---
+`REV:path` is relative to the repository root; pathspecs (after `--`) are
+relative to the current folder. Write `HEAD:src/a.py`, or `HEAD:./a.py`
+(`./` makes it relative to the current folder).
