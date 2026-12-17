@@ -62,3 +62,38 @@ How do you run podman containers on NixOS?
 `virtualisation.oci-containers.containers.NAME = { image = ...; };`
 (services named `podman-NAME`), or Quadlet files. Images can come from
 `dockerTools`.
+
+## entrypoint-cmd (medium)
+An image's Entrypoint vs Cmd, and what `podman run IMAGE ARGS` changes?
+---
+The container runs Entrypoint + Cmd as one argv. Words after the image
+replace Cmd only; `--entrypoint PROG` replaces Entrypoint and also drops the
+image's Cmd (podman's `makeCommand`, like Docker), so the words after the
+image become PROG's arguments. No Entrypoint (most base images): the Cmd is
+the whole command, which is why `podman run IMAGE cat /msg` just works.
+`--entrypoint ''` clears it.
+
+## entrypoint-set (medium)
+How do you set an Entrypoint and Cmd, on the command line, in a
+Containerfile and with Nix?
+---
+- `podman run --entrypoint PROG IMAGE ARG...`; with arguments in it, a JSON
+  array: `--entrypoint '["cat", "-n"]'`. A plain string is one program
+  name, never split on spaces.
+- Containerfile, exec form: `ENTRYPOINT ["/bin/greet"]`, `CMD ["world"]`
+  (default arguments, replaced by run arguments).
+- `dockerTools.buildImage { config = { Entrypoint = [ "/bin/greet" ];
+  Cmd = [ "world" ]; }; }`.
+- Check: `podman image inspect IMG --format '{{.Config.Entrypoint}}
+  {{.Config.Cmd}}'`.
+
+## entrypoint-shell-form (medium, react)
+`ENTRYPOINT greet --loud` in a Containerfile: why are the arguments you give
+`podman run` ignored?
+---
+Shell form runs as `/bin/sh -c 'greet --loud'`, and Cmd or run arguments
+are appended after that string, where sh takes them as `$0`, `$1`... of
+the script, which never uses them. The Dockerfile reference says it plainly:
+shell-form ENTRYPOINT ignores CMD and run arguments. It also makes sh PID 1,
+so `podman stop`'s SIGTERM doesn't reach the program. Use the exec form,
+`ENTRYPOINT ["greet", "--loud"]`.
