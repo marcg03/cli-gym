@@ -72,3 +72,45 @@ and every `switch` (activation script `udevd`, or nixos-init).
 - Before that, in the initrd, the parameter is still empty: the firmware
   that initrd modules need is copied into the initrd's own `/lib/firmware`,
   a default path.
+
+## builtin (medium)
+Can firmware live inside the kernel image itself? Which wins, that or
+`/lib/firmware`?
+---
+Yes: `CONFIG_EXTRA_FIRMWARE` names files (from `CONFIG_EXTRA_FIRMWARE_DIR`,
+default `/lib/firmware`) that are copied into the kernel binary at build
+time. The loader checks these built-in blobs first, before any filesystem
+path. Distribution kernels usually leave it empty; it is for firmware needed
+before any filesystem or initrd is available.
+
+## in-tree (medium)
+Does the Linux source tree ship firmware?
+---
+Mostly no. The tree's old `firmware/` folder was deleted in Linux 4.14
+(2017); those files live in the separate `linux-firmware` repository, which
+distributions package. A few old drivers still carry firmware as C byte
+arrays in their source, typically where the firmware's own source is in the
+tree too (e.g. the `aic7xxx` SCSI sequencer, built from `aic7xxx.seq`).
+
+## device-flash (medium)
+Your SSD, the UEFI, the embedded controller and many USB devices run
+firmware. Does the kernel's firmware loader load it?
+---
+No: that firmware is stored in the device's own flash and runs without the
+host's help. The loader only handles devices whose firmware is lost at power
+off and must be uploaded by the driver each time. Updating flashed firmware
+is a separate job: `fwupd` (`fwupdmgr`), with files from the LVFS, or the
+vendor's tool.
+
+## microcode (hard)
+How does CPU microcode get loaded at boot, and does it survive a reboot?
+---
+Early: the kernel looks, before unpacking the initrd, for an uncompressed
+cpio at its start holding `kernel/x86/microcode/GenuineIntel.bin` (or
+`AuthenticAMD.bin`) and applies it to each CPU. It can also be built in with
+`CONFIG_EXTRA_FIRMWARE`. It is volatile: the CPU forgets it at every power
+cycle, so it is applied again on every boot.
+
+- NixOS: `hardware.cpu.intel.updateMicrocode` (or `amd`) prepends the
+  microcode image to the initrd (`boot.initrd.prepend`).
+- `dmesg | grep microcode` shows the revision in use.
