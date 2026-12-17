@@ -58,3 +58,37 @@ What are multiple outputs?
 (`$dev`...), so users take only what they need, for example headers
 only at build time. `pkg.dev`, `pkg^dev` on the command line, and
 `lib.getDev`/`getLib`/`getBin`.
+
+## fod-stale-hash (medium, react)
+You changed a fetcher's URL (or an image digest) but kept the old hash. The
+build succeeds instantly with the old content. Why?
+---
+A fixed-output path depends only on its name and declared hash, not on the
+URL or the fetch command: same name, same hash, same store path. That path
+is already valid, so Nix never runs the new fetch. Whenever the source
+changes, replace the hash with `lib.fakeHash` (or `""`), build, and copy the
+real hash from the "hash mismatch ... got:" error, or prefetch it.
+
+## fod-vs-ca (hard)
+Fixed-output derivation vs content-addressed derivation?
+---
+- Fixed-output: you state the output hash in advance (fetchers); the build
+  gets network, and Nix fails it if the result differs. Stable since
+  forever.
+- Content-addressed (experimental `ca-derivations`, `__contentAddressed =
+  true`): no hash given; Nix builds normally (no network), then names the
+  output by its actual content, so identical rebuilds share a path and
+  stop rebuild cascades.
+Both have content-based output paths; only FODs know the hash beforehand.
+
+## pull-image (medium)
+How do you get a Docker image as a Nix build result?
+---
+`dockerTools.pullImage { imageName = "nginx"; imageDigest =
+"sha256:..."; hash = "sha256-..."; finalImageTag = "1.27"; }`: a
+fixed-output derivation that runs `skopeo copy` and outputs a
+`docker-archive` tarball (`docker-image-nginx-1.27.tar`). Load it with
+`docker load` / `podman load -i`, or use it as `fromImage` of
+`dockerTools.buildImage`. The digest pins the manifest, the hash the
+tarball; `os`, `arch` choose the platform. `nix-prefetch-docker
+--image-name nginx --image-tag 1.27` prints all four attributes.
