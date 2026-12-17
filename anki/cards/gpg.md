@@ -69,3 +69,27 @@ generate locally get ultimate trust automatically. Set it:
 `gpg --edit-key FPR trust` (5 = ultimate), or in a script
 `echo FPR:6: | gpg --import-ownertrust` (6 = ultimate in that file). Copy
 all trust settings with `gpg --export-ownertrust`.
+
+## ownertrust-vs-validity (medium)
+gpg's owner trust vs validity?
+---
+- Owner trust: set by you (`gpg --edit-key FPR trust`): how far you trust
+  this person to check others' keys before signing them. unknown, never,
+  marginal, full, ultimate (your own keys, the anchors).
+- Validity: computed by gpg: is this key really this user ID? It comes from
+  signatures by keys you trust (one full or ultimate, or three marginal by
+  default). Shown in brackets on the uid line: `[  full  ]`, `[ unknown]`.
+- Both belong to the public key (by fingerprint, in `trustdb.gpg`); the
+  secret key has no trust of its own. `gpg --edit-key` shows `trust:` and
+  `validity:` side by side.
+
+## ownertrust-not-validity (medium, react)
+You set Bob's key to full owner trust, but gpg still warns "There is no
+indication that the signature belongs to the owner". Why?
+---
+Owner trust says nothing about whether the key is Bob's: validity
+stays unknown until a key you trust signs it. Check the fingerprint with
+Bob, then sign it: `gpg --quick-lsign-key FPR` (local, not exported), and
+it shows `[  full  ]`. Signing raises validity, never owner trust. The
+exception: ultimate owner trust makes a key a trust anchor, so it becomes
+valid by itself (meant only for your own keys).
