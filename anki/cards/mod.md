@@ -89,3 +89,19 @@ reloaded. The full list is `modules.builtin` next to the kernel's modules:
 `/run/booted-system/kernel-modules/lib/modules/$(uname -r)/` on NixOS.
 `modinfo` reads `modules.builtin.modinfo` there, so it works on built-ins
 too.
+
+## sources (medium)
+Four places tell you about kernel modules. Which question does each answer?
+---
+- `lsmod` (`/proc/modules`): which loadable modules are loaded now. Live,
+  from the kernel. No built-ins.
+- `/sys/module/`: loaded modules plus some built-ins (those with a visible
+  parameter, a version or a registered driver). Live. Never a module that
+  isn't loaded.
+- `modules.builtin`: every built-in module. A file written at kernel build
+  time.
+- the `.ko` files and `modules.dep`: which modules can be loaded, and what
+  each pulls in. On disk, next to `modules.builtin`.
+
+`modinfo` reads the disk side only: it prints the `.ko` path, or
+`(builtin)` for a built-in, but never says whether a module is loaded.
