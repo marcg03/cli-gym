@@ -103,7 +103,8 @@ Four places tell you about kernel modules. Which question does each answer?
 - the `.ko` files and `modules.dep`: which modules can be loaded, and what
   each pulls in. On disk, next to `modules.builtin`.
 
-`modinfo` reads the disk side only: it prints the `.ko` path, or
+`modinfo` reads the disk side only: it prints the `.ko` path (often
+compressed, `.ko.xz` or `.ko.zst`), or
 `(builtin)` for a built-in, but never says whether a module is loaded.
 
 ## intree (medium, react)
@@ -119,3 +120,18 @@ built-in's modinfo has no `intree` line at all. Built-in vs loadable is the
   `make M=`). Loading it taints the kernel with `O`.
 - Out-of-tree code is always loadable: building it into the image means
   adding it to the tree.
+
+## y-or-m (medium)
+What decides whether a piece of kernel code is built-in or a loadable
+module?
+---
+A choice made when the kernel is configured, per option: `=y` builds it into
+the image, `=m` makes a `.ko` file, `=n` leaves it out. Nothing about the
+code itself; the same driver can be either, and distributions choose
+differently. Core code (scheduler, memory, LSMs) only offers `y` or `n`.
+
+- Built-in: in memory from boot, can't be unloaded. A built-in driver with
+  no matching hardware just registers and idles.
+- Loadable: `modprobe` reads the `.ko` from a filesystem and hands it to the
+  kernel (`finit_module`); once loaded it lives in kernel memory, not in
+  any filesystem.

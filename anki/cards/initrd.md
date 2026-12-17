@@ -88,3 +88,17 @@ No: since 5.13 it unpacks in the background (`initramfs_async=1`, the
 default) while built-in drivers initialize, and waits for it only where it
 must, before something reads files from rootfs: a usermode helper such as
 `modprobe`, or `/init`.
+
+## root-modules (medium)
+The driver for the root disk (or the root filesystem) is a loadable module.
+Where does the kernel load it from, when the `.ko` sits on that disk?
+---
+It can't load it from there: loading a module needs a mounted filesystem to
+read the `.ko` from. So the root's storage and filesystem drivers must be
+built in, or be in the initrd, whose `/init` loads them and then mounts the
+real root.
+
+- NixOS: `boot.initrd.availableKernelModules` puts modules in the initrd,
+  loaded on demand (matching hardware appears, a filesystem is mounted); `boot.initrd.kernelModules` also
+  loads them unconditionally there. `nixos-generate-config` fills the first
+  from the detected hardware.
