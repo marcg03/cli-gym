@@ -1,0 +1,91 @@
+# Kernel modules
+
+## what
+What is a kernel module, and what kinds of code are modules?
+---
+A unit of kernel code, built either into the kernel image (built-in) or as a
+separate `.ko` file loaded at runtime (loadable). Kinds: device drivers,
+filesystems (`ext4`, `btrfs`), networking (`bridge`, `wireguard`,
+netfilter), crypto and compression, virtualization (`kvm`, `kvm_intel`),
+and infrastructure other code uses (`firmware_class`).
+
+## no-isolation (medium)
+A loadable module crashes. What happens, and why does the kernel care where
+modules come from?
+---
+A module runs in kernel space, in the kernel's own address space, with no
+isolation: a bug is an oops or panic of the whole kernel, and a malicious
+module owns the machine. Hence module signing (`CONFIG_MODULE_SIG`,
+`module.sig_enforce=1`) and taint flags (`O` out of tree, `E` unsigned),
+which bug reports check.
+
+## not-modules (hard)
+Which parts of the kernel can never be modules?
+---
+The core: the scheduler, memory management, and the security modules
+(SELinux, AppArmor, Landlock: "LSM" is not a loadable module, they are chosen
+at boot with `lsm=`). They must exist before any module could load. Custom
+scheduling policies come from BPF (`sched_ext`), not from modules.
+
+## kvm-dev (medium, react)
+`modprobe kvm` succeeds but there is no `/dev/kvm`. Why?
+---
+`/dev/kvm` is registered when the vendor module initializes: `kvm_intel` or
+`kvm_amd` calls into `kvm`, which then creates the device. `kvm` alone is
+the shared code. Load `kvm_intel`/`kvm_amd` (it pulls in `kvm`); if it
+fails, check that virtualization is enabled in the firmware setup.
+
+## sys-module (medium)
+What does `/sys/module` contain? Does every module have a directory there?
+---
+One directory per loaded loadable module, plus some built-in ones. A
+built-in module gets a directory only if it has a parameter visible in
+sysfs, a `MODULE_VERSION`, or a driver registered under its module name
+(e.g. most PCI drivers). Many built-ins have none. Core kernel parameters
+without a module prefix show up under `/sys/module/kernel/`.
+
+## builtin-param (medium)
+How do you set a parameter of a module built into the kernel, and when can
+you see or change it in `/sys/module/<mod>/parameters/`?
+---
+At boot, on the kernel command line: `<mod>.<param>=<value>` (e.g.
+`firmware_class.path=/opt/fw`). It shows in `parameters/` only if the driver
+declared it with a nonzero permission, and is writable at runtime only if
+that permission has a write bit. Permission 0: settable at boot, invisible
+in sysfs.
+
+- `modprobe` also reads `<mod>.<param>=` from `/proc/cmdline` for loadable
+  modules, so the same syntax works for both.
+
+## why-firmware-class (easy)
+`firmware_class` is built into the kernel, so why does
+`/sys/module/firmware_class/` exist?
+---
+Because it has a parameter, `path`, declared with permission 0644. At boot
+the kernel creates a `/sys/module/<mod>/parameters/` entry for every visible
+parameter of a built-in module, and with it the module's directory.
+
+## loadable-files (hard)
+Which files in `/sys/module/<mod>/` exist only for a loadable module?
+---
+- `refcnt`: users holding it (needs `CONFIG_MODULE_UNLOAD`)
+- `holders/`: modules that depend on it
+- `initstate`: `coming`, `live` or `going`
+- `coresize`, `initsize`: memory used
+- `taint`: taint flags it brought (e.g. `O` out of tree, `E` unsigned)
+- `sections/` (root only), `notes/`: ELF sections and their addresses
+- `srcversion`, `version`: only if the module carries them
+
+`parameters/`, `drivers/` and `version` can also exist for built-ins.
+
+## lsmod-builtin (medium, react)
+A feature works, but its module isn't in `lsmod`, and `modprobe -r` says
+"Module X is builtin". Where is the list of such modules?
+---
+`lsmod` reads `/proc/modules`, which lists loadable modules only. A built-in
+module is part of the kernel image: it can't be listed there, unloaded or
+reloaded. The full list is `modules.builtin` next to the kernel's modules:
+`/lib/modules/$(uname -r)/` on most distributions,
+`/run/booted-system/kernel-modules/lib/modules/$(uname -r)/` on NixOS.
+`modinfo` reads `modules.builtin.modinfo` there, so it works on built-ins
+too.
