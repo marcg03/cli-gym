@@ -93,3 +93,37 @@ Bob, then sign it: `gpg --quick-lsign-key FPR` (local, not exported), and
 it shows `[  full  ]`. Signing raises validity, never owner trust. The
 exception: ultimate owner trust makes a key a trust anchor, so it becomes
 valid by itself (meant only for your own keys).
+
+## trust-levels (medium)
+The owner trust levels of `gpg --edit-key FPR trust`, and what each does to
+other keys' validity?
+---
+- 1 don't know (`q` in `--with-colons`): counts for nothing.
+- 2 do NOT trust (`n`): their signatures are ignored.
+- 3 marginal (`m`): 3 marginal signers make a key valid
+  (`--marginals-needed`).
+- 4 full (`f`): 1 full signer is enough (`--completes-needed`).
+- 5 ultimate (`u`): the key itself is valid, and its signatures validate
+  others: a trust anchor, for your own keys.
+- Chains stop after `--max-cert-depth` steps (5 by default) from an
+  ultimate key. `gpg --check-trustdb` prints the counts it used.
+
+## trust-numbering (hard, react)
+`echo FPR:5: | gpg --import-ownertrust` should make a key ultimate, but it
+shows full. Why?
+---
+The ownertrust file numbers the levels differently from the `--edit-key`
+menu: file 2 = don't know, 3 = never, 4 = marginal, 5 = full, 6 = ultimate;
+menu 1..5 for the same. Use `FPR:6:` for ultimate; `gpg
+--export-ownertrust` shows the format.
+
+## ultimate-others (medium, react)
+Why not just give every imported key ultimate trust?
+---
+Ultimate makes a key valid by itself and makes every key it signs valid
+too: you'd accept a forged key as soon as any of those people (or someone
+who stole their key) signed it, and you'd skip checking their own key's
+fingerprint at all. For others, check the fingerprint, `gpg
+--quick-lsign-key FPR` (valid, local only), and give owner trust full or
+marginal only if you rely on their checks of other keys; otherwise leave it
+at don't know.
