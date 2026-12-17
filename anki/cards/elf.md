@@ -216,3 +216,12 @@ caller's stack pointer. With frame pointers (`rbp` chains) that's a linked
 list walk; without them (the default with optimization) it uses the CFI unwind
 tables in `.eh_frame`/`.debug_frame`. Broken tables or a smashed stack give
 `??` or garbage frames.
+
+## ei-data (medium)
+Where does an ELF file say its byte order?
+---
+In `e_ident[EI_DATA]`, the byte at offset 5 of the header: 1 = little-endian
+(ELFDATA2LSB, x86, most ARM), 2 = big-endian. `xxd -s 5 -l 1 FILE` or
+`readelf -h` ("Data: 2's complement, little endian"). Every multi-byte
+field after it is in that order. Offset 4 (EI_CLASS) is 1 for 32-bit, 2 for
+64-bit.
