@@ -113,3 +113,35 @@ Store paths computed from the output's content instead of its inputs, so
 a rebuild with identical output stops cascading rebuilds and needs no
 signatures for trust. Still experimental (`ca-derivations`), not used by
 nixpkgs by default.
+
+## addressing-modes (hard)
+Nix's three ways to name an output path?
+---
+- Input-addressed (default): hash of the derivation, i.e. the recipe and
+  all inputs. Known before building; any recipe change gives a new path.
+- Fixed-output: hash of the content, declared in advance (`outputHash`);
+  the build gets network and must match it. Fetchers.
+- Floating content-addressed (RFC 62, experimental `ca-derivations`,
+  `__contentAddressed = true`): built into a temporary path, then hashed,
+  self-references rewritten, and moved to a path named by the content.
+  Known only after the build.
+
+## early-cutoff (hard)
+What does "early cutoff" mean with content-addressed derivations?
+---
+If a changed recipe still produces the same bytes (a reworded comment, a
+build-only tool update), the output keeps its path, so dependents resolve
+to the same inputs and are not rebuilt; the rebuild cascade stops there.
+Input-addressed paths can't do this: every change ripples to everything
+downstream. Only works if the build is reproducible: timestamps or random
+ids in the output give a new path anyway.
+
+## realisations (hard)
+What is a realisation (build trace) in Nix?
+---
+For a CA derivation, the mapping `DRV^out -> /nix/store/<content path>`,
+known only after a build. Caches publish realisations, signed, since you
+must trust who claims recipe X gave content Y; the content path itself
+verifies against its data. `nix store build-trace info
+--extra-experimental-features ca-derivations INSTALLABLE` shows it (in 2.35
+`nix realisation info` is a deprecated alias).
