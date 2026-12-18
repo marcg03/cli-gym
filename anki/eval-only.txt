@@ -52,7 +52,6 @@ fs-03
 fs-04
 fs-05
 fw-01
-fw-02
 hang-01
 imp-02
 kern-01
