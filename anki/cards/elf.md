@@ -35,6 +35,23 @@ What does a `LOAD` program header say?
 zero-filled (`.bss`). Converting an address to a file offset:
 `address - p_vaddr + p_offset` of the segment that holds it.
 
+## bss (medium)
+What is `.bss`?
+---
+Globals and statics with no initializer or initialized to zero. They take no
+bytes in the file, only memory: the RW `LOAD` segment has `p_memsz` larger
+than `p_filesz`, and the gap is mapped zero-filled when loaded (by the
+kernel's ELF loader for the program, by `ld.so` for libraries). `size` shows
+it in its bss column; `ls -l` doesn't count it.
+
+## bss-vs-data (medium, react)
+`static char a[1<<20];` becomes `static char a[1<<20] = {1};`. What happens
+to the binary?
+---
+It grows by 1 MiB (16 KB to about 1 MiB): a non-zero initializer moves the
+array from `.bss` to `.data`, whose bytes must be stored in the file. `= {0}`
+stays in `.bss` (gcc's default).
+
 ## pt-interp
 What is the interpreter of an ELF program?
 ---

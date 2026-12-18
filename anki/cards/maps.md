@@ -33,6 +33,23 @@ RSS and VSZ are KiB (as are `Vm*` lines in `/proc/PID/status`). SZ and
 `statm` are pages: with 4 KiB pages (`getconf PAGESIZE`), 1186 x 4 = 4744 =
 VSZ and 906 x 4 = 3624 = RSS. Never bytes.
 
+## rss-vs-bss (medium)
+RSS vs bss?
+---
+Unrelated despite the names. RSS (resident set size) is a measurement of a
+running process: its pages in RAM now, counted by the kernel (`VmRSS`, ps,
+top). bss is a section of an ELF file: zero-initialized globals, with a size
+(`size`) but no bytes on disk. A bss array counts in VSZ at once, in RSS only
+when touched.
+
+## bss-rss (medium, react)
+A program has a 512 MiB `static char big[512<<20];`. What do VSZ and RSS
+show at start, and after it writes 128 MiB of it?
+---
+At start VSZ is about 515 MiB but RSS only about 1.8 MiB: the bss is mapped
+zero-filled, and the kernel gives it RAM page by page on first write (page
+fault). After writing 128 MiB, RSS is about 130 MiB.
+
 ## rss-parts (medium)
 What three parts make up VmRSS in `/proc/PID/status`?
 ---
