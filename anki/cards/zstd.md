@@ -8,6 +8,20 @@ both speed and ratio, `.zst` files. Kernel modules (`.ko.zst`), initrds,
 journald files, btrfs and squashfs compression, Nix binary caches and
 Arch packages use it.
 
+## dc
+What do `-d` and `-c` do in `zstd -dc file.zst`?
+---
+`-d` decompresses, `-c` writes the result to stdout instead of a file next to
+the input (`file`). Together they print the original content, like
+`zstdcat` or `zcat`; nothing is counted.
+
+## bytes-line (react)
+`zstd -d file.zst` prints `file.zst : 3 bytes`. Is that the content?
+---
+No: it is zstd's progress report on stderr, the size it wrote. The content
+went to `file`. It only shows on a terminal; `-q` silences it. With `-c`
+the content goes to stdout and no report is printed.
+
 ## keeps-source
 `zstd file` and `gzip file`: what happens to `file`?
 ---
