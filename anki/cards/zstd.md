@@ -28,6 +28,15 @@ the content goes to stdout and no report is printed.
 zstd keeps it and writes `file.zst` beside it; gzip (and xz, bzip2) replace
 it. `zstd --rm` deletes the source, `gzip -k` keeps it.
 
+## test (medium)
+What does `zstd -t file.zst` do, and what about `zstd -ct`?
+---
+Test: decode the whole file, check the stored checksum, discard the output.
+Exit 0 if intact, 1 if damaged ("Data corruption detected", "premature
+end"). `-t` wins over `-c`, so nothing reaches stdout; the line
+`file.zst : N bytes` on stderr is the decompressed size. `zstd -l` only
+reads headers and misses damage inside.
+
 ## levels (medium)
 What are zstd's compression levels?
 ---
