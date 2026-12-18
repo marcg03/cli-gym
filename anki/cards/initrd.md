@@ -102,3 +102,11 @@ real root.
   loaded on demand (matching hardware appears, a filesystem is mounted); `boot.initrd.kernelModules` also
   loads them unconditionally there. `nixos-generate-config` fills the first
   from the detected hardware.
+
+## where (medium)
+Where is the initrd of the running kernel on Fedora, Debian, Arch and NixOS?
+---
+Fedora/RHEL `/boot/initramfs-$(uname -r).img`, Debian/Ubuntu
+`/boot/initrd.img-$(uname -r)`, Arch `/boot/initramfs-linux.img` (per kernel
+package). NixOS: in the store, linked from `/run/booted-system/initrd`
+(`/run/current-system/initrd` after a rebuild may not be booted yet).
