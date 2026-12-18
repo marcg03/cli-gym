@@ -4,6 +4,10 @@
 zstd -dc < /run/booted-system/initrd | cpio -t 2>/dev/null | grep -c '\.ko' > out.txt
 ```
 
+- NixOS keeps the initrd in the store, not under a fixed `/boot` name:
+  `/run/booted-system` links to the system that booted, and its `initrd` to the
+  image. `/run/current-system/initrd` can be newer, after a rebuild without a
+  reboot. Other distros keep it in `/boot`, named after `uname -r`.
 - `file -L /run/booted-system/initrd` tells the compression first (here
   "Zstandard compressed data"); drop `-c` from the grep to see the module paths.
 - The initrd is a compressed cpio archive: a small root filesystem the kernel
@@ -15,4 +19,4 @@ zstd -dc < /run/booted-system/initrd | cpio -t 2>/dev/null | grep -c '\.ko' > ou
 - Other distros: `lsinitrd` (dracut), `lsinitramfs` (Debian), `lsinitcpio` (Arch).
   A missing storage driver in it means "cannot find root device" at boot.
 
-**Remember:** initrd = compressed cpio: decompress, `cpio -t`.
+**Remember:** NixOS: `/run/booted-system/initrd`, a compressed cpio: decompress, `cpio -t`.
