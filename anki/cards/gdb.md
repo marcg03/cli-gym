@@ -18,6 +18,36 @@ target, the target not dumpable-restricted (setuid, `prctl(PR_SET_DUMPABLE,
 LSMs may restrict further. The same check guards `/proc/PID/mem` and
 `process_vm_readv`.
 
+## strace-how (medium)
+How does strace see a program's system calls, and what does it cost?
+---
+strace is a userspace program on top of the kernel's `ptrace`: it starts the
+program as its tracee (or attaches with `-p`), then resumes it with
+`PTRACE_SYSCALL`, so the kernel stops it at every system call entry and exit.
+At each stop strace reads the registers (`PTRACE_GET_SYSCALL_INFO`) and the
+memory the arguments point to. Two context switches per call: a program making
+many small calls can run hundreds of times slower. `--seccomp-bpf` makes the
+kernel stop only on the traced calls (not with `-p`).
+
+## one-tracer (medium, react)
+`strace -p PID` fails with `Operation not permitted`, even as root.
+---
+Something already traces it: a process has only one tracer, and the kernel
+refuses a second attach with `EPERM`, capabilities or not. `TracerPid` in
+`/proc/PID/status` names it (0 = none); strace prints `already being traced by
+pid N`. So strace and gdb can't both attach, and a hung debugger blocks the
+next one.
+
+## setuid-traced (medium, react)
+As a normal user, a setuid-root program works, but under `strace` it fails as
+if it had no privileges. Why?
+---
+The kernel won't give a traced process more privilege at `exec` unless the
+tracer could have attached to the result (`CAP_SYS_PTRACE`): the setuid and
+setgid bits and file capabilities are ignored, and the program runs with your
+own ids. Otherwise any user could trace, then hijack, a root process. As root,
+`strace -u USER prog` runs it as USER with the setuid bit honoured.
+
 ## yama (medium, react)
 `gdb -p PID`: `ptrace: Operation not permitted`, on your own process?
 ---
