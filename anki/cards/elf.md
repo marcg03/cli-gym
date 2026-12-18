@@ -41,7 +41,8 @@ What is `.bss`?
 Globals and statics with no initializer or initialized to zero. They take no
 bytes in the file, only memory: the RW `LOAD` segment has `p_memsz` larger
 than `p_filesz`, and the gap is mapped zero-filled when loaded (by the
-kernel's ELF loader for the program, by `ld.so` for libraries). `size` shows
+kernel's ELF loader for the program, by `ld.so` for libraries). That memory
+is demand-paged: it takes RAM only page by page, on first write. `size` shows
 it in its bss column; `ls -l` doesn't count it.
 
 ## bss-vs-data (medium, react)

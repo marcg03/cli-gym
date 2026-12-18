@@ -43,12 +43,24 @@ top). bss is a section of an ELF file: zero-initialized globals, with a size
 when touched.
 
 ## bss-rss (medium, react)
-A program has a 512 MiB `static char big[512<<20];`. What do VSZ and RSS
-show at start, and after it writes 128 MiB of it?
+A program has a 256 MiB `static char big[256<<20];`. What is its RSS at
+start, after reading one byte per page, and after writing one byte per page?
 ---
-At start VSZ is about 515 MiB but RSS only about 1.8 MiB: the bss is mapped
-zero-filled, and the kernel gives it RAM page by page on first write (page
-fault). After writing 128 MiB, RSS is about 130 MiB.
+About 1.8 MiB, still 1.8 MiB, then about 258 MiB. The bss is demand-paged
+anonymous memory, never in RAM up front. A read fault maps the kernel's
+shared zero page (no new RAM); the first write to a page copies it (COW) into
+a fresh frame, which RSS then counts. Kernel, not libc.
+
+## bss-overcommit (hard, react)
+On a 16 GiB machine without swap, three copies of a program with a 12 GiB
+bss run at once, but one with a 20 GiB bss dies with SIGSEGV before `main`.
+Why?
+---
+Overcommit: the bss only reserves address space, so 36 GiB of bss fits. In
+the default heuristic mode (`vm.overcommit_memory = 0`) the kernel refuses a
+single mapping bigger than RAM + swap: `execve` fails with ENOMEM past the
+point of no return, so the process gets SIGSEGV (strace shows it). With mode
+1 (always overcommit) the 20 GiB one runs.
 
 ## rss-parts (medium)
 What three parts make up VmRSS in `/proc/PID/status`?
