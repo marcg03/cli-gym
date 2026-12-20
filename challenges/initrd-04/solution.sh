@@ -1,1 +1,1 @@
-zstd -dc < "/boot/initramfs-$(uname -r).img" | cpio -t 2>/dev/null | grep -c '\.ko' > out.txt
+lsinitrd "/boot/initramfs-$(uname -r).img" 2>/dev/null | grep -c '\.ko' > out.txt

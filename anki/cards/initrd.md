@@ -110,3 +110,12 @@ Fedora/RHEL `/boot/initramfs-$(uname -r).img`, Debian/Ubuntu
 `/boot/initrd.img-$(uname -r)`, Arch `/boot/initramfs-linux.img` (per kernel
 package). NixOS: in the store, linked from `/run/booted-system/initrd`
 (`/run/current-system/initrd` after a rebuild may not be booted yet).
+
+## microcode-only (medium, react)
+`file` says the initrd is an "ASCII cpio archive" and `cpio -t` lists only
+`kernel/x86/microcode/GenuineIntel.bin`. Where are the modules?
+---
+In a second, compressed cpio archive after it in the same file. The early
+microcode archive comes first and uncompressed so the CPU is patched before
+anything else; `cpio` stops at its end. `lsinitrd` or `3cpio -t` list every
+archive; `3cpio -e` shows where each starts.

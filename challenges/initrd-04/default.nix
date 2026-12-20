@@ -35,19 +35,25 @@
           echo $m > $root/usr/lib/modules/${name}/kernel/$m.ko.xz
         done
         find $root -exec touch -h -d @0 {} +
-        (cd $root && find . | sort | cpio -o -H newc --quiet --reproducible | zstd -q -19) \
+        # Early archive first, uncompressed: CPU microcode, as dracut makes it.
+        (cd $TMPDIR/early && find . | sort | cpio -o -H newc --quiet --reproducible) \
           > $out/initramfs-${name}.img
+        (cd $root && find . | sort | cpio -o -H newc --quiet --reproducible | zstd -q -19) \
+          >> $out/initramfs-${name}.img
         echo vmlinuz > $out/vmlinuz-${name}
       '';
       boot = pkgs.runCommand "fedora-boot" { nativeBuildInputs = [ pkgs.cpio pkgs.zstd ]; } ''
         mkdir $out
+        mkdir -p $TMPDIR/early/kernel/x86/microcode
+        printf 'microcode %04d\n' $(seq 2000) > $TMPDIR/early/kernel/x86/microcode/GenuineIntel.bin
+        find $TMPDIR/early -exec touch -h -d @0 {} +
         ${image "6.17.9-300.fc43.x86_64" 21}
         ${image running 23}
         ${image "6.19.3-200.fc43.x86_64" 25}
         ${image "0-rescue-4f2a9c1e7b3d4e5f8a6b0c2d1e9f7a3b" 40}
       '';
     in {
-      environment.systemPackages = with pkgs; [ cpio zstd dracut ];
+      environment.systemPackages = with pkgs; [ cpio zstd dracut _3cpio ];
       systemd.services.gym-files = {
         wantedBy = [ "multi-user.target" ];
         after = [ "gym-setup.service" ];

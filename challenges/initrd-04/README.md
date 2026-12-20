@@ -1,7 +1,7 @@
 # Answer: Find the running kernel's initrd
 
 ```sh
-zstd -dc < "/boot/initramfs-$(uname -r).img" | cpio -t 2>/dev/null | grep -c '\.ko' > out.txt
+lsinitrd "/boot/initramfs-$(uname -r).img" | grep -c '\.ko' > out.txt
 ```
 
 - Distros keep one initrd per installed kernel in `/boot`, named after the
@@ -11,9 +11,9 @@ zstd -dc < "/boot/initramfs-$(uname -r).img" | cpio -t 2>/dev/null | grep -c '\.
 - Names: Fedora and RHEL `/boot/initramfs-$(uname -r).img`, Debian and Ubuntu
   `/boot/initrd.img-$(uname -r)` (`/boot/initrd.img` links to the newest), Arch
   `/boot/initramfs-linux.img` (one per kernel package, not version).
-- `lsinitrd` (dracut, installed here) lists the running kernel's image when
-  given no file, and also handles the uncompressed microcode archive real
-  Fedora images start with.
+- `lsinitrd` (dracut) lists the running kernel's image when given no file.
+  It also walks past the uncompressed microcode archive at the front, where
+  `cpio -t` stops; `3cpio -t` does the same.
 - NixOS has no such `/boot` names: the booted initrd is in the store, linked
   from `/run/booted-system/initrd`.
 

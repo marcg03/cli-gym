@@ -1,7 +1,7 @@
 # Answer: Find what the kernel runs first
 
 ```sh
-zstd -dc < /run/booted-system/initrd | cpio -tv 2>/dev/null | grep 'init -> '
+lsinitrd /run/booted-system/initrd | grep ' init -> '
 basename TARGET > out.txt
 ```
 
@@ -15,4 +15,7 @@ basename TARGET > out.txt
 - With no `/init`, the kernel mounts `root=` itself and tries `init=`, then
   `/sbin/init`, `/etc/init`, `/bin/init`, `/bin/sh`.
 
-**Remember:** `cpio -tv` on the initrd: `init -> ...` is PID 1's first program.
+- `cpio -tv` alone shows only the early microcode archive at the front of
+  the file; `lsinitrd` and `3cpio -tv` list every archive.
+
+**Remember:** list the initrd (`lsinitrd`): `init -> ...` is PID 1's first program.

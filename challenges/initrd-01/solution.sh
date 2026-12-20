@@ -1,1 +1,1 @@
-zstd -dc < /run/booted-system/initrd | cpio -t 2>/dev/null | grep -c '\.ko' > out.txt
+lsinitrd /run/booted-system/initrd 2>/dev/null | grep -c '\.ko' > out.txt
