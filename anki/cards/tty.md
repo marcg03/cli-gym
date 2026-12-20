@@ -161,6 +161,27 @@ The shared core and line discipline (echo, line editing, Ctrl-C to SIGINT)
 are the same for all, so `stty` works on each. All of it is kernel side,
 except the program holding a pty's master.
 
+## usb-serial (medium)
+What is a `ttyUSB` device, and what happens when you set its baud rate?
+---
+A UART reached over USB: an adapter chip (FTDI, CP210x, CH340, PL2303) with
+USB on one side and a real UART on the other (TX, RX, GND pins to a board's
+debug header). A driver for that vendor's own protocol (`ftdi_sio`, `cp210x`,
+`ch341`, `pl2303`) presents it as `ttyUSB0`. `stty` or `screen` set speed
+through the tty layer; the driver turns it into a vendor USB control request
+and the chip reprograms its UART. All kernel side.
+
+## acm-baud (medium, react)
+On a `ttyACM0` board, every baud rate gives the same clean output. On a
+`ttyUSB0` adapter, the wrong one gives garbage. Why?
+---
+`ttyACM` is the standard USB modem class (CDC-ACM), one generic driver,
+`cdc_acm`. It sends the line settings as a standard `SET_LINE_CODING`
+request, but a microcontroller with native USB has no UART on that link and
+ignores them. A `ttyUSB` chip drives a real UART, so both ends must agree.
+Some ACM devices are themselves USB-to-UART bridges (an Arduino Uno's USB
+chip, debug probes); there the baud rate matters again.
+
 ## ptmx
 How is a pseudo-terminal created?
 ---
