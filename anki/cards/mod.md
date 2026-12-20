@@ -157,6 +157,26 @@ build turns `-` into `_` (`hid_generic`). Strip the path and `.ko`, change
 - `modprobe` accepts either spelling (`modprobe hid-generic` works), which
   hides the difference until you compare raw lists.
 
+## modinfo-loaded (medium, react)
+`modinfo foo` succeeds and prints details. Is `foo` loaded?
+---
+Not necessarily. `modinfo` is userspace and only reads files: the `.ko` on
+disk, or `modules.builtin.modinfo` for a built-in. Success means installed
+for this kernel version, not loaded.
+
+- `filename: (builtin)`: built in, so always active.
+- A `.ko` path: ask the kernel. `lsmod` (`/proc/modules`) or
+  `/sys/module/foo/initstate` (`live`) say whether it is loaded now.
+
+It doesn't find everything either. By name it only searches
+`/lib/modules/$(uname -r)/` (another version with `-k`), through the
+`modules.dep` and builtin index files that `depmod` writes:
+
+- A `.ko` loaded with `insmod /some/path/foo.ko` is live but `modinfo foo`
+  says "not found"; `modinfo /some/path/foo.ko` reads the file directly.
+- Core code that is never a module (`printk`, `workqueue`) is always there,
+  yet `modinfo printk` fails: it's not in `modules.builtin.modinfo`.
+
 ## intree (medium, react)
 `modinfo` shows `intree: Y`. Does that mean the module is built into the
 kernel?
