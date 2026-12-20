@@ -131,9 +131,11 @@ Fails with ENXIO for a process with no controlling terminal.
 ## dev-console (medium)
 What is `/dev/console`?
 ---
-Where the kernel sends its messages and early boot programs write: the last
-device named with `console=` on the kernel command line (`tty0`, `ttyS0`), or
-the first virtual console by default. `/proc/consoles` lists them.
+The device userspace opens to reach the kernel's preferred console: early boot
+programs, init and systemd's boot status write there. It is the last device
+named with `console=` on the kernel command line (`tty0`, `ttyS0`), or the
+VT console by default. Kernel messages themselves go to every enabled console,
+not only this one; `/proc/consoles` lists them (`C` marks `/dev/console`).
 
 ## serial
 What are `/dev/ttyS0`, `/dev/ttyUSB0` and `/dev/ttyACM0`?
@@ -141,6 +143,23 @@ What are `/dev/ttyS0`, `/dev/ttyUSB0` and `/dev/ttyACM0`?
 Serial ports: a built-in UART, a USB serial adapter and a USB modem-class device
 (many microcontroller boards). Each is a tty with a line discipline, so `stty
 -F /dev/ttyS0 115200` sets its speed.
+
+## backends (medium)
+Are all ttys backed by a UART? What drives each kind?
+---
+No. One tty core, several drivers behind it:
+
+- `ttyS0`: a UART (on x86 the `8250` driver, also what qemu emulates).
+- `ttyUSB0`: a USB-to-serial chip (FTDI, CP210x, CH340) with its own UART,
+  driven by `usbserial` drivers.
+- `ttyACM0`: the `cdc_acm` driver, USB's modem class; a microcontroller with
+  native USB often has no UART on that link at all.
+- `tty1`..`tty63`: the kernel's VT code, keyboard in, framebuffer out.
+- `/dev/pts/N`: the pty driver, the other end held by a userspace program.
+
+The shared core and line discipline (echo, line editing, Ctrl-C to SIGINT)
+are the same for all, so `stty` works on each. All of it is kernel side,
+except the program holding a pty's master.
 
 ## ptmx
 How is a pseudo-terminal created?

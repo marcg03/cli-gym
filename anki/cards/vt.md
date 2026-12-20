@@ -33,6 +33,43 @@ Where kernel messages (printk) go: `console=tty0` for the current VT,
 command line. `/dev/console` is the last one named. `dmesg -n` sets which
 levels reach it.
 
+## default-console (medium)
+With no `console=` on the kernel command line, where do kernel messages go?
+---
+To the first device found that can be a console: a graphics card first (the
+VT console, `tty0`, on the framebuffer), then a serial port. So a laptop shows
+them on its text VTs, and a machine or VM with no graphics falls back to
+`ttyS0`. The gym's VMs don't rely on this: microvm.nix's qemu runner passes
+`console=ttyS0`, and qemu wires that port to the terminal you ran it from.
+
+## proc-consoles (medium)
+How do you see which kernel consoles are active, and which one is
+`/dev/console`?
+---
+`cat /proc/consoles`: one line per registered console (`tty0`, `ttyS0`,
+`netcon0`), with flags in parentheses. `E` enabled, `C` preferred: that one
+is `/dev/console`, `p` used for the printk buffer. Normally the last
+`console=` given is the preferred one.
+
+## console-type-twice (hard, react)
+The command line has `console=ttyS1 console=tty0 console=tty1`. Messages show
+on `tty0` and `ttyS1`, not `tty1`, and `/dev/console` is `tty0`. Why?
+---
+When one device type is named twice, the kernel uses only the first of that
+type, and `/dev/console` becomes the first registered device, not the last
+named; graphics consoles register before serial ones. The last `console=tty1`
+still matters to systemd, which starts its login console there.
+
+## pty-no-printk (medium, react)
+A driver logs an error at level 0 (emerg). Does it appear in your terminal
+emulator, tmux pane or ssh session?
+---
+No. Those are pseudo-terminals run by userspace programs, never kernel
+consoles, so printk doesn't write to them at any level. You see the message
+only by reading the log: `dmesg`, `journalctl -k`. Broadcasts that do reach
+ptys are userspace `wall`: journald walls emerg messages logged by programs
+(`ForwardToWall=yes`), but not the ones it copies from the kernel.
+
 ## getty
 What puts a login prompt on a virtual terminal?
 ---
