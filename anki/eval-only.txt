@@ -63,7 +63,6 @@ log-02
 log-03
 logind-01
 logind-02
-lsblk-01
 lsblk-02
 lsblk-03
 ltrace-02
