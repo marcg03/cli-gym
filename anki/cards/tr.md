@@ -35,6 +35,21 @@ GNU tr works on bytes, not characters: `é` is two bytes in UTF-8, set 2 is
 padded to two `e`s, and each byte becomes an `e`. Use `sed 's/é/e/g'` for
 multibyte text.
 
+## class-brackets (react)
+Why does `tr -d '[[:digit:]]'` also delete `[` and `]`?
+---
+tr's sets are character lists, not regexes, and a class is written
+`[:digit:]` with single brackets. The extra brackets are added to the list
+as plain characters. grep, sed and awk are the reverse: `[[:digit:]]`.
+
+## classes-are-bytes (hard, react)
+Why does `tr '[:lower:]' '[:upper:]'` turn `école` into `éCOLE`?
+---
+GNU tr works on single bytes, and its classes only know ASCII; `é` is two
+bytes in UTF-8 and matches no class. `tr -cd '[:print:]\n'` deletes every
+non-ASCII letter for the same reason. Use `sed 's/.*/\U&/'` or `awk
+'{ print toupper($0) }'` (gawk) for UTF-8 text.
+
 ## crlf (react)
 How do you strip Windows line endings?
 ---

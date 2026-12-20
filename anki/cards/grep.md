@@ -47,7 +47,59 @@ What are POSIX bracket classes, and why prefer them to `[a-z]`?
 `[[:digit:]]`, `[[:alpha:]]`, `[[:alnum:]]`, `[[:upper:]]`, `[[:lower:]]`,
 `[[:space:]]`, `[[:blank:]]` (space and tab), `[[:punct:]]`, `[[:xdigit:]]`.
 They go inside brackets (`[[:digit:]]`, not `[:digit:]`). Ranges like `[a-z]`
-depend on the locale's collation; classes mean the same everywhere.
+follow the locale's character order; classes ask the locale what is a letter,
+digit or space, so `[[:lower:]]` finds `é` in a UTF-8 locale and `[a-z]`
+doesn't.
+
+## space-vs-blank
+`[[:space:]]` vs `[[:blank:]]`?
+---
+- `[[:blank:]]`: space and tab, the characters that separate words on a line.
+- `[[:space:]]`: those plus newline, `\r`, vertical tab and form feed.
+
+Line tools (grep, sed) never see the newline, so the difference shows up as
+`\r` (CRLF files) in grep and sed, and as the newline in tr.
+
+## print-graph-cntrl (medium)
+`[[:print:]]`, `[[:graph:]]` and `[[:cntrl:]]`?
+---
+- `[[:cntrl:]]`: control characters, ASCII 0-31 and 127. Tab, newline, `\r`
+  and escape are all in it.
+- `[[:graph:]]`: visible characters (no space).
+- `[[:print:]]`: `[[:graph:]]` plus space.
+
+`[^[:print:]]` finds lines holding anything invisible except spaces.
+
+## punct-alnum-xdigit
+`[[:punct:]]`, `[[:alnum:]]`, `[[:xdigit:]]`?
+---
+- `[[:alnum:]]`: letters and digits, `[[:alpha:]]` + `[[:digit:]]`.
+- `[[:punct:]]`: visible characters that are neither, in ASCII
+  ``!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~``. `_` is in it; space is not.
+- `[[:xdigit:]]`: `0-9a-fA-F`.
+
+## negated-class (medium)
+How do you say "not a digit" and "a letter, `_` or `-`" with classes?
+---
+Classes are items inside a bracket expression, so they combine and negate
+like any item: `[^[:digit:]]`, `[[:alpha:]_-]`. In a bracket, `]` is literal
+only first (`[]x]`, `[^]x]`), `-` only first or last, `^` anywhere but first.
+
+## class-without-brackets (react)
+What does `grep '[:space:]'` do?
+---
+GNU grep and sed stop with "character class syntax is [[:space:]], not
+[:space:]". POSIX reads it as a bracket listing `: s p a c e`, and that is
+what gawk silently does: `gsub(/[:digit:]/, "")` deletes letters. The class
+needs its own brackets inside the bracket: `[[:space:]]`.
+
+## shorthand-escapes (medium)
+Do `\s`, `\w` and `\d` work in plain grep?
+---
+`\s` (`[[:space:]]`), `\S`, `\w` (`[_[:alnum:]]`) and `\W` are GNU extensions
+that grep, sed and gawk accept. `\d` is not one: grep matches the letter
+`d` (newer versions also warn about the stray `\`). POSIX scripts use the
+classes.
 
 ## word-boundaries (medium)
 `-w` vs `\b` vs `\<` `\>`?

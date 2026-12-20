@@ -73,3 +73,13 @@ Ignore case in each tool?
 `grep -i`, `rg -i` (and `-S` smart case), `fd -i` (smart case by default),
 `find -iname`, `sed 's/a/b/I'`, awk `tolower($0) ~ /re/` or `IGNORECASE=1`
 (gawk), `shopt -s nocasematch` for `[[ ]]` and `case`, `less -i`, vim `\c`.
+
+## posix-classes (hard, react)
+Where does `[[:alpha:]]` work, and what does it match?
+---
+- grep, sed, gawk, bash globs and `[[ ]]`, `case`, `find -name`, jq: the
+  locale's letters (`é` too in UTF-8).
+- rg: ASCII letters only; `\w` and `\p{L}` are Unicode there.
+- tr: written `[:alpha:]`, ASCII bytes only.
+- Python `re`: not supported. `[[:alpha:]]` is the set `[:alph` followed by
+  `]`, with a FutureWarning "Possible nested set".
