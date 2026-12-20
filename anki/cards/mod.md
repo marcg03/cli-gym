@@ -98,7 +98,8 @@ Four places tell you about kernel modules. Which question does each answer?
 - `/sys/module/`: loaded modules plus some built-ins (those with a visible
   parameter, a version or a registered driver). Live. Never a module that
   isn't loaded.
-- `modules.builtin`: every built-in module. A file written at kernel build
+- `modules.builtin`: every built-in module, meaning built-in code that
+  could have been a `.ko` (not core code). A file written at kernel build
   time (`modules.builtin.modinfo` beside it holds their modinfo). The
   running kernel has no complete list; `/proc/config.gz` shows `=y` options,
   not module names.
@@ -108,6 +109,53 @@ Four places tell you about kernel modules. Which question does each answer?
 `modinfo` reads the disk side only: it prints the `.ko` path (often
 compressed, `.ko.xz` or `.ko.zst`), or
 `(builtin)` for a built-in, but never says whether a module is loaded.
+
+## builtin-list (hard)
+What exactly ends up in `modules.builtin`, and who writes it?
+---
+The kernel build, from the `.modinfo` section of `vmlinux`. `MODULE_LICENSE()`
+in code compiled into the image also records `file=<path>`, and the build
+turns each one into a line `kernel/<path>.ko`. So it lists every built-in
+source that declares itself a module: in practice drivers and features whose
+option is tristate and was set to `=y`.
+
+- Not listed: core code that can only be built in (`printk`, `workqueue`,
+  `rcupdate`): it has no `MODULE_LICENSE`, even when it has parameters.
+- Not listed: loadable modules, built or loaded. Those are `modules.order`
+  and the `.ko` files.
+- It never changes while the kernel runs: a file on disk, read by `modprobe`
+  and `modinfo` (userspace).
+
+## sysmod-vs-builtin (hard)
+Is `/sys/module` a subset or a superset of the `modules.builtin` list?
+---
+Neither; they overlap. Both sides are kernel, but one is live and one is a
+build-time file.
+
+- Only in `/sys/module`: loaded `.ko` modules, and core code with a visible
+  parameter (`printk`, `kernel`, `rcupdate`, `workqueue`), which is never a
+  module.
+- Only in `modules.builtin`: built-in modules with no visible parameter
+  (permission 0 doesn't count), no `MODULE_VERSION` and no driver registered
+  under the module's name. The kernel makes no directory for them.
+- In both: built-in modules that have one of those three, e.g.
+  `firmware_class` (parameter `path`).
+
+To tell a loadable module's directory from a built-in's: only a loadable one
+has `initstate`.
+
+## builtin-names (medium, react)
+You compare `modules.builtin` with `ls /sys/module` and get mismatches for
+names you know are in both. Why?
+---
+Different spellings of the same module. `modules.builtin` keeps the build
+path and file name, dashes included (`kernel/drivers/hid/hid-generic.ko`);
+`/sys/module`, `lsmod` and parameter names use the module name, where the
+build turns `-` into `_` (`hid_generic`). Strip the path and `.ko`, change
+`-` to `_`, then compare.
+
+- `modprobe` accepts either spelling (`modprobe hid-generic` works), which
+  hides the difference until you compare raw lists.
 
 ## intree (medium, react)
 `modinfo` shows `intree: Y`. Does that mean the module is built into the
