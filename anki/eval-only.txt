@@ -425,4 +425,3 @@ mod-14
 podman-16
 initrd-04
 exec-04
-initrd-01
