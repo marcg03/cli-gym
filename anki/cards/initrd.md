@@ -119,3 +119,14 @@ In a second, compressed cpio archive after it in the same file. The early
 microcode archive comes first and uncompressed so the CPU is patched before
 anything else; `cpio` stops at its end. `lsinitrd` or `3cpio -t` list every
 archive; `3cpio -e` shows where each starts.
+
+## lsinitrd-lib-modules (medium)
+On NixOS, `lsinitrd FILE` prints `cd: /lib/modules: No such file or
+directory` before the listing. Is the listing wrong?
+---
+No, it is harmless userspace noise. lsinitrd first guesses a kernel version
+(`uname -r` if `systemd-detect-virt` is found, else the newest dir in
+`/lib/modules`), used only to find an image when none is given. The NixOS
+wrapper sets a PATH without systemd, and NixOS has no `/lib/modules`
+(modules are under `/run/booted-system/kernel-modules`). `-k $(uname -r)`
+skips the guess.

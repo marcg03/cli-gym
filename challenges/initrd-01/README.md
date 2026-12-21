@@ -17,6 +17,13 @@ lsinitrd /run/booted-system/initrd | grep -c '\.ko' > out.txt
   `3cpio -e --raw` prints where each archive starts, and `tail -c +$((OFF+1))`
   from the zstd one, piped to `zstd -dc | cpio -t`. NixOS pads the early
   archive with zeros to 4 KiB, so skipping cpio's block count lands on zeros.
+- On NixOS, `lsinitrd` first prints `cd: /lib/modules: No such file or
+  directory` on stderr. It is harmless: before reading its arguments it guesses
+  a kernel version (used only to find an image when you give none) from
+  `systemd-detect-virt` and `uname -r`, but the NixOS wrapper sets a PATH
+  without systemd, so it falls back to `ls /lib/modules`, which NixOS doesn't
+  have (modules live under `/run/booted-system/kernel-modules`). `-k $(uname -r)`
+  skips the guess; `2>/dev/null` hides it.
 - Without microcode, the file is just the zstd archive: `zstd -dc <` (zstd
   ignores the symlink as a file argument), then `cpio -t`.
 
