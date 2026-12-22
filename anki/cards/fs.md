@@ -89,3 +89,46 @@ A `mkfs` option shapes what is written on the disk (block size, inode count,
 label) and stays. A mount option lasts for that mount only; `/etc/fstab` just
 gives it again each time. ext4 can also store default mount options in its
 superblock: `tune2fs -o journal_data dev`.
+
+## detect-type (medium)
+`mount /dev/vda /mnt`, with no `-t`: who finds out that it is ext4?
+---
+Userspace. `mount` (through libblkid) recognizes the magic number and calls
+`mount("/dev/vda", "/mnt", "ext4", ...)`. The kernel doesn't guess: it needs
+the name, and `auto` is not one it knows (`ENODEV`).
+
+## driver-setup (medium)
+What does the kernel do with the type name `mount()` gives it?
+---
+1. It looks the name up in its list of registered filesystems (`cat
+   /proc/filesystems`). If it's missing, it asks for the module `fs-<name>`
+   and looks again; still missing is `ENODEV`.
+2. That driver reads the superblock and checks its own magic number. A wrong
+   one is `EINVAL`.
+3. It fills in a VFS superblock and the root folder's inode, with pointers to its
+   own functions. From then on the VFS calls those.
+
+## magic (hard)
+Where is ext4's magic number, and does it identify ext4?
+---
+`0xEF53`, 2 bytes at offset 1080: the superblock starts at 1024, and the field is
+at 56 in it. ext2, ext3 and ext4 share it, so libblkid looks at the superblock's
+feature flags to tell them apart.
+
+## no-magic (medium, react)
+`mount /dev/vda /mnt` fails with "wrong fs type, bad option, bad superblock", and
+`blkid /dev/vda` prints nothing. What does that tell you?
+---
+No known magic number was found: the disk is blank, its superblock is
+damaged, or the filesystem is elsewhere (in a partition like `/dev/vda1`).
+`mount` then tried the types in `/proc/filesystems` one by one, and
+each driver refused.
+
+## root-type (hard)
+Without an initrd there is no `mount` program yet. How does the kernel know the
+root filesystem's type?
+---
+It tries every registered block filesystem in turn until one accepts the disk.
+`rootfstype=ext4` on the kernel command line gives it the list to try instead.
+The driver must be built in, since modules would be on the disk it can't
+read yet.
