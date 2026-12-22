@@ -46,7 +46,6 @@ findmnt-14
 findmnt-15
 findmnt-16
 findmnt-17
-fs-01
 fs-02
 fs-03
 fs-04
