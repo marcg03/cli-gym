@@ -102,7 +102,6 @@ net-07
 net-08
 net-09
 net-10
-nft-02
 nft-03
 nft-04
 nft-05
