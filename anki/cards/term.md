@@ -241,6 +241,69 @@ The number of terminal columns a character takes: 0 for combining marks, 1 for
 most, 2 for CJK and most emoji. Programs and the emulator must agree, or the
 cursor and columns end up misplaced; older Unicode tables disagree on emoji.
 
+## box-drawing
+What are the characters in `└───` and `├───`, as printed by `tree`?
+---
+Box-drawing characters: ordinary Unicode text characters, U+2500 to U+257F,
+made for drawing lines and tables. Each one reaches the edges of its cell, so
+neighbours join into a continuous line. They are not graphics or escape
+sequences: you can copy, grep and `sed` them like letters.
+
+## box-names (medium)
+How do the Unicode names of box-drawing characters work, for example `└`?
+---
+They say which way the arms point from the center: `└` is "light up and
+right" (U+2514), `├` "light vertical and right" (U+251C), `─` "light
+horizontal" (U+2500), `│` "light vertical" (U+2502). Other styles replace
+"light": heavy `━`, double `═`.
+
+## box-who-draws (medium)
+Who draws the shape when a program prints `└`: the program, the kernel or the
+terminal?
+---
+The program only writes the character's bytes. The terminal draws the shape:
+in userspace for an emulator such as foot, in the kernel for a text VT
+(Ctrl-Alt-F3), using the console font.
+
+## box-history (medium)
+How did text terminals draw boxes before Unicode?
+---
+- IBM PC: the shapes were in its 256-character set (code page 437), one byte
+  each: `└` is byte `C0`.
+- DEC VT100: a second character set, "special graphics". An escape sequence
+  switches to it, and then `l q k x m j` show as `┌ ─ ┐ │ └ ┘`.
+
+## acs (medium)
+What are the terminfo capabilities `smacs`, `rmacs` and `acsc`?
+---
+The line-drawing character set: `smacs` switches to it (xterm: `ESC ( 0`),
+`rmacs` switches back (`ESC ( B`), `acsc` maps each VT100 line-drawing letter
+to the one this terminal uses. The set replaces lowercase letters and a few
+symbols, not capitals or digits, so a terminal stuck in it shows a half
+readable prompt.
+
+## box-bytes (medium, react)
+`printf '└───' | wc -c` says 12, not 4. Why?
+---
+`wc -c` counts bytes, and each box-drawing character is 3 bytes in UTF-8.
+`wc -m` counts characters: 4 in a UTF-8 locale, but 12 in the `C` locale, where
+every byte counts as one.
+
+## box-tr (medium, react)
+`printf '└───' | tr '─' '-'` prints 12 dashes. Why, and what works instead?
+---
+GNU tr works on bytes. `─` is the bytes `E2 94 80`, so all three map to `-`,
+and `└` (`E2 94 94`) is built from the same bytes, so it is destroyed too.
+`sed 's/─/-/g'` replaces the whole character: `└---`.
+
+## box-c-locale (medium, react)
+`grep '[[:print:]]'` finds the line `└───` in your shell, but not in a script
+running with `LC_ALL=C`. Why?
+---
+In the `C` locale GNU grep knows only ASCII, so bytes above 127 are not
+printable characters and the class matches none of them. Set a UTF-8 locale
+(`LC_ALL=C.UTF-8`) for the command.
+
 ## reset-clear
 What is the difference between `clear` and `reset`?
 ---
