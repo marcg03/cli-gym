@@ -1,1 +1,1 @@
-find project -empty > out.txt
+find project -type f -empty > out.txt
