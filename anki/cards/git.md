@@ -309,6 +309,41 @@ A local log of every position of `HEAD` and of each branch, read with
 `git reflog` and named `HEAD@{n}`. It finds commits after a bad reset or
 rebase. Not pushed or cloned; entries expire (90 days by default).
 
+## reflog-vs-tilde
+`HEAD@{3}` vs `HEAD~3`?
+---
+`HEAD~3` follows parents: three commits back in history. `HEAD@{3}` counts
+moves of `HEAD` (commit, checkout, reset, rebase...): where HEAD was three
+moves ago, which can be on another branch or a commit history no longer has.
+
+## reflog-shift
+What is `HEAD@{1}` right after a `git reset --hard`, and does it stay so?
+---
+The commit you just left, so `git reset --hard HEAD@{1}` undoes the reset.
+The numbers count from now: every new move shifts all entries by one, so
+read `git reflog` again before using an old number.
+
+## head-vs-branch-reflog (medium)
+`HEAD@{2}` vs `main@{2}` vs `@{2}`?
+---
+`HEAD@{2}` reads HEAD's log, which includes switching branches and commits
+made elsewhere. `main@{2}` reads main's own log: only moves of main. A bare
+`@{2}` means the current branch's log, not HEAD's. (`@{-2}` is different: the
+branch checked out two switches ago.)
+
+## reflog-date-fallback (medium)
+What does `HEAD@{1 hour ago}` give when the reflog is younger than that?
+---
+The oldest entry, with a warning ("log for 'HEAD' only goes back to ...");
+it does not fail. The date is when the ref moved locally, not the commit date.
+
+## reflog-fresh-clone (medium)
+Why does `HEAD@{1}` fail in a fresh clone?
+---
+The reflog is local and not cloned: a clone starts with one entry
+("clone: from ..."), so there is no `@{1}` yet ("log for 'HEAD' only has 1
+entries"). Moves made after the clone do get logged.
+
 ## reset-modes
 What do `git reset --soft`, `--mixed` and `--hard` change?
 ---
