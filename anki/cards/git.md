@@ -204,6 +204,37 @@ The best common ancestor of two commits, where their histories split.
 A merge compares both sides against it (three-way merge). `git merge-base A B`
 prints it.
 
+## is-ancestor
+How do you check that a commit is reachable from `HEAD`?
+---
+`git merge-base --is-ancestor COMMIT HEAD`: it prints nothing, the exit code is
+the answer (0 yes, 1 no). "Reachable from HEAD" and "ancestor of HEAD" are the
+same question, and a commit counts as its own ancestor. The order matters:
+swapped, it asks whether HEAD is an ancestor of COMMIT.
+
+## is-ancestor-error (medium, react)
+A script runs `if git merge-base --is-ancestor "$c" HEAD; then ... else echo "not
+merged"; fi`. It says "not merged" for a mistyped hash. Why?
+---
+Exit code 1 means "not an ancestor", but an error such as an unknown commit is
+128, and `if` sends every non-zero code to `else`. Test for 1 explicitly, or
+check the commit first with `git rev-parse --verify -q "$c^{commit}"`.
+
+## is-ancestor-shallow (hard, react)
+In a CI clone made with `--depth 1`, `git merge-base --is-ancestor` says an old
+commit isn't in `HEAD`, though it is. Why?
+---
+Git can only follow the parents it has. A shallow clone cuts history off, so
+the walk stops early: exit 1 if the commit was fetched some other way, 128 if
+it is missing altogether. Run `git fetch --unshallow` first.
+
+## contains-vs-merged (medium)
+`git branch --contains C` vs `git branch --merged C`?
+---
+Opposite directions. `--contains C`: branches that can reach C (who has this
+fix?). `--merged C`: branches whose tip C can reach (what is already in, so
+safe to delete?). Without C, both use `HEAD`.
+
 ## fast-forward
 What is a fast-forward?
 ---
@@ -494,6 +525,22 @@ Which `git cherry-pick` options matter?
 `-x` (note the original hash in the message), `-n` (apply, don't commit),
 `A..B` (a range, A excluded), `-e` (edit message), `-m 1` (pick a merge
 commit), `--continue`/`--skip`/`--abort`.
+
+## picked-not-reachable (medium, react)
+You cherry-picked a commit onto main, but git says main doesn't contain it.
+Why?
+---
+The copy has other parents, so it is another commit with another hash.
+Reachability follows hashes, not changes. The same goes for a commit you
+rebased: the original is no longer in the branch.
+
+## git-cherry (medium)
+What does `git cherry HEAD feature` show?
+---
+feature's commits that aren't reachable from `HEAD`, compared by their patch:
+`-` = `HEAD` already has the same change under another hash, `+` = it doesn't.
+`-v` adds the subjects. Several commits squashed into one still show `+`:
+no single patch matches.
 
 ## revert-merge (hard)
 How do you revert a merge commit, and what is the catch?
