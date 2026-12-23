@@ -55,7 +55,6 @@ kern-01
 kern-02
 kern-03
 kvm-01
-log-01
 log-02
 log-03
 logind-01
