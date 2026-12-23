@@ -1,0 +1,67 @@
+968   execve("./deploy.sh", ["./deploy.sh"], 0x7ffff6c74148 /* 2 vars */) = 0
+969   execve("/usr/bin/cp", ["cp", "config.new", "config"], 0x55b54c65a5c0 /* 3 vars */) = 0
+969   +++ exited with 0 +++
+968   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=969, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+970   execve("./hooks/assets.sh", ["./hooks/assets.sh", "public"], 0x55b54c65a5a0 /* 3 vars */ <unfinished ...>
+972   execve("./hooks/logs.sh", ["./hooks/logs.sh", "weekly"], 0x55b54c65a590 /* 3 vars */ <unfinished ...>
+971   execve("./hooks/schema.sh", ["./hooks/schema.sh", "42"], 0x55b54c65a5a0 /* 3 vars */ <unfinished ...>
+970   <... execve resumed>)             = 0
+971   <... execve resumed>)             = 0
+972   <... execve resumed>)             = 0
+973   execve("/usr/bin/sleep", ["sleep", "0.04"], 0x5612e129d568 /* 3 vars */) = 0
+975   execve("/usr/bin/sleep", ["sleep", "0.03"], 0x55c1b6a1d568 /* 3 vars */ <unfinished ...>
+974   execve("/usr/bin/sleep", ["sleep", "0.05"], 0x55e4ef818568 /* 3 vars */ <unfinished ...>
+975   <... execve resumed>)             = 0
+974   <... execve resumed>)             = 0
+975   +++ exited with 0 +++
+971   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=975, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+976   execve("/usr/bin/sort", ["sort", "-o", "schema.sql", "schema.sql"], 0x55c1b6a1d618 /* 3 vars */) = 0
+976   +++ exited with 0 +++
+971   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=976, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+977   execve("/usr/bin/sleep", ["sleep", "0.05"], 0x55c1b6a1d568 /* 3 vars */) = 0
+973   +++ exited with 0 +++
+972   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=973, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+978   execve("/usr/bin/gzip", ["gzip", "-f", "logs/app.log"], 0x5612e129d5c0 /* 3 vars */) = 0
+978   +++ exited with 0 +++
+972   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=978, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+979   execve("/usr/bin/sleep", ["sleep", "0.06"], 0x5612e129d568 /* 3 vars */) = 0
+974   +++ exited with 0 +++
+970   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=974, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+980   execve("/usr/bin/mkdir", ["mkdir", "-p", "public/v2"], 0x55e4ef8185b8 /* 3 vars */) = 0
+980   +++ exited with 0 +++
+970   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=980, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+981   execve("/usr/bin/sleep", ["sleep", "0.06"], 0x55e4ef818568 /* 3 vars */) = 0
+977   +++ exited with 0 +++
+971   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=977, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+982   execve("/usr/bin/touch", ["touch", "maintenance.flag"], 0x55c1b6a1d588 /* 3 vars */) = 0
+982   +++ exited with 0 +++
+971   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=982, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+983   execve("/usr/bin/sleep", ["sleep", "0.06"], 0x55c1b6a1d568 /* 3 vars */) = 0
+979   +++ exited with 0 +++
+972   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=979, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+984   execve("/usr/bin/touch", ["touch", "logs/app.log"], 0x5612e129d578 /* 3 vars */) = 0
+984   +++ exited with 0 +++
+972   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=984, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+985   execve("/usr/bin/sleep", ["sleep", "0.08"], 0x5612e129d568 /* 3 vars */) = 0
+981   +++ exited with 0 +++
+970   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=981, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+986   execve("/usr/bin/cp", ["cp", "config", "public/v2/"], 0x55e4ef8185c0 /* 3 vars */) = 0
+986   +++ exited with 0 +++
+970   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=986, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+987   execve("/usr/bin/sleep", ["sleep", "0.09"], 0x55e4ef818568 /* 3 vars */) = 0
+983   +++ exited with 0 +++
+971   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=983, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+971   +++ exited with 0 +++
+968   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=971, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+985   +++ exited with 0 +++
+972   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=985, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+972   +++ exited with 0 +++
+968   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=972, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+987   +++ exited with 0 +++
+970   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=987, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+970   +++ exited with 0 +++
+968   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=970, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+988   execve("/usr/bin/date", ["date"], 0x55b54c65a520 /* 3 vars */) = 0
+988   +++ exited with 0 +++
+968   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=988, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+968   +++ exited with 0 +++
