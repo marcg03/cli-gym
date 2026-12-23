@@ -1,5 +1,5 @@
 {
-  title = "One or more: extended patterns";
+  title = "Pull out numbers of any length";
   difficulty = "easy";
   task = ./task.md;
   answer = ./README.md;

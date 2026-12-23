@@ -1,4 +1,4 @@
-# Answer: Greedy .* with -o
+# Answer: Collect every hashtag
 
 ```sh
 grep -o '#[^ ]*' posts.txt > out.txt

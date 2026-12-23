@@ -1,4 +1,4 @@
-# Answer: One or more: extended patterns
+# Answer: Pull out numbers of any length
 
 ```sh
 grep -oE '[0-9]+' prices.txt > out.txt

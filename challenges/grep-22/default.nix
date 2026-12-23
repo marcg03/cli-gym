@@ -1,5 +1,5 @@
 {
-  title = "Greedy .* with -o";
+  title = "Collect every hashtag";
   difficulty = "medium";
   kind = "react";
   task = ./task.md;

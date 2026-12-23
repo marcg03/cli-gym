@@ -55,7 +55,7 @@ grep-08        match at the end of a line
 grep-09        remove empty lines
 grep-10        match any one of several characters
 grep-11        print only the part that matches
-grep-12        one or more: extended patterns
+grep-12        pull out numbers of any length
 grep-13        match one pattern or another
 grep-14        search for text that looks like a pattern
 grep-15        search several files at once
