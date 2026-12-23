@@ -24,3 +24,20 @@ How do you make zsh arrays behave like bash's?
 `setopt ksh_arrays` (also set by `emulate sh` and `emulate ksh`): indexes
 from 0, and a bare name means element 0. It is the shell's own parsing, in
 userspace.
+
+## brace-group
+`{echo hi}`, with no spaces and no `;`: what happens in bash and in zsh?
+---
+- bash: *{echo: command not found*. `{` and `}` count only as separate words
+  where a command can start: `{ echo hi; }`.
+- zsh: prints `hi`. It splits off a leading `{`, and `}` closes the group
+  even at the end of a command's arguments.
+
+So a group that works at a zsh prompt can break in a bash script.
+`{ echo hi; }` works in both.
+
+## brace-argument (medium, react)
+`echo }` prints `}` in bash. What does it do in zsh?
+---
+*parse error near `}'*: zsh reads an unquoted `}` as the end of a group, even
+after a command's arguments. Quote it: `echo '}'`. `echo {` is fine in both.
