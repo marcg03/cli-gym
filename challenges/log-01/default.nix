@@ -5,7 +5,9 @@
   answer = ./README.md;
   check = ./check.sh;
   solution = ./solution.sh;
+  # The journal gets no kernel messages here, so journalctl -k can't answer.
   machine = { pkgs, ... }: {
+    services.journald.settings.Journal.ReadKMsg = false;
     systemd.services.gym-world = {
       wantedBy = [ "multi-user.target" ];
       after = [ "gym-setup.service" ];

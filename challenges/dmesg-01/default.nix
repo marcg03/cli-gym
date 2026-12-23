@@ -6,8 +6,10 @@
   check = ./check.sh;
   solution = ./solution.sh;
   # Known messages of each level, so the answer never depends on what the VM's
-  # kernel happened to log.
+  # kernel happened to log. The journal gets no kernel messages here, so
+  # journalctl -k can't answer.
   machine = {
+    services.journald.settings.Journal.ReadKMsg = false;
     systemd.services.gym-world = {
       wantedBy = [ "multi-user.target" ];
       before = [ "getty.target" ];
