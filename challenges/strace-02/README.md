@@ -2,15 +2,17 @@
 
 ```sh
 strace -f -e trace=execve -o out.txt ./start.sh
+less out.txt
+echo 'grep -q COMMIT /tmp/dumps/invoices.sql' > culprit.txt
 ```
 
 - Without `-f` strace follows only the first process. `-f` follows forks and
   prefixes each line with the process ID. `-o file` writes the trace there.
-- `sh start.sh` traces the same programs; the first line then shows
-  `execve(".../sh", ["sh", "start.sh"], ...)`.
-- Reading it: `19 execve("/.../sleep", ["sleep", "0"], ...) = 0` means process
-  19 became `sleep 0`. `+++ exited with 0 +++` is its end, and
-  `--- SIGCHLD {... si_pid=19 ...} ---` on the next line is its parent being
-  told. A process that exits without an execve line is a subshell, `( ... )`.
+- One process ends with `+++ exited with 1 +++`, the others with 0. The
+  `execve` line that starts with the same process ID is the command it ran:
+  `["grep", "-q", "COMMIT", ...]`.
+- The `SIGCHLD` line with `si_status=1` starts with the parent's ID; the
+  process that failed is its `si_pid`.
+- `sh start.sh` traces the same programs.
 
-**Remember:** `strace -f -o file`.
+**Remember:** `strace -f -o file`; match lines by process ID.
