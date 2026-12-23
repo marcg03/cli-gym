@@ -9,7 +9,6 @@ boot-01
 boot-02
 bpf-01
 bpf-02
-cap-01
 cap-02
 cap-03
 cap-04
