@@ -22,6 +22,34 @@ How do `execl`, `execv`, `execlp`, `execvp` and `execve` differ?
 
 All end in the `execve` system call.
 
+## no-shebang (medium, react)
+An executable script has no `#!` line. `./job` works at your prompt, but
+`strace ./job` says `Exec format error`. Why?
+---
+The kernel refuses the file in both cases (`ENOEXEC`): it is neither an ELF
+binary nor a `#!` script. At the prompt your shell, in userspace, then runs it
+as a shell script itself. strace has no such fallback. Start the script with
+`#!/bin/sh`.
+
+## no-shebang-who (medium)
+Which programs can start an executable script that has no `#!` line?
+---
+- **Yes**: shells, and programs that use glibc's `execvp`, which retries with
+  `/bin/sh`: `env`, `xargs`, `find -exec`, `timeout`, `nohup`, `nice`.
+- **No**: strace, Python's `subprocess`, systemd's `ExecStart=`
+  (`status=203/EXEC`). They report `Exec format error`.
+
+The fallback is all userspace: the kernel always refuses.
+
+## denied-or-format (medium, react)
+`Permission denied`, `Exec format error`, or `No such file or directory` for a
+script that is there: what does each point to?
+---
+- **EACCES**: no execute permission (`chmod +x`), or a `noexec` mount.
+- **ENOEXEC**: no `#!` line, or a binary for another CPU.
+- **ENOENT**: the interpreter in its `#!` line doesn't exist, such as
+  `/bin/bash` on NixOS. bash says `bad interpreter`.
+
 ## setuid
 What does the setuid bit do at exec?
 ---

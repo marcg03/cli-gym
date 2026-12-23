@@ -1,1 +1,1 @@
-strace -f -e trace=execve -o out.txt sh start.sh >/dev/null 2>&1
+strace -f -e trace=execve -o out.txt ./start.sh >/dev/null 2>&1

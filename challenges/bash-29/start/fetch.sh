@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 fetch() {
     local data=$(cat /nonexistent/config 2>/dev/null)
     if [ $? -ne 0 ]; then

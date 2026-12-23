@@ -1,7 +1,7 @@
 # Answer: Put packages on PATH for a command
 
 ```sh
-nix shell ./site#fmt ./site#lint -c sh check-all.sh > out.txt
+nix shell ./site#fmt ./site#lint -c ./check-all.sh > out.txt
 ```
 
 - `nix shell A B` starts a shell with those packages' `bin/` on PATH;

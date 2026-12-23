@@ -1,7 +1,7 @@
 # Answer: Give arguments to a script
 
 ```sh
-bash greet.sh Ana Ben 'Cara Lee' > out.txt
+./greet.sh Ana Ben 'Cara Lee' > out.txt
 ```
 
 - A script gets its arguments like a function: `$1`, `"$@"`, `$#`. `$0` is the

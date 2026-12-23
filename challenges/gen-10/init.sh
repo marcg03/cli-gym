@@ -10,3 +10,4 @@ done
   touch -h -d '30 days ago' system-2-link
   touch -h -d '20 days ago' system-3-link
   touch -h -d '2 days ago' system-4-link
+chmod +x clean.sh

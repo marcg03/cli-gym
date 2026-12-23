@@ -6,4 +6,5 @@
   check = ../../lib/drill-check.sh;
   solution = ./solution.sh;
   start = ./start;
+  init = ./init.sh;
 }

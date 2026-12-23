@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 f="my report.txt"
 if [ $f = *.txt ]; then
     echo text

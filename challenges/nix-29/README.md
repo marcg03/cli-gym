@@ -1,7 +1,7 @@
 # Answer: Run a script the way a clean CI would
 
 ```sh
-cd site && nix develop -i -k HOME -c bash build.sh > ../out.txt
+cd site && nix develop -i -k HOME -c ./build.sh > ../out.txt
 ```
 
 - Without `-i`, the dev shell adds its variables on top of yours, so the script quietly used `DEPLOY_TOKEN` and `EDITOR` from your shell. With `-i`, only the dev shell's own variables (here `DATABASE_URL`, plus `PATH` and the stdenv ones) and the kept ones exist.

@@ -7,4 +7,5 @@
   check = ./check.sh;
   solution = ./solution.sh;
   start = ./start;
+  init = ./init.sh;
 }

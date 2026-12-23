@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 mkdir -p out
 echo 1.4.2 > out/VERSION
