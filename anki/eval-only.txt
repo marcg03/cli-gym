@@ -31,7 +31,6 @@ drv-03
 drv-04
 elf-01
 fhs-01
-findmnt-04
 findmnt-05
 findmnt-06
 findmnt-07
