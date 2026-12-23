@@ -72,6 +72,70 @@ work. Running a path puts the file's folder on `sys.path` instead, and
 relative imports fail ("attempted relative import with no known parent
 package").
 
+## pep338
+Which PEP defines `python -m`, and which standard module implements it?
+---
+PEP 338, "Executing modules as scripts", implemented by `runpy`: find a
+module by its import name, then run its code as the program. From Python,
+`runpy.run_module("pkg.tool", run_name="__main__")` does nearly the same.
+
+## dash-m-steps (medium)
+What happens, step by step, on `python -m pkg.tool`?
+---
+1. The kernel starts `python`; `-m pkg.tool` is just arguments to it. The
+   rest is userspace.
+2. Python puts the current folder first on `sys.path`.
+3. `runpy` imports the parent package, so `pkg/__init__.py` runs first,
+   then finds `pkg.tool` without importing it.
+4. It runs the module's code with `__name__` set to `"__main__"`.
+
+If the name is a package, step 4 runs its `__main__.py`; without one:
+"'pkg' is a package and cannot be directly executed".
+
+## pep366 (medium)
+How does a module started with `-m` know its package, so that relative
+imports work (PEP 366)?
+---
+By `__package__`. Its `__name__` is `"__main__"`, which says nothing about
+the package, so `-m` also sets `__package__` to `"pkg"`, and `from .helper
+import x` is resolved from that. Started by path (`python pkg/tool.py`),
+`__package__` is `None`: no known parent package.
+
+## dash-m-file-name (medium, react)
+`python -m pkg.tool.py` prints the tool's top-level output, then fails with
+"Error while finding module specification". Why both?
+---
+`-m` takes a module name, not a file name. `pkg.tool.py` means a module
+`py` inside a package `pkg.tool`, so Python first imports `pkg.tool` as the
+parent, which runs its top-level code, then finds that it is not a package.
+Drop the `.py`.
+
+## dash-m-safe-path (medium, react)
+`python -m pkg.tool` works from the project folder, but `python -P -m
+pkg.tool` says "No module named 'pkg'". Why?
+---
+`-P` keeps the current folder off `sys.path`. That stops a local
+`random.py` from hijacking `python -m random`, but it also hides your own
+package unless it is installed or on `PYTHONPATH`.
+
+## dash-m-twice (medium, react)
+You start `t/a.py` with `python -m t.a`, and something it imports does
+`import t.a`. Why does the top-level code of `a.py` run twice?
+---
+The running copy is stored in `sys.modules` as `__main__`, not as `t.a`, so
+the import doesn't find it and loads the file again. The two are separate
+modules: each has its own globals and classes, so state set in one is
+missing in the other. Keep `__main__` code thin and don't import it.
+
+## dash-m-warning (medium, react)
+`python -m pkg.tool` prints "RuntimeWarning: 'pkg.tool' found in
+sys.modules after import of package 'pkg'". What causes it?
+---
+`pkg/__init__.py` imports `pkg.tool` itself. The package is imported first,
+so the module is already loaded when `-m` runs its code a second time, as
+`__main__`. Remove that import from `__init__.py`, or start the program
+from another module, such as `pkg/__main__.py`.
+
 ## pycache
 What is `__pycache__`?
 ---
