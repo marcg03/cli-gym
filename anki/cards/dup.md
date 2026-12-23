@@ -24,3 +24,13 @@ What is close-on-exec?
 ---
 A per-fd flag (`FD_CLOEXEC`, or `O_CLOEXEC` at open) that closes the fd on
 exec, so children don't inherit it. Without it every open fd passes on.
+
+## inherited-holder (medium, react)
+You killed a service by its PID, but its port (or log file) is still in use.
+Why, and how do you find the holder?
+---
+A child it started inherited the open fd. The kernel closes a file or socket
+only when the last fd on it, in any process, is closed, so the child keeps it
+open even if it never uses it. `ss -ltnp` (port) or `lsof FILE` names the
+child. Prevent it with close-on-exec, or `cmd 3>&-` in a shell.
+`systemctl stop` normally avoids this: it kills the service's whole cgroup.
