@@ -7,6 +7,16 @@ Each process sees its own address space; the kernel maps its pages to RAM
 (or swap, or files) through page tables. Two processes can use the same
 address for different data.
 
+## isolation (medium)
+Is RAM normally encrypted? What stops one process from reading another's memory?
+---
+Normally not: RAM holds plain data. Processes are kept apart by isolation, not
+encryption: the kernel gives each one its own page tables, and the CPU's MMU
+enforces them, so another process's private pages have no address in yours.
+Root can still read them by asking the kernel (`/proc/PID/mem`, ptrace). Some
+CPUs can encrypt RAM (AMD SME, Intel TME), which protects against someone
+reading the memory chips, not against root.
+
 ## rss-vsz
 RSS vs VSZ?
 ---
