@@ -41,3 +41,18 @@ So a group that works at a zsh prompt can break in a bash script.
 ---
 *parse error near `}'*: zsh reads an unquoted `}` as the end of a group, even
 after a command's arguments. Quote it: `echo '}'`. `echo {` is fine in both.
+
+## leading-zero (medium, react)
+`printf '%d\n' 010` and `echo $(( 010 ))`: what do they print in bash and in zsh?
+---
+bash: 8, a leading zero means octal (and `08` is an error). zsh: 10, it reads
+decimal unless you `setopt octal_zeroes`. `/usr/bin/printf` prints 8 from
+either shell. `$(( 10#010 ))` is 10 in both.
+
+## unquoted-split (medium)
+`v='1 2 3'`. How many arguments do unquoted `$v` and `$(echo 1 2 3)` make in
+bash and in zsh?
+---
+- `$v`: three in bash, one in zsh, which doesn't split variables. Ask for it
+  with `$=v`.
+- `$(echo 1 2 3)`: three in both. zsh still splits command substitutions.
