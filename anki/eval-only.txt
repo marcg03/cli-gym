@@ -25,7 +25,6 @@ dm-01
 dm-02
 dm-03
 dmesg-02
-drv-01
 drv-02
 drv-03
 drv-04
