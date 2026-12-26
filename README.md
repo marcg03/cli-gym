@@ -927,6 +927,7 @@ rg-20          an excluded folder that comes back
 rg-21          an exclusion that stops working from another folder
 rg-22          match a call with one exact argument
 rg-23          a search that stops with an error
+rg-24          a pattern that never reaches rg
 sysctl-01      read a kernel setting
 sysctl-02      change a kernel setting
 lsblk-02       find a disk's exact size
