@@ -210,6 +210,16 @@ How does `-prune` skip a folder?
 `find . -name node_modules -prune -o -name '*.js' -print`. The `-o ... -print`
 handles everything that wasn't pruned.
 
+## prune-vs-not-path (medium, react)
+`-name .git -prune -o ... -print` vs `! -path '*/.git/*'`: what differs?
+---
+- `-prune` never enters the folder: fast, and no errors from inside it.
+- `! -path` only filters the output: find still walks through all of it
+  (slow for a big `node_modules`, and "Permission denied" still shows), and
+  the folder itself is still listed, since its path doesn't end in `/...`.
+
+`! -path` does work with `-delete`; `-prune` doesn't.
+
 ## quit (medium)
 What does `-quit` do?
 ---
@@ -289,6 +299,17 @@ code.
 followed by a strftime letter: `%TY-%Tm-%Td`, `%TF` (date), `%TT` (time),
 `%T@` (epoch seconds, with fraction). `%t`, `%a`, `%c` print the whole time
 in `ctime` format. `-printf` adds no newline: end with `\n`.
+
+## printf-format (medium)
+Besides directives, what can a find `-printf` format hold?
+---
+- Escapes, handled by find itself: `\n` newline, `\t` tab, `\0` NUL, `\\`
+  backslash. `%%` is a literal percent sign.
+- A width between `%` and the letter: `%8s` pads on the left, `%-20f` on the
+  right, so columns line up.
+
+Use single quotes, so the shell leaves it all to find. This `-printf` is GNU
+find's: BSD and macOS find don't have it.
 
 ## files0-from (hard)
 What does `-files0-from FILE` do?
