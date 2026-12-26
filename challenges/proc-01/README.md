@@ -1,11 +1,11 @@
-# Answer: Find a process ID
+# Answer: Find process IDs by name
 
 ```sh
 pgrep -x hog > out.txt
 ```
 
-- `pgrep name` prints the PIDs of processes whose name contains name. `-x`
-  wants the exact name, `-a` adds the command line.
-- `ps aux` lists every process with its owner, CPU, memory and command.
+- `pgrep hog` prints the PIDs of every process whose name contains hog, so
+  `hogwatch` and `warthog` too. `-x` wants the exact name.
+- `pgrep -l` adds the name to each PID: a quick way to see what matched.
 
-**Remember:** `pgrep -x name` gives the PID.
+**Remember:** `pgrep -x name`: only processes with exactly that name.

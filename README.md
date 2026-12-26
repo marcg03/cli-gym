@@ -266,7 +266,7 @@ user-04        add a user to a group
 user-05        change a file's owner and group
 user-06        give a folder tree to a user
 user-07        run a command as another user
-proc-01        find a process ID
+proc-01        find process IDs by name
 proc-02        read a process's environment
 proc-03        find a process's working folder
 proc-04        find who holds a file open
