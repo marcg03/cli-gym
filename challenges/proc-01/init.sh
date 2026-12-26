@@ -8,8 +8,10 @@ for name in hog hogwatch warthog; do
   chmod +x /tmp/$name
 done
 for i in 1 2 3 4 5 6 7 8; do
+  # every other round starts them with an argument
+  arg=; if [ $((i % 2)) = 0 ]; then arg=--pen=$i; fi
   for name in hogwatch hog warthog; do
-    nohup /tmp/$name >/dev/null 2>&1 < /dev/null &
+    nohup /tmp/$name $arg >/dev/null 2>&1 < /dev/null &
   done
 done
 sleep 0.5
