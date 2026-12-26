@@ -286,7 +286,7 @@ Both apply when the lock is missing an entry or an input changed:
   PATH` writes it elsewhere. `--recreate-lock-file` and `--update-input`
   are deprecated: use `nix flake update [INPUT]`.
 
-## inputs-from (hard)
+## inputs-from (medium)
 `nix shell nixpkgs#jq` uses the registry's latest nixpkgs, not the one your
 project pins. How do you use the project's?
 ---
@@ -294,6 +294,32 @@ project pins. How do you use the project's?
 `home-manager`...) act as registry entries for this command, so
 `nixpkgs#` resolves to the revision in its flake.lock. Nothing new to
 download when the project is already built, and versions match.
+It gives the input itself: overlays your flake applies to it are not in it.
+
+## pkg-src (medium)
+What do you get from `nix build nixpkgs#raylib.src`, and is it a folder or a
+file?
+---
+- The source the package's build starts from, as its authors released it,
+  before any nixpkgs patch. It isn't on your disk until you ask for it.
+- `fetchFromGitHub` and the like: an unpacked folder. `fetchurl`: the archive
+  as downloaded, for you to unpack.
+- `--no-link` leaves the path unprotected from garbage collection.
+- Wrappers (`firefox`, `neovim`) have no `src`: use `firefox-unwrapped.src`.
+
+## src-before-after (medium)
+A nixpkgs package has two versions of its source. How do you get each one?
+---
+- **Before** nixpkgs's changes, as released: `pkg.src`, e.g.
+  `nix build --inputs-from . nixpkgs#glfw.src`.
+- **After** them, what the compiler sees: `srcOnly pkg`, which stops the build
+  after the patch phase (`patches`, then `postPatch`):
+  `nix build --inputs-from . --impure --expr 'with (builtins.getFlake
+  "nixpkgs").legacyPackages.x86_64-linux; srcOnly glfw'`.
+- `diff -ru` between the two shows everything nixpkgs changed. For a package
+  without patches they are the same.
+- Reading to learn the library: before is enough. Debugging what your program
+  does: after.
 
 ## develop-env (medium)
 `nix develop` flags `-i`, `-k VAR`, `-u VAR`?
