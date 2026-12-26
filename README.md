@@ -925,6 +925,7 @@ rg-18          search only in folders with a given name
 rg-19          a glob that matches nothing
 rg-20          an excluded folder that comes back
 rg-21          an exclusion that stops working from another folder
+rg-22          match a call with one exact argument
 sysctl-01      read a kernel setting
 sysctl-02      change a kernel setting
 lsblk-02       find a disk's exact size
