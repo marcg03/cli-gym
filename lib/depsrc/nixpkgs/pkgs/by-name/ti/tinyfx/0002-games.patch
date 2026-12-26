@@ -1,0 +1,9 @@
+Games packaged in nixpkgs need more particles than the default.
+
+--- a/include/tinyfx.h
++++ b/include/tinyfx.h
+@@ -6,3 +6,3 @@
+ /* Particles alive at once. tfx_emit drops the rest. */
+-#define TFX_MAX_PARTICLES 256
++#define TFX_MAX_PARTICLES 4096
+ 

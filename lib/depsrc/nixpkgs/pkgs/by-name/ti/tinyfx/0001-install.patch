@@ -1,0 +1,12 @@
+Upstream's install target forgets the header.
+
+--- a/Makefile
++++ b/Makefile
+@@ -6,5 +6,6 @@
+ 	$(AR) rcs $@ $(OBJS)
+ 
+ install: libtinyfx.a
+-	mkdir -p $(PREFIX)/lib
++	mkdir -p $(PREFIX)/lib $(PREFIX)/include
+ 	cp libtinyfx.a $(PREFIX)/lib/
++	cp include/tinyfx.h $(PREFIX)/include/
