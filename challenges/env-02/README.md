@@ -1,7 +1,7 @@
 # Answer: Set a variable for one command
 
 ```sh
-GREETING=hi bash show.sh > out.txt
+GREETING=hi ./show.sh > out.txt
 ```
 
 - `VAR=value cmd` puts VAR in cmd's environment only. Afterwards your shell is as

@@ -1,1 +1,1 @@
-GREETING=hi bash show.sh > out.txt
+GREETING=hi ./show.sh > out.txt

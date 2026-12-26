@@ -1450,6 +1450,9 @@ challenges/<id>/
 }
 ```
 
+Files in `start/` keep their executable bit. Commit a script the player may run with the bit
+set and a `#!` line, so `./script` works, unless making it executable is part of the drill.
+
 `files` and `start` suit challenges about editing files. `machine` is a NixOS module and suits
 challenges about a running system: a service to debug, a full disk, a broken mount.
 See `challenges/deleted-file-disk-full/machine.nix` for an example.

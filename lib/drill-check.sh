@@ -13,7 +13,7 @@ if [ -d "$CHALLENGE/want" ]; then
   # Key drills have no solution.sh to run: want/ holds the expected files.
   cp -r --no-preserve=mode "$CHALLENGE/want/." "$work/"
 else
-  [ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
+  [ -d "$CHALLENGE/start" ] && cp -r "$CHALLENGE/start/." "$work/" && chmod -R u+w "$work"
   [ -f "$CHALLENGE/init.sh" ] && (cd "$work" && HOME="$work" bash "$CHALLENGE/init.sh" >/dev/null 2>&1)
   (cd "$work" && HOME="$work" bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
 fi

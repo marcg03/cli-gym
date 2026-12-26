@@ -6,7 +6,7 @@
 # Exit 0 = solved.
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-[ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
+[ -d "$CHALLENGE/start" ] && cp -r "$CHALLENGE/start/." "$work/" && chmod -R u+w "$work"
 (cd "$work" && HOME="$work" bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
 
 probe() { nix eval --impure --json --expr "import $CHALLENGE/probe.nix \"$1\"" 2> "$work.err"; }

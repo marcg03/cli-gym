@@ -59,12 +59,14 @@ let
 
   # Shell commands that copy a challenge's starting files into the folder dest, then
   # run its init script there (to build what start can't hold, such as a git repo).
+  # Files keep their executable bit, but not the store's read-only mode.
   # Starts with mkdir so the script is never empty: systemd refuses a unit without ExecStart.
   copyStart = dest: c: "mkdir -p ${dest}\n" + lib.concatMapStrings (f: ''
     cp --no-preserve=mode ${f} ${dest}/${baseNameOf f}
   '') (c.files or [ ])
   + lib.optionalString (c ? start) ''
-    cp -r --no-preserve=mode ${c.start}/. ${dest}/
+    cp -r ${c.start}/. ${dest}/
+    chmod -R u+w ${dest}
   ''
   + lib.optionalString (c ? init) ''
     (cd ${dest} && HOME=$PWD bash ${c.init})

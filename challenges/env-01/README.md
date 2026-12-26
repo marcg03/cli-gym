@@ -2,7 +2,7 @@
 
 ```sh
 export GREETING=hello
-bash show.sh > out.txt
+./show.sh > out.txt
 ```
 
 - A plain `GREETING=hello` stays in the current shell. `export` puts it in the

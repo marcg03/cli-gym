@@ -1,2 +1,2 @@
 export GREETING=hello
-bash show.sh > out.txt
+./show.sh > out.txt

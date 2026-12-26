@@ -7,7 +7,7 @@
 page=$(cat "$CHALLENGE/page")
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-[ -d "$CHALLENGE/start" ] && cp -r --no-preserve=mode "$CHALLENGE/start/." "$work/"
+[ -d "$CHALLENGE/start" ] && cp -r "$CHALLENGE/start/." "$work/" && chmod -R u+w "$work"
 [ -f "$CHALLENGE/init.sh" ] && (cd "$work" && HOME="$work" bash "$CHALLENGE/init.sh" >/dev/null 2>&1)
 (cd "$work" && HOME="$work" bash "$CHALLENGE/solution.sh" >/dev/null 2>&1) || { echo "the reference solution failed"; exit 2; }
 
