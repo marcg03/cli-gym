@@ -1,1 +1,1 @@
-rg -n -uu TODO < /dev/null > out.txt
+rg -n -uu TODO project < /dev/null > out.txt
