@@ -920,6 +920,7 @@ rg-13          search for a literal string
 rg-14          print a captured group
 rg-15          count matches, not lines
 rg-16          skip a folder wherever it appears
+rg-17          skip a folder in one place only
 sysctl-01      read a kernel setting
 sysctl-02      change a kernel setting
 lsblk-02       find a disk's exact size
