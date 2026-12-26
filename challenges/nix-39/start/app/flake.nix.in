@@ -1,0 +1,25 @@
+{
+  description = "Fireworks, drawn with tinyfx";
+
+  inputs.nixpkgs.url = "path:@NIXPKGS@";
+
+  outputs = { self, nixpkgs }:
+    let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux.extend (final: prev: {
+        # 1.4 has a bug with slow particles.
+        tinyfx = prev.tinyfx.overrideAttrs {
+          version = "1.5";
+          __intentionallyOverridingVersion = true;
+        };
+      });
+    in {
+      legacyPackages.x86_64-linux = pkgs;
+      packages.x86_64-linux.default = pkgs.stdenv.mkDerivation {
+        name = "fireworks";
+        src = ./.;
+        buildInputs = [ pkgs.tinyfx pkgs.chime ];
+        buildPhase = "$CC main.c -o fireworks -ltinyfx -lchime";
+        installPhase = "install -Dm755 fireworks -t $out/bin";
+      };
+    };
+}
