@@ -104,7 +104,6 @@ nft-07
 nft-08
 nft-09
 nft-11
-ns-01
 ns-02
 ns-03
 ns-04
