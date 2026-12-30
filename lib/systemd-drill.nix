@@ -10,10 +10,14 @@
 #   };
 #
 # script name text gives the path of a bash script, run as a process named name.
+# Units written as plain files get systemd's PATH, which lacks sleep, cat and sed
+# on NixOS, so the script adds them.
 { units ? (_: { }), enable ? [ ], config ? { } }:
 { lib, pkgs, ... }:
 let
-  script = name: text: "${pkgs.writeShellScriptBin name text}/bin/${name}";
+  script = name: text: "${pkgs.writeShellScriptBin name ''
+    PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.gnused ]}:$PATH
+    ${text}''}/bin/${name}";
   files = units { inherit pkgs script; };
   writable = dir: ''
     if [ -L ${dir} ]; then
