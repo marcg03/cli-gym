@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pretends to send its standard input to a log server.
+cat >> sent.log
