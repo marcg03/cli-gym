@@ -1,0 +1,6 @@
+#!/bin/sh
+# Loads orders.csv line by line, and hangs on the way.
+exec 3< orders.csv
+n=0
+while [ $n -lt 13704 ] && read -r order <&3; do n=$((n + 1)); done
+sleep 1200

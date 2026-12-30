@@ -1187,6 +1187,7 @@ fds-07         split a stream of files
 fds-08         find the rows a report loses
 fds-09         repair a garbled log
 fds-10         make an emptied log start over
+fds-11         see how far a job has got
 cred-01        read a process's real and effective uid
 cred-02        run a program without setuid powers
 maps-01        list the libraries a process has loaded
