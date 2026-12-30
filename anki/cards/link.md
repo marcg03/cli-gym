@@ -49,3 +49,39 @@ store paths of its dependencies, and the closure (`nix-store -qR`) is copied
 together; `nix bundle` wraps a closure into one runnable file. AppImage: a
 squashfs with the program and its libraries, started with an adjusted
 library path.
+
+## declaration-vs-definition
+Declaration versus definition of a C global?
+---
+A declaration says the name exists and what type it has: `extern int score;`.
+It takes no memory and may appear in many files, normally through a header. A
+definition creates it: `int score = 0;`, in exactly one `.c` file. None:
+`undefined reference`. Two: `multiple definition`.
+
+## names-not-types (medium)
+What does the linker check when it joins a use of a symbol to its definition?
+---
+That the name exists (and, for a strong one, only once). Not the type, and not
+whether it is a function or a variable: C object files carry no types for it to
+compare. So `extern float level` joins `int level` without a warning, and in a
+shared library an `extern` variable can join a libc function. Only the compiler checks types, within
+one `.c` file: share declarations through a header that the defining file
+includes too. `-flto` compares across files (`-Wlto-type-mismatch`).
+
+## static-global (medium)
+What does `static` do to a global variable or function?
+---
+It keeps the name inside its `.c` file (internal linkage): other files can't
+refer to it, two files can each have their own, and it can't collide with a
+library's symbol. It doesn't change how long the variable lives: globals exist
+for the whole run either way.
+
+## libc-names (medium)
+Why not name a C global `time`, `read`, `write` or `index`?
+---
+libc already owns those names. In a shared library, `extern float time;` with no
+definition links to libc's function instead of failing (a default PIE program
+fails with a confusing relocation error), and your own non-`static` `write()` replaces
+libc's for the libraries your program loads. Including the function's header
+(`<time.h>`, `<unistd.h>`) turns the clash into a compile error. Otherwise use a
+specific name (`game_time`) or `static`.
