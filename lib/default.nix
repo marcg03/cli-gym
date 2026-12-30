@@ -107,9 +107,8 @@ let
     '';
   checkOf = c: if c ? open then keyCheck c else c.check;
 
-  # Bash writes history only on exit. This saves each command to ~/.bash_history as
-  # soon as it runs, so the job control and history drills can check what you typed.
-  historyNow = ''PROMPT_COMMAND="history -a''${PROMPT_COMMAND:+; $PROMPT_COMMAND}"'';
+  # Saves what you type to ~/.bash_history right away, for the checks that read it.
+  historyNow = builtins.readFile ./history.bash;
 
   # The `gym` command for challenge id. leave says how to get out, restart is the
   # runner's script that starts the challenge over.

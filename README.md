@@ -1623,6 +1623,7 @@ flake.nix          outputs: packages.<id> (sandbox or VM), packages.<id>-vm, che
 lib/default.nix    challenge loader, guest NixOS config, microVM, self-tests
 lib/sandbox.nix    the bubblewrap sandbox
 lib/gym.sh         the gym command
+lib/history.bash   saves what you type right away, for the checks that read it
 lib/drill-check.sh the check shared by the drills
 lib/nix-check.sh   the check shared by the Nix drills
 lib/nix.nix        Nix for the Nix drills, offline
