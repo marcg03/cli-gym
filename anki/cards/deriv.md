@@ -7,6 +7,15 @@ A build recipe Nix can run: a builder program, its arguments, environment
 variables, inputs (other store paths) and output names. Its output paths
 are known before building, from a hash of all of that.
 
+## as-a-set (medium)
+In the Nix language, what kind of value is a derivation, and how does Nix tell
+it from any other value of that kind?
+---
+An attribute set, marked by `type = "derivation"`. That is why you can go on
+with dots: `nixpkgs#hello.src`, `hello.name`, `hello.meta`. A set without the
+mark is just a set, such as `python3Packages`: you can look inside it, not build
+it.
+
 ## drv-vs-out (medium)
 What is the difference between a `.drv` file and the derivation's output?
 ---
