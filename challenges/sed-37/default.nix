@@ -1,9 +1,9 @@
 {
-  title = "Save the first number in a file";
+  title = "Print the first number in a file";
   difficulty = "medium";
   task = ./task.md;
   answer = ./README.md;
-  check = ../../lib/drill-check.sh;
+  check = ./check.sh;
   solution = ./solution.sh;
   start = ./start;
 }
