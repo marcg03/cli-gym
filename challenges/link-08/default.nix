@@ -1,0 +1,12 @@
+{
+  title = "Fix a save that never reaches the disk";
+  difficulty = "hard";
+  kind = "react";
+  task = ./task.md;
+  answer = ./README.md;
+  check = ./check.sh;
+  solution = ./solution.sh;
+  start = ./start;
+  init = ./init.sh;
+  tools = p: [ p.gcc p.binutils p.strace ];
+}
