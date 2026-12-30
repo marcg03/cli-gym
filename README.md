@@ -1022,6 +1022,34 @@ cg-03          read a cgroup limit
 cg-04          limit a service's CPU
 cg-05          run a command with a memory limit
 cg-06          find why a service is slow
+cg-07          make a cgroup by hand
+cg-08          move a process into a cgroup
+cg-09          start a program inside a cgroup
+cg-10          cap the number of processes in a cgroup
+cg-11          limit a cgroup that has no limit files
+cg-12          fix a cgroup that refuses a controller
+cg-13          pause every process of a cgroup
+cg-14          kill every process of a cgroup
+cg-15          remove a cgroup
+cg-16          find the service that hit its memory limit
+cg-17          fix a service that crawls without using CPU
+cg-18          fix a service that can't start its workers
+slice-01       see which slice a service is in
+slice-02       list the slices in use
+slice-03       run a one-off command in a slice
+slice-04       put a service in a slice
+slice-05       give several services one shared memory limit
+slice-06       find a nested slice in the cgroup tree
+slice-07       put a service in a slice inside another
+slice-08       stop everything in a slice
+slice-09       list every process under a slice
+slice-10       find the slice using the most memory
+slice-11       share the CPU between two slices
+slice-12       find why a service ignores its new slice
+slice-13       fix a service killed without a limit of its own
+slice-14       fix a CPU priority that has no effect
+slice-15       limit all the processes of one user
+slice-16       limit every user, whoever logs in
 ns-01          see which namespaces a process is in
 ns-02          run a program in its own network
 ns-03          list namespaces

@@ -97,3 +97,39 @@ the script, which never uses them. The Dockerfile reference says it plainly:
 shell-form ENTRYPOINT ignores CMD and run arguments. It also makes sh PID 1,
 so `podman stop`'s SIGTERM doesn't reach the program. Use the exec form,
 `ENTRYPOINT ["greet", "--loud"]`.
+
+## cgroup-who (medium)
+`podman run --memory 100m`: what do podman, crun, systemd and the kernel each
+do?
+---
+- podman prepares the container and calls crun, with conmon to watch it.
+- crun asks systemd for a scope (`libpod-ID.scope`), makes the group `container`
+  in it, and starts the process there in new namespaces.
+- systemd creates the scope's cgroup, in `machine.slice`.
+- The kernel enforces the limit. It has no idea that this is a container.
+
+## cgroup-path (medium)
+Where is a container's cgroup, for root and for a normal user?
+---
+- root: `/machine.slice/libpod-ID.scope/container`
+- user 1000: `/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-ID.scope/container`,
+  below the user's own systemd, which had that subtree delegated.
+
+## exit-137
+A container ended with exit code 137. What do you know?
+---
+Only that signal 9 (`SIGKILL`) ended it: 128 + 9. It may be the kernel at the memory
+limit (`.State.OOMKilled` is true), `podman kill`, or `podman stop` after its timeout.
+
+## namespace-vs-cgroup
+A container is a process with namespaces and a cgroup. What does each one do?
+---
+Namespaces decide what it sees (its own PIDs, mounts, network). The cgroup
+decides how much it can use (memory, CPU, processes). They are independent:
+a systemd service has a cgroup and usually no namespaces.
+
+## free-lies (medium, react)
+Why does `free` in a container with a 100 MB limit show 16 GB?
+---
+It reads `/proc/meminfo`, which is about the whole machine: no namespace covers
+it. The container's own limit is in `/sys/fs/cgroup/memory.max`.
