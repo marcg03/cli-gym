@@ -19,6 +19,11 @@
         WantedBy=multi-user.target
       '';
     };
-    config = { lib, ... }: { system.activationScripts.maskLockd = lib.stringAfter [ "systemdDrill" ] "ln -sfn /dev/null /etc/systemd/system/lockd.service"; };
+    config = { lib, ... }: { system.activationScripts.maskLockd = lib.stringAfter [ "systemdDrill" ] ''
+      # The mask takes lockd's place in /etc, so the real unit goes below it, in /run.
+      mkdir -p /run/systemd/system
+      mv /etc/systemd/system/lockd.service /run/systemd/system/
+      ln -s /dev/null /etc/systemd/system/lockd.service
+    ''; };
   };
 }
