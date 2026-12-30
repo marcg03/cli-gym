@@ -2,13 +2,14 @@
 
 ```sh
 cat /sys/fs/cgroup/system.slice/worker.service/cgroup.procs > out.txt
-systemd-cgls                   # every slice and service with its processes
-systemd-cgls -u worker.service
-systemctl status worker        # the CGroup: part
 ```
 
-- A cgroup groups processes so the kernel can count and limit them together.
-  systemd gives each service its own, so even forked children stay with it.
-- `systemd-cgtop` shows the CPU and memory each one uses, live.
+- Kernel: a cgroup groups processes, to count and limit them together. Children start
+  in their parent's group and stay in it, even one that was detached and now has PID 1 as
+  its parent. `/sys/fs/cgroup` shows the groups as folders.
+- systemd: it makes one group per service, and names the folders: `worker.service`,
+  inside `system.slice`, the group of all system services.
+- `systemctl status worker` and `systemd-cgls -u worker.service` show the same
+  processes, with their commands.
 
-**Remember:** `systemd-cgls`, `systemd-cgtop`.
+**Remember:** `/sys/fs/cgroup/system.slice/NAME.service/cgroup.procs`.
