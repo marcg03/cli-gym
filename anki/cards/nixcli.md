@@ -48,6 +48,22 @@ the file's value as is, here nixpkgs' function. Call it yourself:
 `(import <nixpkgs> { }).hello`, or `import <nixpkgs> { system = ...;
 overlays = [ ... ]; }`.
 
+## who-calls-nixpkgs (medium)
+nixpkgs' `default.nix` is a function. Who calls it in each of these?
+
+- `nix eval nixpkgs#hello.version`
+- `nix eval -f '<nixpkgs>' hello.version`
+- `(import <nixpkgs> { }).hello.version` in a file
+---
+- `nixpkgs#...`: nixpkgs itself. `ref#attr` always means a flake: Nix reads
+  its `flake.nix` and calls only the `outputs` function. There, nixpkgs does
+  `import ./. { inherit system; }` and offers the finished set as
+  `legacyPackages.<system>`.
+- `-f`: the CLI. It auto-calls the function it meets on the way to
+  `hello.version`, with the default arguments. No `flake.nix` involved.
+- `import` in a file: you, with `{ }`. The language never calls a function
+  for you.
+
 ## flakes-no-args (medium)
 Do flakes take `--arg`?
 ---
