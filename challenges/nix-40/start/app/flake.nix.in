@@ -1,0 +1,17 @@
+{
+  description = "Fireworks, drawn with tinyfx";
+
+  inputs.nixpkgs.url = "path:@NIXPKGS@";
+
+  outputs = { self, nixpkgs }:
+    let pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    in {
+      packages.x86_64-linux.default = pkgs.stdenv.mkDerivation {
+        name = "fireworks";
+        src = ./.;
+        buildInputs = [ pkgs.tinyfx pkgs.chime ];
+        buildPhase = "$CC main.c -o fireworks -ltinyfx -lchime";
+        installPhase = "install -Dm755 fireworks -t $out/bin";
+      };
+    };
+}

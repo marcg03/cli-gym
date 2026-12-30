@@ -16,7 +16,7 @@ let
   make = version: pkgs.runCommand "toy-nixpkgs-${version}" { nativeBuildInputs = [ pkgs.nix ]; } ''
     cp -r ${./depsrc/nixpkgs} $out
     chmod -R u+w $out
-    substituteInPlace $out/flake.nix --replace-fail @NIXPKGS@ ${nixpkgs}
+    substituteInPlace $out/flake.nix $out/default.nix --replace-fail @NIXPKGS@ ${nixpkgs}
     substituteInPlace $out/pkgs/by-name/ti/tinyfx/package.nix --replace-fail @VERSION@ ${version}
     hash=$(nix --extra-experimental-features nix-command hash path ${nixpkgs})
     cat > $out/flake.lock <<EOF
