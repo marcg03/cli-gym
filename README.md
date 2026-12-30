@@ -1184,6 +1184,7 @@ fds-04         find the other end of a pipe
 fds-05         list the second archive of a stream
 fds-06         finish an installer that is piped into sh
 fds-07         split a stream of files
+fds-08         find the rows a report loses
 cred-01        read a process's real and effective uid
 cred-02        run a program without setuid powers
 maps-01        list the libraries a process has loaded
