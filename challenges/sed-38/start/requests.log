@@ -1,0 +1,4 @@
+GET /home took 135 ms
+GET /login took 48 ms (cached)
+POST /upload took 2071 ms
+GET /health took 6 ms
