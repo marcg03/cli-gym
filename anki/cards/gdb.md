@@ -93,3 +93,50 @@ mappings through the process's memory, fails on the guard part ("Memory read
 failed for corefile section") and the whole range comes out empty. Kernel
 cores (a real crash) are fine; for gdb cores, threads with
 `pthread_attr_setguardsize(0)` avoid it.
+
+## python-inside (medium)
+What is gdb's Python support, and where does the code run?
+---
+A Python interpreter built into gdb: `python CODE` and `source file.py` run
+inside the gdb process, with the `gdb` module already imported. It is not a
+library: `import gdb` in a normal `python3` fails. It uses the Python gdb was
+built with, not your virtualenv's. All of it is userspace; gdb still reaches
+the program through ptrace.
+
+## python-missing (medium, react)
+`Python scripting is not supported in this copy of GDB.`
+---
+gdb was built without Python (`gdb --configuration` shows `--with-python=...`
+when it has it). Common for small embedded or cross-toolchain gdbs. Use a full
+build: nixpkgs' `gdb` has it. Without it, pretty-printers don't load either, so
+a `std::vector` shows its raw pointers.
+
+## python-extend (medium)
+Four ways to extend gdb from Python, and when to use each?
+---
+- `gdb.Command`: a new command, `jobs waiting`.
+- `gdb.Function`: a `$f(...)` for expressions and breakpoint conditions.
+- `gdb.Breakpoint` with `stop()`: code at every hit; `False` carries on.
+- a pretty-printer: how `print`, `bt` and `info locals` show a type.
+
+## python-value (medium)
+What does `gdb.parse_and_eval("x")` return?
+---
+A `gdb.Value`: the program's `x` with its C type. `v["field"]`, `v[i]`,
+`v.dereference()` and arithmetic work as in C, and a NULL pointer is false.
+`int(v)` or `v.string()` (for a `char *`) turn it into a plain Python object.
+
+## python-lazy (hard, react)
+A gdb Python script saves a variable, lets the program run on, then prints the
+saved value: it shows the new one.
+---
+A `gdb.Value` is lazy: gdb reads the memory when the value is first used, not
+when you create it. Convert it at once (`int(v)`), or call `v.fetch_lazy()`.
+
+## auto-load (medium)
+Why does gdb decline to auto-load a `PROG-gdb.py` or a project's `.gdbinit`?
+---
+They run code as you, and may come with a program you don't trust. gdb runs
+them only from `auto-load safe-path`. Trust one folder or file with
+`add-auto-load-safe-path PATH` in `~/.config/gdb/gdbinit`; `set auto-load
+safe-path /` trusts every one.
