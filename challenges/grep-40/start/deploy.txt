@@ -1,0 +1,4 @@
+systemctl enable --now web
+systemctl restart proxy
+echo "never force a push"
+rsync -a --quiet site/ web:/srv/

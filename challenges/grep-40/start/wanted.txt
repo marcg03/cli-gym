@@ -1,0 +1,4 @@
+restart
+--now
+--force
+--quiet
