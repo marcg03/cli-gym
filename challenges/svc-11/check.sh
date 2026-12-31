@@ -3,8 +3,8 @@
 fail() { echo "failed: $1"; exit 1; }
 act() { systemctl is-active "$1" 2>/dev/null; }
 ena() { systemctl is-enabled "$1" 2>/dev/null; }
-typed() { grep -qE "$1" .bash_history 2>/dev/null; }
+typed() { grep -qE -- "$1" .bash_history 2>/dev/null; }
 [ "$(ena telemetry)" = disabled ] || fail "telemetry is $(ena telemetry)"
 [ "$(act telemetry)" = inactive ] || fail "telemetry is $(act telemetry)"
-typed "--now" || fail "do it with one command"
+typed "systemctl .*--now" || fail "do it with one command"
 echo right
