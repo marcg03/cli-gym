@@ -60,7 +60,6 @@ logind-02
 lsblk-02
 lsblk-03
 ltrace-02
-luks-01
 luks-03
 luks-04
 luks-05
