@@ -1070,6 +1070,8 @@ limit-17       fix a limited command that only runs once
 limit-18       change a limit of one running process
 limit-19       put a limit on a process that already runs without one
 limit-20       find out why a build in tmux ignores its memory limit
+limit-21       limit a whole tmux session, with every pane you open in it
+limit-22       fix a tmux session that is only limited on some days
 ns-01          see which namespaces a process is in
 ns-02          run a program in its own network
 ns-03          list namespaces

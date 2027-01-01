@@ -79,3 +79,13 @@ Not a bug. A child starts in its parent's cgroup, but a cgroup is a place, not a
 - Kernel: limits come from where the process is now and the groups above it.
 
 So a limit on a slice above both scopes still holds.
+
+## limited-client (medium, react)
+`systemd-run --scope -p MemoryMax=1G docker run ...` starts a container that ignores the limit. So
+does a `tmux new-session` run that way while a tmux server is running. Why?
+---
+Both commands are only clients: they ask a server that is already running, outside your scope, to
+start the process. A child starts in the cgroup of the process that forks it, here the server.
+
+Put the limit where the server starts things: `docker run --memory=1g`, or a tmux server of its own
+(`tmux -L NAME`) in a limited slice.
