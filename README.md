@@ -415,7 +415,7 @@ git-15         list commits on one branch only
 git-16         read a file from an earlier commit
 git-17         list the files a commit changed
 git-18         find who last changed a line
-git-19         search the tracked files
+git-19         search the files of every commit in a range
 git-20         get a commit's full hash
 git-21         count commits per author
 git-22         throw away changes to a file

@@ -652,6 +652,7 @@ Which `git grep` options do you use?
 `-n` line numbers, `-i` ignore case, `-w` whole words, `-l` file names only,
 `-c` counts, `-e A --and -e B` (both on a line), `-p` show the function,
 `REV` search another commit (`git grep TODO v1.0`), `-- '*.py'` limit paths.
+A range needs expanding: `git grep TODO $(git rev-list A..B)`.
 Searches tracked files only; `--untracked` adds others.
 
 ## config-useful (medium)
