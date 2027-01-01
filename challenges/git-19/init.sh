@@ -28,7 +28,6 @@ host = staging.db
 ' > config.ini
 git add -A
 g commit -q --author='Bo Chen <bo@example.com>' -m 'Point the database at staging'
-git tag v1.0
 printf %s '# shop
 
 Run make install.
@@ -49,7 +48,6 @@ port = 5432
 ' > config.ini
 git add -A
 g commit -q --author='Bo Chen <bo@example.com>' -m 'Use the production database'
-git tag v1.1
 printf %s 'import os
 import time
 

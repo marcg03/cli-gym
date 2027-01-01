@@ -1,6 +1,6 @@
 {
-  title = "Search the files of every commit in a range";
-  difficulty = "medium";
+  title = "Search the files of an older commit";
+  difficulty = "easy";
   task = ./task.md;
   answer = ./README.md;
   check = ../../lib/drill-check.sh;
