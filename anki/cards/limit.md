@@ -67,3 +67,15 @@ accepted without an error and does nothing. `taskset -c 0 cmd` does it per proce
 One with coreutils 9.8 or later, whose `nproc` reads the quota from `cpu.max`. Eight with an
 older one. Many programs count CPUs themselves and ignore the quota: they start 8 threads
 that take turns on one CPU's worth of time.
+
+## leaving-the-group (medium, react)
+You start a program in a scope with `MemoryMax=`. One of its children ends up in another scope,
+without the limit. How, and is it a bug?
+---
+Not a bug. A child starts in its parent's cgroup, but a cgroup is a place, not a lock:
+
+- The child, or a program acting for it, asks systemd for a new scope. systemd makes it beside the
+  old one, in a slice, never inside another scope. tmux does this for every pane.
+- Kernel: limits come from where the process is now and the groups above it.
+
+So a limit on a slice above both scopes still holds.
