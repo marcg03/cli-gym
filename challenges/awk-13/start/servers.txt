@@ -1,0 +1,6 @@
+web01 debian-12 website
+web02 debian-13 website
+db01 ubuntu-24.04 database
+debian-mirror ubuntu-22.04 downloads
+build01 fedora-43 debian-packages
+mail01 debian-12 email
