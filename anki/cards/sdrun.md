@@ -4,8 +4,9 @@
 `systemd-run cmd` versus `systemd-run --scope cmd`?
 ---
 Without `--scope`, systemd starts `cmd` as a transient service, with the whole
-unit sandbox available. A scope runs it directly as a child of `systemd-run`,
-only placed in a cgroup: resource limits work, sandboxing doesn't.
+unit sandbox available. With it, `systemd-run` itself moves into a new cgroup
+and turns into `cmd`, a child of your shell: resource limits work, sandboxing
+doesn't.
 
 ## pipe-wait
 What do `--wait`, `--pipe` and `-P` do?
