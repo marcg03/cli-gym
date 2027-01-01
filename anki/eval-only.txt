@@ -17,7 +17,6 @@ cg-03
 cg-04
 cg-05
 cg-06
-dbus-01
 dbus-02
 dbus-03
 dm-01
