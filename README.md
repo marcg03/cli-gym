@@ -1050,6 +1050,25 @@ slice-13       fix a service killed without a limit of its own
 slice-14       fix a CPU priority that has no effect
 slice-15       limit all the processes of one user
 slice-16       limit every user, whoever logs in
+limit-01       run a command with a memory limit
+limit-02       run a command with a CPU limit
+limit-03       run a command that may start too many processes
+limit-04       limit a command without being root
+limit-05       limit a command in several ways, under a name
+limit-06       slow a command down before it gets killed
+limit-07       fix a memory limit that floods the swap
+limit-08       fix a limited command that lost your shell's settings
+limit-09       leave a limited job running without your terminal
+limit-10       stop a command after a time, with all it started
+limit-11       fix a pipeline that is only half limited
+limit-12       fix a memory limit that each process gets anew
+limit-13       raise the limit of a command that is running
+limit-14       share one limit between commands started apart
+limit-15       open a shell where everything is limited
+limit-16       run a command that only gets spare CPU
+limit-17       fix a limited command that only runs once
+limit-18       change a limit of one running process
+limit-19       put a limit on a process that already runs without one
 ns-01          see which namespaces a process is in
 ns-02          run a program in its own network
 ns-03          list namespaces
