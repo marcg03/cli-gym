@@ -1,5 +1,8 @@
-web01 frontend
-db01 database
-web02 frontend
-cache01 webcache
-new-web03 frontend
+app01 web alice paris
+web01 database bob berlin
+app02 webapi carol paris
+db01 database webteam berlin
+gateway proxy webteam paris
+legacy oldweb dave web-room
+edge-eu webcache webteam berlin
+mail01 smtp erin web-room

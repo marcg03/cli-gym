@@ -1,1 +1,1 @@
-awk '$1 ~ /^web/' hosts.txt > out.txt
+awk '$2 ~ /^web/' hosts.txt > out.txt
